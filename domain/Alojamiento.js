@@ -2,18 +2,18 @@ import { between } from '../utils/between'
 
 class Alojamiento {
 
-    #anfitrion
-    #nombre
-    #descripcion
-    #precioPorNoche
-    #moneda
-    #horarioCheckIn
-    #horarioCheckOut
-    #direccion
-    #cantHuespedesMax
-    #caracteristicas
-    #reservas
-    #fotos
+    #anfitrion          // Usuario
+    #nombre             // String
+    #descripcion        // String
+    #precioPorNoche     // Double
+    #moneda             // Moneda
+    #horarioCheckIn     // String
+    #horarioCheckOut    // String
+    #direccion          // Direccion
+    #cantHuespedesMax   // number
+    #caracteristicas    // Caracteristica[]
+    #reservas           // Reserva[]
+    #fotos              // Foto[]
 
     constructor({
         anfitrion, nombre, descripcion, precioPorNoche, moneda,
