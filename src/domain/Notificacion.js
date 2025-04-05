@@ -1,4 +1,4 @@
-class Notificacion {
+export class Notificacion {
     #mensaje        // String
     #usuario        // Usuario
     #fechaAlta      // Date
