@@ -1,4 +1,7 @@
+import { between } from '../utils/between'
+
 class Alojamiento {
+
     #anfitrion
     #nombre
     #descripcion
@@ -31,5 +34,26 @@ class Alojamiento {
         this.#fotos             = fotos
     }
 
-    
+
+
+
+    // TODO: completar logica consultando a sus reservas
+    estasDisponibleEn(rangoDeFechas) {
+        return false
+    }
+
+    // este metodo incluye las cotas inferiores
+    tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
+        return between(this.#precioPorNoche, valorMinimo, valorMaximo)
+    }
+
+    tenesCaracteristica(caracteristica) {
+        return this.#caracteristicas.includes(caracteristica)
+    }
+
+    puedenAlojarse(cantHuespedes) {
+        return this.#cantHuespedesMax >= cantHuespedes
+    }
+
+
 }
