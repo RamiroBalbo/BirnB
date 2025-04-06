@@ -35,9 +35,6 @@ class Alojamiento {
     }
 
 
-
-
-    // TODO: completar logica consultando a sus reservas
     estasDisponibleEn(rangoDeFechas) {
         return this.#reservas.every(reserva => ! reserva.ocupaElRango(rangoDeFechas))
     }
