@@ -31,6 +31,7 @@ class Reserva {
     actualizarEstado(estadoReserva) {
         this.#estado    = estadoReserva
         //? crear un CambioEstadoReserva
+        //? Enviar a factoryNotificacion
     }
 
     ocupaElRango(rangoFechas) {
