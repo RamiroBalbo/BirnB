@@ -1,3 +1,5 @@
+import { factoryNotificacion } from "./factories/FactoryNotificacion"
+import { Caracteristica } from './enums/EstadoReserva';
 class Reserva {
     #fechaAlta          // Date
     #huespedReservador  // Usuario
@@ -9,7 +11,7 @@ class Reserva {
 
 
     constructor({ fechaAlta, huespedReservador, cantHuespedes, alojamiento
-            , rangoFechas, estado, precioPorNoche } ) {
+            , rangoFechas, precioPorNoche } ) {
                 
         this.#alojamiento           = alojamiento
         this.#cantHuespedes         = cantHuespedes
@@ -17,18 +19,36 @@ class Reserva {
         this.#huespedReservador     = huespedReservador
         this.#precioPorNoche        = precioPorNoche
         this.#rangoFechas           = rangoFechas
-        this.#estado                = estado
+        this.#estado                = Caracteristica.PENDIENTE
+        
 
+        //? Interpretamos que FactoryNotificacion crea la notificacion 
+        //? de que se ha creado una reserva para el Anfitrion del Alojamiento
+        factoryNotificacion.crearSegunReserva(this)
     }
 
     // TODO
     actualizarEstado(estadoReserva) {
         this.#estado    = estadoReserva
         //? crear un CambioEstadoReserva
-        //? decirle a FactoryNotificacion que cree una notificacion
     }
 
     ocupaElRango(rangoFechas) {
         return this.#rangoFechas.seSolapaCon(rangoFechas)
     }
+
+
+    get alojamiento() {
+        return this.#alojamiento
+    }
+
+    get rangoFechas() {
+        return this.#rangoFechas
+    }
+
+    get huespedReservador() {
+        return this.#huespedReservador
+    }
+
+
 }

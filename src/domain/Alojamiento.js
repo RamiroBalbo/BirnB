@@ -53,4 +53,13 @@ class Alojamiento {
     }
 
 
+    get anfitrion() {
+        return this.#anfitrion
+    }
+
+    get nombre() {
+        return this.#nombre
+    }
+
+
 }
