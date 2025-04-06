@@ -8,4 +8,6 @@ class Usuario {
         this.#email         = email
         this.#tipo          = tipo
     }
+
+    
 }
