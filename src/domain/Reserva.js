@@ -1,5 +1,5 @@
 import { factoryNotificacion } from "./factories/FactoryNotificacion"
-import { Caracteristica } from './enums/EstadoReserva';
+import { Caracteristica } from './enums/EstadoReserva'
 class Reserva {
     #fechaAlta          // Date
     #huespedReservador  // Usuario
@@ -20,6 +20,7 @@ class Reserva {
         this.#precioPorNoche        = precioPorNoche
         this.#rangoFechas           = rangoFechas
         this.#estado                = Caracteristica.PENDIENTE
+        this.#fechaAlta             = Date().now()
         
 
         //? Interpretamos que FactoryNotificacion crea la notificacion 
@@ -50,6 +51,26 @@ class Reserva {
     get huespedReservador() {
         return this.#huespedReservador
     }
+
+    get fechaAlta() {
+        return this.#fechaAlta
+    }
+
+
+    get cantHuespedes() {
+        return this.#cantHuespedes
+    }
+
+
+    get estado() {
+        return this.#estado
+    }
+
+    get precioPorNoche() {
+        return this.#precioPorNoche
+    }
+
+
 
 
 }

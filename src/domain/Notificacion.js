@@ -22,4 +22,20 @@ export class Notificacion {
         this.#fechaLeida    = new Date()
         console.log(this.#fechaLeida)        
     }
+
+    get mensaje() {
+        return this.#mensaje
+    }
+    get usuario() {
+        return this.#usuario
+    }
+    get fechaAlta() {
+        return this.#fechaAlta
+    }
+    get leida() {
+        return this.#leida
+    }
+    get fechaLeida() {
+        return this.#fechaLeida
+    }
 }

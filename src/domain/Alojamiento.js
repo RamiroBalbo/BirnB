@@ -61,5 +61,29 @@ class Alojamiento {
         return this.#nombre
     }
 
+    get descripcion() {
+        return this.#descripcion
+    }
+
+    get moneda() {
+        return this.#moneda
+    }
+
+    get horarioCheckIn() {
+        return this.#horarioCheckIn
+    }
+
+    get horarioCheckOut() {
+        return this.#horarioCheckOut
+    }
+
+    get direccion() {
+        return this.#direccion
+    }
+
+    get fotos() {
+        return this.#fotos
+    }
+
 
 }
