@@ -1,4 +1,4 @@
-class Foto {
+export class Foto {
 
     #descripcion        // String
     #path               // String

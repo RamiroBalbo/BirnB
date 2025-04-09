@@ -2,7 +2,7 @@ import { Reserva } from './Reserva'
 import { TipoUsuario } from './enums/TipoUsuario'
 import { EstadoReserva } from './enums/EstadoReserva'
 
-class Usuario {
+export class Usuario {
     #nombre             // String
     #email              // String
     #tipo               // TipoUsuario

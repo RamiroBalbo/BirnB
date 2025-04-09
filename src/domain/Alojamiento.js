@@ -1,6 +1,6 @@
 import { between } from '../utils/between'
 
-class Alojamiento {
+export class Alojamiento {
 
     #anfitrion          // Usuario
     #nombre             // String

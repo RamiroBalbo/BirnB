@@ -1,4 +1,4 @@
-class Pais {
+export class Pais {
     #nombre     // String
 
     constructor(nombre) {
