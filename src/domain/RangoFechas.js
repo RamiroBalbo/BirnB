@@ -1,4 +1,4 @@
-class RangoFechas {
+export class RangoFechas {
     #fechaInicio        // Date
     #fechaFin           // Date
 
