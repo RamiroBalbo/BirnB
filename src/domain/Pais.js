@@ -4,4 +4,7 @@ class Pais {
     constructor(nombre) {
         this.#nombre = nombre
     }
+    get nombre() {
+        return this.#nombre
+    }
 }

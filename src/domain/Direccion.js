@@ -13,5 +13,21 @@ class Direccion {
         this.#lat       = lat
         this.#long      = long
     }
+
+    get calle() {
+        return this.#calle
+    }
+    get altura() {
+        return this.#altura
+    }
+    get ciudad() {
+        return this.#ciudad
+    }
+    get lat() {
+        return this.#lat
+    }
+    get long() {
+        return this.#long
+    }
     
 }
