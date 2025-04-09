@@ -22,6 +22,8 @@ export class Reserva {
         this.#rangoFechas           = rangoFechas
         this.#estado                = EstadoReserva.PENDIENTE
         this.#fechaAlta             = new Date()
+        this.#cambiosEstado = []
+
         
 
         //? Interpretamos que FactoryNotificacion crea la notificacion 
