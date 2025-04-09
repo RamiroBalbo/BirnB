@@ -1,6 +1,6 @@
 import { Notificacion } from "../Notificacion"
 export const factoryNotificacion = {
-    crearSegunReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
+    seCreoReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
         const quienRealizoLaReserva   = reserva.quienRealizoLaReserva()
         const inicioReserva           = reserva.rangoFechas().fechaInicio()
         const finReserva              = reserva.rangoFechas().fechaFin()
@@ -22,8 +22,43 @@ export const factoryNotificacion = {
 
         new Notificacion(mensaje, anfitrion)
     },
-    
-    seCanceloReserva(reserva, motivo) {
 
+    seConfirmoReserva(reserva) {
+        const huesped = reserva.huespedReservador
+        const alojamiento = reserva.alojamiento
+        const fechaInicio = reserva.rangoFechas.fechaInicio()
+        const fechaFin = reserva.rangoFechas.fechaFin()
+
+        const mensaje = `
+✅ *Tu reserva fue confirmada*  
+
+🏠 *Alojamiento:* ${alojamiento.nombre()}
+📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
+
+¡Disfrutá tu estadía!
+        `.trim()
+
+        new Notificacion(mensaje, huesped)
+    },
+
+    seCanceloReserva(reserva, motivo = '') {
+        const anfitrion = reserva.alojamiento.anfitrion
+        const huesped = reserva.huespedReservador
+        const fechaInicio = reserva.rangoFechas.fechaInicio()
+        const fechaFin = reserva.rangoFechas.fechaFin()
+
+        let mensaje = `
+❌ *Reserva cancelada por el huésped*  
+
+👤 *Huésped:* ${huesped.nombre}
+📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
+        `.trim()
+
+        if (motivo) {
+            mensaje += `\n📝 *Motivo:* ${motivo}`
+        }
+
+        new Notificacion(mensaje, anfitrion)
     }
+    
 }
