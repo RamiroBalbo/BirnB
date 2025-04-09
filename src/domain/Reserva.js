@@ -1,6 +1,7 @@
 import { factoryNotificacion } from "./factories/FactoryNotificacion"
-import { Caracteristica } from './enums/EstadoReserva'
-class Reserva {
+import { EstadoReserva } from './enums/EstadoReserva'
+import { CambioEstadoReserva } from "./CambioEstadoReserva"
+export class Reserva {
     #fechaAlta          // Date
     #huespedReservador  // Usuario
     #cantHuespedes      // Number
@@ -8,31 +9,44 @@ class Reserva {
     #rangoFechas        // RangoFEchas
     #estado             // EstadoReserva
     #precioPorNoche     // Double
+    #cambiosEstado
 
 
-    constructor({ fechaAlta, huespedReservador, cantHuespedes, alojamiento
+    constructor({ huespedReservador, cantHuespedes, alojamiento
             , rangoFechas, precioPorNoche } ) {
                 
         this.#alojamiento           = alojamiento
         this.#cantHuespedes         = cantHuespedes
-        this.#fechaAlta             = fechaAlta
         this.#huespedReservador     = huespedReservador
         this.#precioPorNoche        = precioPorNoche
         this.#rangoFechas           = rangoFechas
-        this.#estado                = Caracteristica.PENDIENTE
-        this.#fechaAlta             = Date().now()
+        this.#estado                = EstadoReserva.PENDIENTE
+        this.#fechaAlta             = new Date()
         
 
         //? Interpretamos que FactoryNotificacion crea la notificacion 
         //? de que se ha creado una reserva para el Anfitrion del Alojamiento
-        factoryNotificacion.crearSegunReserva(this)
+        factoryNotificacion.seCreoReserva(this)
     }
 
-    // TODO
-    actualizarEstado(estadoReserva) {
-        this.#estado    = estadoReserva
-        //? crear un CambioEstadoReserva
-        //? Enviar a factoryNotificacion
+    actualizarEstado(nuevoEstado, usuario, motivo = null) {
+        this.#estado = nuevoEstado
+
+        const cambio = new CambioEstadoReserva({
+            estado: nuevoEstado,
+            reserva: this,
+            motivo: motivo,
+            usuario: usuario
+        })
+        this.#cambiosEstado.push(cambio)
+
+        if (nuevoEstado === EstadoReserva.CONFIRMADA) {
+            factoryNotificacion.seConfirmoReserva(this)
+        }
+
+        if (nuevoEstado === EstadoReserva.CANCELADA) {
+            factoryNotificacion.seCanceloReserva(this, motivo)
+        }
     }
 
     ocupaElRango(rangoFechas) {

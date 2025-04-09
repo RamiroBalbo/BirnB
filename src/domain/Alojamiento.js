@@ -84,6 +84,9 @@ class Alojamiento {
     get fotos() {
         return this.#fotos
     }
+    get precioPorNoche() {
+        return this.#precioPorNoche
+    }
 
 
 }
