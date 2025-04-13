@@ -8,3 +8,6 @@ Dudas sobre enunciado:
 Interpretamos que FactoryNotificacion crea la notificacion 
 de que se ha creado una reserva para el Anfitrion del Alojamiento
 ¿Por qué creamos una clase y no una función para el creador de notificaciones?
+
+podemos usar npx serve carpeta para crear un servidor rapidamente, npx no necesita que tengas los modulos descargados
+"los descarga en tiempo de ejecucion"???
