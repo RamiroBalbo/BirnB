@@ -1,5 +1,8 @@
 # 2025-1c-lu-sa-grupo-05
 
+zod: Herramienta para validar strings de forma eficiente
+
+
 Dudas sobre enunciado:
 
 -En relación a reserva, cómo se trabaja con la actualización de estado, de qué consiste.
