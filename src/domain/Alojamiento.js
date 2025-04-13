@@ -1,6 +1,6 @@
 import { between } from '../utils/between'
 
-class Alojamiento {
+export class Alojamiento {
 
     #anfitrion          // Usuario
     #nombre             // String
@@ -59,6 +59,33 @@ class Alojamiento {
 
     get nombre() {
         return this.#nombre
+    }
+
+    get descripcion() {
+        return this.#descripcion
+    }
+
+    get moneda() {
+        return this.#moneda
+    }
+
+    get horarioCheckIn() {
+        return this.#horarioCheckIn
+    }
+
+    get horarioCheckOut() {
+        return this.#horarioCheckOut
+    }
+
+    get direccion() {
+        return this.#direccion
+    }
+
+    get fotos() {
+        return this.#fotos
+    }
+    get precioPorNoche() {
+        return this.#precioPorNoche
     }
 
 

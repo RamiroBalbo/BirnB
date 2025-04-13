@@ -1,4 +1,4 @@
-class Direccion {
+export class Direccion {
     #calle          // String
     #altura         // String
     #ciudad         // Ciudad
@@ -12,6 +12,22 @@ class Direccion {
         this.#ciudad    = ciudad
         this.#lat       = lat
         this.#long      = long
+    }
+
+    get calle() {
+        return this.#calle
+    }
+    get altura() {
+        return this.#altura
+    }
+    get ciudad() {
+        return this.#ciudad
+    }
+    get lat() {
+        return this.#lat
+    }
+    get long() {
+        return this.#long
     }
     
 }
