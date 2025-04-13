@@ -11,6 +11,7 @@ export class Notificacion {
         this.#fechaAlta = new Date()
         this.#leida = false
         this.#fechaLeida = null
+        usuario.serNotificado(this)
     }
 
     marcarComoLeida() {
@@ -21,5 +22,21 @@ export class Notificacion {
         this.#leida         = true
         this.#fechaLeida    = new Date()
         console.log(this.#fechaLeida)        
+    }
+
+    get mensaje() {
+        return this.#mensaje
+    }
+    get usuario() {
+        return this.#usuario
+    }
+    get fechaAlta() {
+        return this.#fechaAlta
+    }
+    get leida() {
+        return this.#leida
+    }
+    get fechaLeida() {
+        return this.#fechaLeida
     }
 }
