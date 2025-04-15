@@ -1,6 +1,5 @@
 import { factoryNotificacion } from "./factories/FactoryNotificacion"
 import { EstadoReserva } from './enums/EstadoReserva'
-import { CambioEstadoReserva } from "./CambioEstadoReserva"
 export class Reserva {
     #fechaAlta          // Date
     #huespedReservador  // Usuario
@@ -9,7 +8,6 @@ export class Reserva {
     #rangoFechas        // RangoFEchas
     #estado             // EstadoReserva
     #precioPorNoche     // Double
-    #cambiosEstado
 
 
     constructor({ huespedReservador, cantHuespedes, alojamiento
@@ -22,25 +20,20 @@ export class Reserva {
         this.#rangoFechas           = rangoFechas
         this.#estado                = EstadoReserva.PENDIENTE
         this.#fechaAlta             = new Date()
-        this.#cambiosEstado = []
 
         
-
-        //? Interpretamos que FactoryNotificacion crea la notificacion 
-        //? de que se ha creado una reserva para el Anfitrion del Alojamiento
         factoryNotificacion.seCreoReserva(this)
     }
 
-    actualizarEstado(nuevoEstado, usuario, motivo = null) {
-        this.#estado = nuevoEstado
 
-        const cambio = new CambioEstadoReserva({
-            estado: nuevoEstado,
-            reserva: this,
-            motivo: motivo,
-            usuario: usuario
-        })
-        this.#cambiosEstado.push(cambio)
+    /**
+     * ⚠️ El estado de la reserva NO debe actualizarse directamente.
+     * Para eso se debe crear una instancia de CambioEstadoReserva,
+     * que actualiza el estado, registra el cambio y lanza notificaciones.
+     */
+    _actualizarEstado(nuevoEstado, motivo) {
+        if(this.#estado === nuevoEstado) throw new Error("La reserva ya tenia ese estado")
+        this.#estado = nuevoEstado
 
         if (nuevoEstado === EstadoReserva.CONFIRMADA) {
             factoryNotificacion.seConfirmoReserva(this)
