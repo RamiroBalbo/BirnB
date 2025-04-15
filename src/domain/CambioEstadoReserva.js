@@ -11,6 +11,7 @@ export class CambioEstadoReserva {
         this.#reserva   = reserva
         this.#motivo    = motivo
         this.#usuario   = usuario
+        reserva._actualizarEstado(estado, motivo)
     }
 
     get fecha() { return this.#fecha }

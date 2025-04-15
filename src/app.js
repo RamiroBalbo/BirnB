@@ -5,7 +5,7 @@ import healthRouter from './routes/health.js'
 const app = express();
 const port = process.env.SERVER_port ?? 3000
 
-app.use(express.json())   // parsea los body a JSON de todas las peticiones automaticamente
+// creo q es opcional: app.use(express.json())   // parsea los body a JSON de todas las peticiones automaticamente
 app.use('/health', healthRouter)
 
 
