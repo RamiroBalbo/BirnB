@@ -20,7 +20,7 @@ export const factoryNotificacion = {
 ¡Preparate para recibir a tu huesped!  
         `.trim();        
 
-        new Notificacion(mensaje, anfitrion)
+        return new Notificacion(mensaje, anfitrion)
     },
 
     seConfirmoReserva(reserva) {
@@ -38,7 +38,7 @@ export const factoryNotificacion = {
 ¡Disfrutá tu estadía!
         `.trim()
 
-        new Notificacion(mensaje, huesped)
+        return new Notificacion(mensaje, huesped)
     },
 
     seCanceloReserva(reserva, motivo = '') {
@@ -58,7 +58,7 @@ export const factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        new Notificacion(mensaje, anfitrion)
+        return new Notificacion(mensaje, anfitrion)
     }
     
 }

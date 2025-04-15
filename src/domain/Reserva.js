@@ -35,6 +35,8 @@ export class Reserva {
         if(this.#estado === nuevoEstado) throw new Error("La reserva ya tenia ese estado")
         this.#estado = nuevoEstado
 
+
+        // podria borrarse todo esto y que el mensaje a factory se haga en el service
         if (nuevoEstado === EstadoReserva.CONFIRMADA) {
             factoryNotificacion.seConfirmoReserva(this)
         }
