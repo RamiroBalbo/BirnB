@@ -1,5 +1,6 @@
-import { factoryNotificacion } from "../factories/FactoryNotificacion"
-import { EstadoReserva } from '../enums/EstadoReserva'
+import { factoryNotificacion } from "./factories/FactoryNotificacion"
+import { EstadoReserva } from "./enums/EstadoReserva"
+
 export class Reserva {
     #fechaAlta          // Date
     #huespedReservador  // Usuario
