@@ -46,7 +46,8 @@ export class Reserva {
             factoryNotificacion.seCanceloReserva(this, motivo)
         }
     }
-
+    
+    
     ocupaElRango(rangoFechas) {
         return this.#rangoFechas.seSolapaCon(rangoFechas)
     }
