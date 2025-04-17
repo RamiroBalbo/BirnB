@@ -1,4 +1,4 @@
-export class AlojamientoController {
+export class AlojamientoController { //localhost:3000/alojamientos?price_lt=5000 ejemplo de una query que me pueden hacer
     constructor(AlojamientoService) {
         this.AlojamientoService = AlojamientoService;
     }
@@ -42,5 +42,17 @@ export class AlojamientoController {
                 }
             });
         }
+
+        const nuevo = this.AlojamientoService.create(alojamiento);
+        if(!nuevo) {
+            return res.status(409).json({
+                error: "Alojamiento ya existente"
+            })
+        }
+        res.status(201).json(nuevo);
+    };
+
+    mostrarTodos = (req,res) => {
+        const { price}
     }
 }
