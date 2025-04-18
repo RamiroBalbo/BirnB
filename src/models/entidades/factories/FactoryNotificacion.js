@@ -59,6 +59,26 @@ export const factoryNotificacion = {
         }
 
         return new Notificacion(mensaje, anfitrion)
+    },
+
+    seRechazoReserva(reserva, motivo = '') {
+        const anfitrion = reserva.alojamiento.anfitrion
+        const huesped = reserva.huespedReservador
+        const fechaInicio = reserva.rangoFechas.fechaInicio()
+        const fechaFin = reserva.rangoFechas.fechaFin()
+
+        let mensaje = `
+❌ *Reserva rechazada por el anfitrion*
+
+👤 *Anfitrion:* ${anfitrion.nombre}
+📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
+        `.trim()
+
+        if (motivo) {
+            mensaje += `\n📝 *Motivo:* ${motivo}`
+        }
+
+        return new Notificacion(mensaje, huesped)
     }
     
 }
