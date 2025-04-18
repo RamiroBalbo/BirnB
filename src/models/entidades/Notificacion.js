@@ -15,7 +15,7 @@ export class Notificacion {
 
     marcarComoLeida() {
         if(this.#leida) {
-            throw new Error("La notificación ya fue marcada como leída.");
+            throw new Error("La notificación ya fue marcada como leída."); //Hacer try and catch en la parte de service
         }
 
         this.#leida         = true
