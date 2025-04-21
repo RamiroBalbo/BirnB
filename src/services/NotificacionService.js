@@ -1,1 +1,3 @@
-//Logica del servidor de notificaciones
+export class NotificacionService {
+    
+}

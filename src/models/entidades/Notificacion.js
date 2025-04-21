@@ -1,4 +1,6 @@
 export class Notificacion {
+
+    #id             // Integer
     #mensaje        // String
     #usuario        // Usuario
     #fechaAlta      // Date
