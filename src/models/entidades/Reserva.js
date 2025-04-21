@@ -22,8 +22,8 @@ export class Reserva {
         this.#estado                = EstadoReserva.PENDIENTE
         this.#fechaAlta             = new Date()
 
-        
-        factoryNotificacion.seCreoReserva(this)
+        factoryNotificacion.crearReserva(this) //Hacer en la capa de service al crear reserva y que la misma le 
+                                               //agregue dicha notificacion al usuario en su lista de notificaciones
     }
 
 

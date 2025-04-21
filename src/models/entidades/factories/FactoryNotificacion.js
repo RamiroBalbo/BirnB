@@ -1,6 +1,7 @@
 import { Notificacion } from "../Notificacion"
+
 export const factoryNotificacion = {
-    seCreoReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
+    crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
         const quienRealizoLaReserva   = reserva.huespedReservador
         const inicioReserva           = reserva.rangoFechas.fechaInicio
         const finReserva              = reserva.rangoFechas.fechaFin
@@ -23,7 +24,7 @@ export const factoryNotificacion = {
         return new Notificacion(mensaje, anfitrion)
     },
 
-    seConfirmoReserva(reserva) {
+    confirmarReserva(reserva) {
         const huesped = reserva.huespedReservador
         const alojamiento = reserva.alojamiento
         const fechaInicio = reserva.rangoFechas.fechaInicio()
@@ -41,7 +42,7 @@ export const factoryNotificacion = {
         return new Notificacion(mensaje, huesped)
     },
 
-    seCanceloReserva(reserva, motivo = '') {
+    cancelarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
         const huesped = reserva.huespedReservador
         const fechaInicio = reserva.rangoFechas.fechaInicio()
@@ -61,7 +62,7 @@ export const factoryNotificacion = {
         return new Notificacion(mensaje, anfitrion)
     },
 
-    seRechazoReserva(reserva, motivo = '') {
+    rechazarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
         const huesped = reserva.huespedReservador
         const fechaInicio = reserva.rangoFechas.fechaInicio()
@@ -80,5 +81,4 @@ export const factoryNotificacion = {
 
         return new Notificacion(mensaje, huesped)
     }
-    
 }
