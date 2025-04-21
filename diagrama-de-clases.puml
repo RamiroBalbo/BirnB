@@ -68,7 +68,7 @@ class CambioEstadoReserva {
   - usuario: Usuario
 }
 
-class FactoryNotificacion {
+object FactoryNotificacion {
   + seCreoReserva(reserva: Reserva): Notificacion
   + seConfirmoReserva(reserva: Reserva): Notificacion
   + seCanceloReserva((reserva: Reserva): Notificacion
