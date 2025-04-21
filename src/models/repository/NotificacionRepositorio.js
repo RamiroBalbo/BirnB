@@ -25,4 +25,11 @@ export class NotificacionRepositorio {
         this.notificaciones.push(notificacion)
         return notificacion
     }
+
+    deleteById(id) {
+        const index = this.notificaciones.findIndex(a => a.id === id);
+        if(index === -1) return false;
+        this.notificaciones.splice(index, 1);
+        return true;
+    }
 }
