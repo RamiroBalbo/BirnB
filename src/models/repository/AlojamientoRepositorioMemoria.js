@@ -1,40 +1,46 @@
-export class AlojamientoRepositorio {
+export class AlojamientoRepositorioMemoria {
     constructor() {
         this.alojamientos = [];
         this.nextId = 1;
     }
 
-    findAll() {
-        return this.alojamientos;
+    async findByFilters(filters = {}) {
+        return this.alojamientos.filter(alojamiento => {
+            return Object.entries(filters).every(([key, value]) => {
+                if (!value) return true;
+                
+                switch(key) {
+                    case 'ubicacion':
+                        return this.matchUbicacion(alojamiento.direccion, value);
+                    case 'precioMin':
+                        return alojamiento.precioPorNoche >= value;
+                    case 'precioMax':
+                        return alojamiento.precioPorNoche <= value;
+                    case 'huespedes':
+                        return alojamiento.cantHuespedesMax >= value;
+                    case 'caracteristicas':
+                        return value.every(c => alojamiento.caracteristicas.includes(c));
+                    default:
+                        return true;
+                }
+            });
+        });
     }
 
-    findById(id) {
-        return this.alojamientos.find(a => a.id === id)
+    async save(alojamiento) {
+        const nuevoAlojamiento = {
+            id: this.nextId++,
+            ...alojamiento,
+            caracteristicas: alojamiento.caracteristicas || [],
+            reservas: alojamiento.reservas || [],
+            fotos: alojamiento.fotos || []
+        };
+        this.alojamientos.push(nuevoAlojamiento);
+        return nuevoAlojamiento;
     }
 
-    findByName(nombre) {
-        return this.alojamientos.find(a => a.nombre === nombre) 
-    }
-
-    //luego podriamos agregar otros metodos que sean utiles dentro del repo
-
-    save(alojamiento) {
-        alojamiento.id = this.nextId++;
-        this.alojamientos.push(alojamiento);
-        return alojamiento; //opcional como para dar una respuesta de que salió todo ok
-    }
-
-    deleteById(id) {
-        const index = this.alojamientos.findIndex(a => a.id === id);
-        if (index === -1) return false; //podriamos lanzar error o algo asi tambien
-        this.alojamientos.splice(index, 1);
-        return true; //lo mismo que antes, da respuesta que salio todo bien
-    }
-
-    deleteByName(nombre) {
-        const index = this.alojamientos.findIndex(a => a.nombre === nombre);
-        if(index === -1) return false;
-        this.alojamientos.splice(index, 1);
-        return true;
+    matchUbicacion(direccion, query) {
+        const searchStr = `${direccion.ciudad} ${direccion.pais} ${direccion.calle}`.toLowerCase();
+        return searchStr.includes(query.toLowerCase());
     }
 }
