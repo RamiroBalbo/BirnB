@@ -40,4 +40,7 @@ export class Notificacion {
     get fechaLeida() {
         return this.#fechaLeida
     }
+    get id() {
+        return this.#id
+    }
 }

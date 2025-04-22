@@ -12,6 +12,6 @@ router.get('/:id', (req, res) => {
 
 })
 
-router.get('/:fecha', (req, res) => {
-
+router.get('/:usuario', (req, res) => {
+    
 })
