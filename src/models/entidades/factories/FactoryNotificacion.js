@@ -1,4 +1,4 @@
-import { Notificacion } from "../Notificacion"
+import { Notificacion } from "../Notificacion.js"
 export const factoryNotificacion = {
     seCreoReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
         const quienRealizoLaReserva   = reserva.huespedReservador
