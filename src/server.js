@@ -1,9 +1,9 @@
 import express from "express";
-import { reservaRoutes } from "./src/routes/ReservaRoutes.js";
+import { reservaRoutes } from "./routes/ReservaRoutes.js";
 
 export class Server {
     #controllers = {};
-    #app;
+    #app; // express
 
     constructor(app, port = 3000) {
         this.#app = app;
@@ -15,10 +15,12 @@ export class Server {
         return this.#app;
     }
 
+    // Setea el controlador en #controllers
     setController(controllerClass, controller) {
         this.#controllers[controllerClass.name] = controller;
     }
 
+    // Trae un controlador de #controllers
     getController(controllerClass) {
         const controller = this.#controllers[controllerClass.name];
         if (!controller) {
@@ -27,10 +29,12 @@ export class Server {
         return controller;
     }
 
+    // Inicia todas las funciones con sus respectivos endpoints
     configureRoutes() {
         reservaRoutes(this.app, this.getController.bind(this));
     }
 
+    // Levanta el servidor
     launch() {
         this.app.listen(this.port, () => {
             console.log("Server running on port " + this.port);
