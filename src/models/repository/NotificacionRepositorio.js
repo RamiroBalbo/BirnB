@@ -1,7 +1,7 @@
 export class NotificacionRepositorio {
     constructor() {
         this.notificaciones = []
-        this.nextId = 1
+        this.nextId = 1 //Lo hacemos de esta manera hasta aprender a usar mongoDB como BD
     }
 
     findAll() {
@@ -9,15 +9,21 @@ export class NotificacionRepositorio {
     }
 
     findById(id) {
-        return this.notificaciones.find(n => n.id === id)
+        return this.notificaciones.find(n => n.getId() === id)
     }
 
-    findByFecha(fechaBuscada) {
-        return this.notificaciones.filter(n => n.fechaAlta == fechaBuscada)
+    findByUsuario(usuario) {
+        return this.notificaciones.filter(n => n.getUsuario() === usuario)
     }
 
-    findByUsuario(usuarioBuscado) {
-        return this.notificaciones.filter(n => n.usuario === usuarioBuscado)
+    findByLeidasDeUnUsuario(usuario) {
+        notificacionesDeUsuario = this.findByUsuario(usuario)
+        return notificacionesDeUsuario.filter(n => n.getLeida())
+    }
+
+    findByNoLeidasDeUnUsuario(usuario) {
+        notificacionesDeUsuario = this.findByUsuario(usuario)
+        return notificacionesDeUsuario.filter(n => !n.getLeida())
     }
 
     save(notificacion) {
