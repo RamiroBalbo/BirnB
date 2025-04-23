@@ -2,8 +2,8 @@ import { ReservaController } from "../controllers/ReservaController.js";
 
 export function reservaRoutes(app, getController) {
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-    app.get("/reserva/lol", (req, res) => {
-        res.status(200).json({})
+    app.post("/reserva", (req, res) => {
+        getController(ReservaController).create(req,res)
     })
 
     // Cancelación de una reserva antes de su fecha de inicio.
