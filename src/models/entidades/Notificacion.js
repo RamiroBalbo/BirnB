@@ -20,8 +20,8 @@ export class Notificacion {
             throw new Error("La notificación ya fue marcada como leída."); //Hacer try and catch en la parte de service
         }
 
-        this.#leida         = true
-        this.#fechaLeida    = new Date()
+        this.#leida = true
+        this.#fechaLeida = new Date()
         console.log(this.#fechaLeida)        
     }
 
