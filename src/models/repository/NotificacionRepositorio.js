@@ -9,24 +9,19 @@ export class NotificacionRepositorio {
     }
 
     findById(id) {
-        return this.notificaciones.find(n => n.getId() === id)
+        return this.notificaciones.find(n => n.id === id)
     }
 
     findByUsuario(usuario) {
-        return this.notificaciones.filter(n => n.getUsuario() === usuario)
+        return this.notificaciones.filter(n => n.usuario === usuario)
     }
 
-    findByLeidasDeUnUsuario(usuario) {
-        notificacionesDeUsuario = this.findByUsuario(usuario)
-        return notificacionesDeUsuario.filter(n => n.getLeida())
+    notificacionDeUnUsuario({usuario, id}) {
+        const notificacionesDeUsuario = this.findByUsuario(usuario)
+        return notificacionesDeUsuario.find(n => n.id === id)
     }
 
-    findByNoLeidasDeUnUsuario(usuario) {
-        notificacionesDeUsuario = this.findByUsuario(usuario)
-        return notificacionesDeUsuario.filter(n => !n.getLeida())
-    }
-
-    save(notificacion) {
+    save(notificacion) { //Corregir entorno a moongose
         notificacion.id = this.nextId++
         this.notificaciones.push(notificacion)
         return notificacion
@@ -38,4 +33,5 @@ export class NotificacionRepositorio {
         this.notificaciones.splice(index, 1);
         return true;
     }
+
 }
