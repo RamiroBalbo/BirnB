@@ -25,6 +25,18 @@ export class ReservaController {
 
     }
 
+    findAllByUser = async (req , res) => {
+        const { userId } = req.params
+        const { page = 1, limit = 10 } = req.query;
 
+        // TODO: chequear que userId no sea Null
+        // TODO: chequear que userId sea un valor correcto
+
+        const reservasPaginadas = await this.reservaService.findAllByUser(userId, page, limit)
+
+        // TODO: chequear reservasPaginadas no es null
+
+        return res.status(200).json(reservasPaginadas)
+    }
 
 }

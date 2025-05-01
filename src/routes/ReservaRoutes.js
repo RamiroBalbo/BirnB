@@ -12,13 +12,13 @@ export function reservaRoutes(app, getController) {
     }) // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    app.get("/reserva", (req, res) => {
-        getController(ReservaController)
+    app.get("/reserva/historial/:userId", (req, res) => {
+        getController(ReservaController).findAllByUser(req, res)
     })
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    app.put("/reserva", (req, res) => {
+    app.patch("/reserva/:id", (req, res) => {
         getController(ReservaController)
     })
 

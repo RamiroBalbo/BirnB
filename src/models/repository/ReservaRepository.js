@@ -1,16 +1,24 @@
 export class ReservaRepository {
     constructor() {
-        this.reserva = [];
+        this.reservas = [];
         this.nextId = 1;
     }
 
     findById(id) {
-        return this.reserva.find(r => r.id === id)
+        return this.reservas.find(r => r.id === id)
+    }
+
+    findAllByUser(userId, pageNum, limitNum) {
+        return this.reservas
+    }
+
+    countAll() {
+        return null
     }
 
     save(reserva){
         reserva.id = this.nextId++
-        this.reserva.push(reserva);
+        this.reservas.push(reserva);
         return reserva; 
         
     }
