@@ -6,11 +6,10 @@ import { Server } from "./server.js";
 import { ReservaRepository } from "./models/repository/ReservaRepository.js";
 import { ReservaService } from "./services/ReservaService.js";
 import { ReservaController } from "./controllers/ReservaController.js";
-import {reservaRoutes} from "./routes/ReservaRoutes.js";
 
 const app = express()
-const port = process.env.SERVER_port ?? 3000
-const server = new Server(app, 3000);
+const port = process.env.SERVER_PORT ?? 3000
+const server = new Server(app, port);
 
 // creo q es opcional: app.use(express.json())   // parsea los body a JSON de todas las peticiones automaticamente
 app.use('/health', healthRouter)
