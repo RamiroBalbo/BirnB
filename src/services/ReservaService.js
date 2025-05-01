@@ -41,7 +41,7 @@ export class ReservaService {
     }
 
     async findAllByUser(userId, page, limit) {
-        const pageNum = Math.max(Number(page), reserPages.PAGINA_MIN)
+        const pageNum = Math.max(Number(page), reservaPages.PAGINA_MIN)
         const limitNum = Math.min(Math.max(Number(limit), reservaPages.LIMITE_MIN), reservaPages.LIMITE_MAX)
 
         let reservas = await this.reservaRepository.findAllByUser(userId, pageNum, limitNum)
