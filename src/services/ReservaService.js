@@ -1,8 +1,9 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
+import { pageConstants } from "../config/pageConstants.js";
 
 export class ReservaService {
     constructor(reservaRepo) {
-      this.reservaRepo = reservaRepo
+      this.reservaRepository = reservaRepo
     }
    
     async create(reserva) {
@@ -33,35 +34,42 @@ export class ReservaService {
             precioNoche,
         })
         
-        await this.reservaRepo.save(nuevaReserva)
+        await this.reservaRepository.save(nuevaReserva)
         
 
          return this.toDTO(nuevaReserva)
     }
 
+    async findAllByUser(userId, page, limit) {
+        const pageNum = Math.max(Number(page), pageConstants.PAGINA_MIN)
+        const limitNum = Math.min(Math.max(Number(limit), pageConstants.LIMITE_MIN), pageConstants.LIMITE_MAX)
 
+        let reservas = await this.reservaRepository.findAllByUser(userId, pageNum, limitNum)
 
+        const total = this.reservaRepository.countAll();
+        const total_pages = Math.ceil(total / limitNum);
 
+        const data = reservas.map(r => this.toDTO(r))
 
-
-
-
-
-
-
-
-
+        return {
+            page: pageNum,
+            limit: limitNum,
+            total: total,
+            total_pages: total_pages,
+            data: data
+        }
+    }
       
     toDTO(reserva) {
         return {
-          estado: reserva.estado,
-          reservaid : reserva.id,
-          fechaAlta: reserva.fechaAlta,
-          huespedReservador: reserva.huespedReservador,
-          cantidadHuespedes: reserva.cantHuespedes,
-          alojamiento: reserva.alojamiento,
-          rangoFechas: reserva.rangoFechas,
-          precioPorNoche: reserva.precioPorNoche
+            reservaid : reserva.id,
+            estado: reserva.estado,
+            fechaAlta: reserva.fechaAlta,
+            huespedReservador: reserva.huespedReservador,
+            cantidadHuespedes: reserva.cantHuespedes,
+            alojamiento: reserva.alojamiento,
+            rangoFechas: reserva.rangoFechas,
+            precioPorNoche: reserva.precioPorNoche
         };
     }
 }
