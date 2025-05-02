@@ -3,8 +3,7 @@ import { Moneda } from '../models/entidades/enums/Moneda.js';
 import { EstadoReserva } from "../models/entidades/enums/EstadoReserva.js";
 import { TipoUsuario } from '../models/entidades/enums/TipoUsuario.js';
 import {Caracteristica} from '../models/entidades/enums/Caracteristica.js';
-import {paginacionSchema} from "./paginacionSchema.js";
-export const crearReservaSchema =  z.object({
+export const reservaSchema =  z.object({
         fechaAlta: z.string(),
         huespedReservador: z.object({
           nombre: z.string(),
@@ -55,9 +54,3 @@ export const crearReservaSchema =  z.object({
           EstadoReserva.CANCELADA
         ]).optional()
       });
-
-export const obtenerHistorialSchema = paginacionSchema.merge({
-    params: z.object({
-        idSchema: z.coerce.number().int().positive()
-    })
-})
