@@ -1,4 +1,7 @@
 import reservaSchema from "../schemas/reservaSchema.js"
+import {z} from "zod";
+import {paginacionSchema} from "../schemas/paginacionSchema.js";
+import ReservaBadRequest from "../exceptions/reservaBadRequest.js";
 
 export class ReservaController {
     constructor(reservaService) {
@@ -31,7 +34,16 @@ export class ReservaController {
         const userId = Number(req.params.id)
         const { page = 1, limit = 10 } = req.query;
 
-        //TODO: Faltaria un middleware que manege los 404 (Not found)
+
+        const idSchema = z.coerce.number().int().positive()
+
+        const resultUserId = idSchema.safeParse(req.params)
+        if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse(req.query)
+        if (!resultPage.success) { throw new ReservaBadRequest(resultPage.error.issues) }
+
+        //TODO: Faltaria un middleware que manege los 404 (Not found), peor nose si el user tiene q
 
         const reservasPaginadas = await this.reservaService.findAllByUser(userId, page, limit)
 

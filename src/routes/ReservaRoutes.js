@@ -1,13 +1,12 @@
 import { ReservaController } from "../controllers/ReservaController.js";
-import { validarSchema } from "../middlewares/validarSchema.js";
-import {crearReservaSchema, obtenerHistorialSchema} from "../schemas/reservaSchema.js";
 import express from "express";
+import {reservaErrorHandler} from "../middlewares/reservaMiddleware.js";
 
 export function reservaRoutes(app, getController) {
     const router = express.Router();
 
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-    router.post("/reserva", validarSchema(crearReservaSchema), (req, res) => {
+    router.post("/reserva", (req, res) => {
         getController(ReservaController).create(req,res)
     })
 
@@ -17,7 +16,7 @@ export function reservaRoutes(app, getController) {
     }) // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    router.get("/reserva/historial/:userId", validarSchema(obtenerHistorialSchema), (req, res, next) => {
+    router.get("/reserva/historial/:userId", (req, res, next) => {
         try {
             getController(ReservaController).findAllByUser(req, res)
         } catch (err) {
@@ -32,5 +31,5 @@ export function reservaRoutes(app, getController) {
     })
 
     //middleware para manejar los errores 404
-    router.use()
+    router.use(reservaErrorHandler)
 }
