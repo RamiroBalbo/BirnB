@@ -1,5 +1,4 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
-import { reservaPages } from "../config/pageConstants/reservaPages.js";
 
 export class ReservaService {
     constructor(reservaRepo) {
@@ -41,10 +40,11 @@ export class ReservaService {
     }
 
     async findAllByUser(userId, page, limit) {
-        const pageNum = Math.max(Number(page), reservaPages.PAGINA_MIN)
-        const limitNum = Math.min(Math.max(Number(limit), reservaPages.LIMITE_MIN), reservaPages.LIMITE_MAX)
+        const userIdNum = Number(userId)
+        const pageNum = Number(page)
+        const limitNum = Number(limit)
 
-        let reservas = await this.reservaRepository.findAllByUser(userId, pageNum, limitNum)
+        let reservas = await this.reservaRepository.findAllByUser(userIdNum, pageNum, limitNum)
 
         const total = this.reservaRepository.countAll();
         const total_pages = Math.ceil(total / limitNum);
