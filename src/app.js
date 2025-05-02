@@ -6,6 +6,7 @@ import { Server } from "./server.js";
 import { ReservaRepository } from "./models/repository/ReservaRepository.js";
 import { ReservaService } from "./services/ReservaService.js";
 import { ReservaController } from "./controllers/ReservaController.js";
+import {routes} from "./routes/Routes.js";
 
 const app = express()
 const port = process.env.SERVER_PORT ?? 3000
@@ -21,6 +22,11 @@ const reservaController = new ReservaController(reservaService);
 
 // Registro del controlador en el servidor
 server.setController(ReservaController, reservaController);
+
+// Configuración de rutas y lanzamiento
+routes.forEach(r => {
+    server.addRoute(r)
+})
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();

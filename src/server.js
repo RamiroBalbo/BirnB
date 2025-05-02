@@ -2,7 +2,8 @@ import express from "express";
 import { reservaRoutes } from "./routes/ReservaRoutes.js";
 
 export class Server {
-    #controllers = {};
+    #controllers = {}
+    #routes = []
     #app; // express
 
     constructor(app, port = 3000) {
@@ -27,6 +28,10 @@ export class Server {
             throw new Error("Controller missing for the given route.");
         }
         return controller;
+    }
+
+    addRoute(route) {
+        this.#routes.push(route)
     }
 
     // Inicia todas las funciones con sus respectivos endpoints

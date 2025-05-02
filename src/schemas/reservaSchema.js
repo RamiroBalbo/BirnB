@@ -3,7 +3,7 @@ import { Moneda } from '../models/entidades/enums/Moneda.js';
 import { EstadoReserva } from "../models/entidades/enums/EstadoReserva.js";
 import { TipoUsuario } from '../models/entidades/enums/TipoUsuario.js';
 import {Caracteristica} from '../models/entidades/enums/Caracteristica.js';
-const reservaSchema =  z.object({
+export const reservaSchema =  z.object({
         fechaAlta: z.string(),
         huespedReservador: z.object({
           nombre: z.string(),
@@ -54,8 +54,3 @@ const reservaSchema =  z.object({
           EstadoReserva.CANCELADA
         ]).optional()
       });
-
-
-
-
-export default reservaSchema
