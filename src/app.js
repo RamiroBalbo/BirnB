@@ -6,11 +6,11 @@ import { Server } from "./server.js";
 import { ReservaRepository } from "./models/repository/ReservaRepository.js";
 import { ReservaService } from "./services/ReservaService.js";
 import { ReservaController } from "./controllers/ReservaController.js";
-import {reservaRoutes} from "./routes/ReservaRoutes.js";
+import {routes} from "./routes/Routes.js";
 
 const app = express()
 const port = process.env.SERVER_port ?? 3000
-const server = new Server(app, 3000);
+const server = new Server(app, port);
 
 // creo q es opcional: app.use(express.json())   // parsea los body a JSON de todas las peticiones automaticamente
 app.use('/health', healthRouter)
@@ -22,6 +22,11 @@ const reservaController = new ReservaController(reservaService);
 
 // Registro del controlador en el servidor
 server.setController(ReservaController, reservaController);
+
+// Configuración de rutas y lanzamiento
+routes.forEach(r => {
+    server.addRoute(r)
+})
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();

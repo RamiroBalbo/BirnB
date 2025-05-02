@@ -1,9 +1,10 @@
 import { ReservaController } from "../controllers/ReservaController.js";
-import reservaSchema from "../schemas/reservaSchema.js";
+import { validarSchema } from "../middlewares/validarSchema.js";
+import {crearReservaSchema, obtenerHistorialSchema} from "../schemas/reservaSchema.js";
 
 export function reservaRoutes(app, getController) {
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-    app.post("/reserva", (req, res) => {
+    app.post("/reserva", validarSchema(crearReservaSchema), (req, res) => {
         getController(ReservaController).create(req,res)
     })
 
@@ -13,7 +14,7 @@ export function reservaRoutes(app, getController) {
     }) // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    app.get("/reserva/historial/:userId", (req, res) => {
+    app.get("/reserva/historial/:userId", validarSchema(obtenerHistorialSchema), (req, res) => {
         getController(ReservaController).findAllByUser(req, res)
     })
 

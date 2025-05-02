@@ -1,7 +1,4 @@
 import reservaSchema from "../schemas/reservaSchema.js"
-import pageSchema from "../schemas/pageSchema.js";
-
-import {z} from "zod";
 
 export class ReservaController {
     constructor(reservaService) {
@@ -11,6 +8,7 @@ export class ReservaController {
     create = async(req , res) => {
         const body = req.body
         //valida reserva usando zod(falta implementar)
+        //TODO: Mati no haria falta esto con el middleware q hice
         const resultBody = reservaSchema.safeParse(body)
         //valida si ocurrio algun error en los datos
         if(!resultBody.success){
@@ -33,15 +31,7 @@ export class ReservaController {
         const { userId } = req.params
         const { page = 1, limit = 10 } = req.query;
 
-        const idSchema = z.coerce.number().int().positive()
-
-        const resultId = idSchema.safeParse(req.params)
-        if (!resultId.success) { return res.status(400).json({ error: resultId.error.errors }) }
-
-        const resultPage = pageSchema.safeParse(req.query)
-        if (!resultPage.success) { return res.status(400).json({ error: resultPage.error.errors }) }
-
-        //TODO: Faltaria chequear si el usuario existe, pero nose si es una busqueda necesaria en la BD
+        //TODO: Faltaria un middleware que manege los 404 (Not found)
 
         const reservasPaginadas = await this.reservaService.findAllByUser(userId, page, limit)
 
