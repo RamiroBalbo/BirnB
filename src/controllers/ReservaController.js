@@ -28,7 +28,7 @@ export class ReservaController {
     }
 
     findAllByUser = async (req , res) => {
-        const { userId } = req.params
+        const userId = Number(req.params.id)
         const { page = 1, limit = 10 } = req.query;
 
         //TODO: Faltaria un middleware que manege los 404 (Not found)
