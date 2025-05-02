@@ -40,11 +40,10 @@ export class ReservaService {
     }
 
     async findAllByUser(userId, page, limit) {
-        const userIdNum = Number(userId)
         const pageNum = Number(page)
         const limitNum = Number(limit)
 
-        let reservas = await this.reservaRepository.findAllByUser(userIdNum, pageNum, limitNum)
+        let reservas = await this.reservaRepository.findAllByUser(userId, pageNum, limitNum)
 
         const total = this.reservaRepository.countAll();
         const total_pages = Math.ceil(total / limitNum);
