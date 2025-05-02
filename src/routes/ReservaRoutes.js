@@ -1,26 +1,35 @@
 import { ReservaController } from "../controllers/ReservaController.js";
-import reservaSchema from "../schemas/reservaSchema.js";
+import express from "express";
+import {reservaErrorHandler} from "../middlewares/reservaMiddleware.js";
 
 export function reservaRoutes(app, getController) {
+    const router = express.Router();
+
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-    app.post("/reserva", (req, res) => {
+    router.post("/reserva", (req, res) => {
         getController(ReservaController).create(req,res)
     })
 
     // Cancelación de una reserva antes de su fecha de inicio.
-    app.post("/reserva", (req, res) => {
+    router.post("/reserva", (req, res) => {
         getController(ReservaController)
     }) // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    app.get("/reserva/historial/:userId", (req, res) => {
-        getController(ReservaController).findAllByUser(req, res)
+    router.get("/reserva/historial/:userId", (req, res, next) => {
+        try {
+            getController(ReservaController).findAllByUser(req, res)
+        } catch (err) {
+            next(err)
+        }
     })
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    app.patch("/reserva/:id", (req, res) => {
+    router.patch("/reserva/:id", (req, res) => {
         getController(ReservaController)
     })
 
+    //middleware para manejar los errores 404
+    router.use(reservaErrorHandler)
 }
