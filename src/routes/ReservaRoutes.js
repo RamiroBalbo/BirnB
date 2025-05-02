@@ -1,4 +1,5 @@
 import { ReservaController } from "../controllers/ReservaController.js";
+import reservaSchema from "../schemas/reservaSchema.js";
 
 export function reservaRoutes(app, getController) {
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.

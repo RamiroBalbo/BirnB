@@ -1,4 +1,8 @@
-import validarReserva from "../middlewares/validarReserva.js"
+import reservaSchema from "../schemas/reservaSchema.js"
+import pageSchema from "../schemas/pageSchema.js";
+
+import {z} from "zod";
+
 export class ReservaController {
     constructor(reservaService) {
         this.reservaService = reservaService
@@ -7,7 +11,7 @@ export class ReservaController {
     create = async(req , res) => {
         const body = req.body
         //valida reserva usando zod(falta implementar)
-        const resultBody = validarReserva.safeParse(body)
+        const resultBody = reservaSchema.safeParse(body)
         //valida si ocurrio algun error en los datos
         if(!resultBody.success){
             return res.status(400).json({
@@ -29,12 +33,19 @@ export class ReservaController {
         const { userId } = req.params
         const { page = 1, limit = 10 } = req.query;
 
-        // TODO: chequear que userId no sea Null
-        // TODO: chequear que userId sea un valor correcto
+        const idSchema = z.coerce.number().int().positive()
+
+        const resultId = idSchema.safeParse(req.params)
+        if (!resultId.success) { return res.status(400).json({ error: resultId.error.errors }) }
+
+        const resultPage = pageSchema.safeParse(req.query)
+        if (!resultPage.success) { return res.status(400).json({ error: resultPage.error.errors }) }
+
+        //TODO: Faltaria chequear si el usuario existe, pero nose si es una busqueda necesaria en la BD
 
         const reservasPaginadas = await this.reservaService.findAllByUser(userId, page, limit)
 
-        // TODO: chequear reservasPaginadas no es null
+        if (!reservasPaginadas) { return res.status(204).json({ exception: "El ususario no tiene reservas hechas"}) }
 
         return res.status(200).json(reservasPaginadas)
     }
