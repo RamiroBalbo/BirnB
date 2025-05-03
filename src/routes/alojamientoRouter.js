@@ -5,13 +5,14 @@ import { AlojamientoRepositorioMemoria } from '../models/repository/AlojamientoR
 
 const router = Router();
 
-// Inyección de dependencias
+// Configuración de dependencias
 const repositorio = new AlojamientoRepositorioMemoria();
 const servicio = new AlojamientoService(repositorio);
 const controller = new AlojamientoController(servicio);
 
 // Rutas
-router.get('/', controller.search);
-router.post('/', controller.create);
+// router.post('/', controller.crearAlojamiento); // POST /alojamiento
+router.get('/', controller.obtenerTodos);
+router.post('/', controller.crearAlojamiento)      // GET /alojamiento
 
 export default router;
