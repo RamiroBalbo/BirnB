@@ -66,19 +66,32 @@ export class ReservaService {
         }
     }
 
-    async update(id, { rangoFechas }) {
-        const reserva = await this.reservaRepository.findById(id)
-        if (!reserva) { return {error: "Not found"} }
+    async update(id, { rangoFechas, cantHuespedes }) {
+        const reserva = await this.reservaRepository.findById(id);
+        if (!reserva) return null; // o lanza NotFound
 
-        const alojamientoDisponible = reserva.alojamiento.estasDisponibleEn(rangoFechas)
-        if(!alojamientoDisponible){ 
-            throw new ReservaConflict("No esta disponible en las fechas seleccionadas")
-        } else {
-            reserva.rangoFechas = rangoFechas
-            await this.reservaRepository.update(reserva)
-            return this.toDTO(reserva)
+        if (rangoFechas) {
+            if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
+                throw new ReservaConflict("No está disponible en las fechas seleccionadas");
+            } else {
+                reserva.rangoFechas = rangoFechas;
+            }
+            return null;
         }
+
+        if (cantHuespedes) {
+            if (!reserva.alojamiento.puedenAlojarse(cantHuespedes)) {
+                throw new ReservaConflict("La cantidad de huéspedes excede la capacidad");
+            } else {
+                reserva.cantHuespedes = cantHuespedes;
+            }
+            return null
+        }
+
+        await this.reservaRepository.update(reserva);
+        return this.toDTO(reserva);
     }
+
       
     toDTO(reserva) {
         return {
