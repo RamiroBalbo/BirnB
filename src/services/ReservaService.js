@@ -1,4 +1,5 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
+import {ReservaConflict} from "../exceptions/reservaConflict.js";
 
 export class ReservaService {
     constructor(reservaRepo) {
@@ -39,7 +40,13 @@ export class ReservaService {
          return this.toDTO(nuevaReserva)
     }
 
-    async findAllByUser(userId, page, limit) {
+    async findById(id) {
+        let reserva = await this.reservaRepository.findById(id)
+
+        return reserva ? this.toDTO(reserva) : null
+    }
+
+    async findAllByUser(userId, {page, limit}) {
         const pageNum = Number(page)
         const limitNum = Number(limit)
 
@@ -56,6 +63,20 @@ export class ReservaService {
             total: total,
             total_pages: total_pages,
             data: data
+        }
+    }
+
+    async update(id, { rangoFechas }) {
+        const reserva = await this.reservaRepository.findById(id)
+        if (!reserva) { return {error: "Not found"} }
+
+        const alojamientoDisponible = reserva.alojamiento.estasDisponibleEn(rangoFechas)
+        if(!alojamientoDisponible){ 
+            throw new ReservaConflict("No esta disponible en las fechas seleccionadas")
+        } else {
+            reserva.rangoFechas = rangoFechas
+            await this.reservaRepository.update(reserva)
+            return this.toDTO(reserva)
         }
     }
       
