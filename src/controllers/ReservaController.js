@@ -50,17 +50,16 @@ export class ReservaController {
 
     update = async (req, res) => {
         const id = Number(req.params.id)
-        const { rangoFechas } = req.body
 
         const resultUserId = idSchema.safeParse(id)
         if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
 
-        const updateReservaSchema = reservaSchema.pick({rangoFechas: true }).partial()
-        const resultBody = updateReservaSchema.safeParse({ rangoFechas })
+        const updateReservaSchema = reservaSchema.pick({cantHuespedes: true, rangoFechas: true }).partial()
+        const resultBody = updateReservaSchema.safeParse(req.body)
 
         if (!resultBody.success) { throw new ReservaBadRequest(resultBody.error.issues)}
 
-        const actualizado = await this.reservaService.update(id, { rangoFechas })
+        const actualizado = await this.reservaService.update(id, req.body)
         if (!actualizado) { return {error: "No se pudo actualizar la reserva"} }
 
         res.json(actualizado)
