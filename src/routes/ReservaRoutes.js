@@ -2,7 +2,7 @@ import { ReservaController } from "../controllers/ReservaController.js";
 import express from "express";
 import {reservaErrorHandler} from "../middlewares/reservaMiddleware.js";
 
-export function reservaRoutes(app, getController) {
+export function reservaRoutes(getController) {
     const router = express.Router();
 
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
@@ -26,8 +26,12 @@ export function reservaRoutes(app, getController) {
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    router.patch("/reserva/:id", (req, res) => {
-        getController(ReservaController)
+    router.put("/reserva/:id", (req, res, next) => {
+        try {
+            getController(ReservaController)
+        } catch (err) {
+            next(err)
+        }
     })
 
     //middleware para manejar los errores 404

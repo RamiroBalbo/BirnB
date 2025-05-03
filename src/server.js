@@ -36,7 +36,7 @@ export class Server {
 
     // Inicia todas las funciones con sus respectivos endpoints
     configureRoutes() {
-        reservaRoutes(this.app, this.getController.bind(this));
+        reservaRoutes(this.getController.bind(this));
     }
 
     // Levanta el servidor
