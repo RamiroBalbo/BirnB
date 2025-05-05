@@ -1,5 +1,6 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
 import {ReservaConflict} from "../exceptions/reservaConflict.js";
+import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
 
 export class ReservaService {
     constructor(reservaRepo) {
@@ -8,7 +9,7 @@ export class ReservaService {
    
     async create(reserva) {
         const {
-            usuario,
+            huespedReservador,
             cantidadHuespedes,
             alojamiento,
             rangoFechas,
@@ -27,7 +28,7 @@ export class ReservaService {
         // }
 
         const nuevaReserva = new Reserva({
-            huespedReservador: usuario,
+            huespedReservador,
             cantidadHuespedes,
             alojamiento,
             rangoFechas,
@@ -39,6 +40,39 @@ export class ReservaService {
 
          return this.toDTO(nuevaReserva)
     }
+    async post(idReserva, cambioEstadoReserva) {
+        const reserva = await this.reservaRepository.findById(idReserva);
+    
+        if (!reserva) {
+          return { error: "Reserva no encontrada" };
+        }
+        const fechaActual = new Date();
+        const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
+    
+        const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
+    
+        if (fechaActual > fechaInicio) {
+          return { error: "No se puede cancelar la reserva" };
+        }
+        if (reserva.estado === estado) {
+          return { error: "La reserva ya tiene el estado" };
+        }
+    
+        new CambioEstadoReserva({
+          fecha,
+          estado,
+          reserva,
+          usuario,
+          motivo,
+        });
+    
+        const reservaActualizada = await this.reservaRepository.saveUpdate(
+          reserva
+        );
+        return this.toDTO(reservaActualizada);
+      }
+
+
 
     async findById(id) {
         let reserva = await this.reservaRepository.findById(id)
@@ -95,14 +129,26 @@ export class ReservaService {
       
     toDTO(reserva) {
         return {
-            reservaid : reserva.id,
-            estado: reserva.estado,
-            fechaAlta: reserva.fechaAlta,
-            huespedReservador: reserva.huespedReservador,
-            cantidadHuespedes: reserva.cantHuespedes,
-            alojamiento: reserva.alojamiento,
-            rangoFechas: reserva.rangoFechas,
-            precioPorNoche: reserva.precioPorNoche
+          reservaid: reserva.id,
+          alojamiento: {
+            id: reserva.alojamiento.id,
+            nombre: reserva.alojamiento.nombre,
+            precioPorNoche: reserva.precioPorNoche, 
+            direccion: reserva.alojamiento.direccion?.ciudad,
+            caracteristica : reserva.alojamiento.caracteristica
+          },
+          huespedReservador: {
+            id: reserva.huespedReservador.id,
+            nombre: reserva.huespedReservador.nombre,
+          },
+          estado: reserva.estado,
+          fechaAlta: reserva.fechaAlta,
+          cantidadHuespedes: reserva.cantHuespedes,
+          rangoFechas: {
+            fechaInicio: reserva.rangoFechas.fechaInicio,
+            fechaFin: reserva.rangoFechas.fechaFin,
+          },
+          precioNoche: reserva.precioPorNoche,
         };
-    }
+      }
 }
