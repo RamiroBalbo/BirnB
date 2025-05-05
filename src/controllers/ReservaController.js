@@ -2,6 +2,7 @@ import reservaSchema from "../schemas/reservaSchema.js"
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import ReservaBadRequest from "../exceptions/reservaBadRequest.js";
 import {idSchema} from "../schemas/idSchema.js";
+import validarCambioEstado from "../schemas/cambioEstadoSchema.js";
 
 export class ReservaController {
     constructor(reservaService) {
@@ -28,6 +29,33 @@ export class ReservaController {
         return res.status(201).json(nuevaReserva)
 
     }
+
+    cancelarReserva = async (req, res) => {
+        const idReserva = Number(req.params.id);
+        if (!idReserva) {
+          return res.status(400).json({ error: "Debe ser un valor numerico" });
+        }
+    
+        const resultBody = validarCambioEstado.safeParse(req.body);
+    
+        if (!resultBody.success) {
+          return res.status(400).json({
+            detalles: resultBody.error.format(),
+          });
+        }
+    
+        const cambioEstado = resultBody.data;
+        const nuevaReserva = await this.reservaService.post(idReserva,cambioEstado);
+    
+        if (nuevaReserva.error) {
+          return res.status(400).json({ message: nuevaReserva.error });
+        }
+    
+        return res.status(201).json({
+          message: "Reserva cancelada",
+          nuevaReserva,
+        });
+      };
 
     findAllByUser = async (req , res) => {
         const userId = Number(req.params.id)
