@@ -6,14 +6,22 @@ export function reservaRoutes(getController) {
     const router = express.Router();
 
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-    router.post("/reserva", (req, res) => {
-        getController(ReservaController).create(req,res)
-    })
+    router.post("/reserva", async (req, res, next) => {
+        try {
+          await getController(ReservaController).create(req, res);
+        } catch (err) {
+          next(err);
+        }
+      });
 
     // Cancelación de una reserva antes de su fecha de inicio.
-    router.post("/reserva", (req, res) => {
-        getController(ReservaController)
-    }) // Es un post porque hay que instanciar una reserva
+    router.post("/reserva/:id/cancelar", async (req, res, next) => {
+        try {
+           await getController(ReservaController).cancelarReserva(req, res);
+        } catch (err) {
+          next(err);
+        }
+      }); // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
     router.get("/reserva/historial/:userId", (req, res, next) => {
@@ -36,4 +44,5 @@ export function reservaRoutes(getController) {
 
     //middleware para manejar los errores 404
     router.use(reservaErrorHandler)
+    return router
 }
