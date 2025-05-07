@@ -24,5 +24,4 @@ setupSwagger(app);
 const port = process.env.SERVER_port ?? 3000;
 app.listen(port, () => {
   console.log(`Servidor corriendo en http://localhost:${port}`);
-  console.log(`Documentación Swagger: http://localhost:${port}/api-docs`);
 });

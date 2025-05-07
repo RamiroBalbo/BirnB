@@ -23,7 +23,7 @@ export class AlojamientoRepositorioMemoria {
     this.alojamientos.push(alojamiento1);
   }
 
-  findAll(pageNum, limitNum) {
+  async findAll(pageNum, limitNum) {
     const offset = (pageNum - 1) * limitNum;
     const totalItems = this.alojamientos.length;
     const totalPages = Math.ceil(totalItems / limitNum);
@@ -38,8 +38,11 @@ export class AlojamientoRepositorioMemoria {
       items
     };
   }
+  async findByName(nombre) {
+    return this.alojamientos.find(alojamiento => alojamiento.nombre === nombre);
+  };
 
-  save(alojamiento) {
+  async save(alojamiento) {
     this.alojamientos.push(alojamiento);
     return alojamiento;
   }

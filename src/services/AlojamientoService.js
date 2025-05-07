@@ -1,17 +1,24 @@
+import { alojamientoAlreadyExistsException } from "../exceptions/alojamientoAlreadyExistsException.js";
+
 export class AlojamientoService {
   constructor(AlojamientoRepositorioMemoria) {
     this.repositorio = AlojamientoRepositorioMemoria;
   }
 
-  getAll({ page = 1, limit = 10 }) {
+  async getAll({ page = 1, limit = 10 }) {
     const pageNum = Math.max(1, Number(page));
     const limitNum = Math.min(Math.max(1, Number(limit)), 100);
-    return this.repositorio.findAll(pageNum, limitNum);
+    return await this.repositorio.findAll(pageNum, limitNum);
   }
 
-  create(alojamiento) {
+  async create(alojamiento) {
     if (!alojamiento.nombre || !alojamiento.precioPorNoche) {
       throw new Error('Faltan datos obligatorios');
+    }
+    const existe = await this.repositorio.findByName(alojamiento.nombre);
+    
+    if (existe) {
+      throw new alojamientoAlreadyExistsException(alojamiento.nombre);
     }
 
     const nuevoAlojamiento = {
@@ -32,6 +39,6 @@ export class AlojamientoService {
       fotos: []
     };
 
-    return this.repositorio.save(nuevoAlojamiento);
+    return await this.repositorio.save(nuevoAlojamiento);
   }
 }
