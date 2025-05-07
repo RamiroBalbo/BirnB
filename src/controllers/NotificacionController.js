@@ -3,56 +3,63 @@ export class NotificacionController {
         this.notiService = notiService
     }
 
-    obtenerNotificacionesLeidasDeUnUsuario(req, res) {
-        const { usuario } = req.params
-        if(usuario !== typeof Usuario) { //Hay que ver si es necesario pasar el usuario completo o seria mejor agregarle
-                                         //un atributo ID al usuario y pasar eso, ya que la info completa del usuario
-                                         //no es requerida
-            return res.status(400).json({ error: 'El parametro Usuario es requerido.' })
-        }
-
-        notisLeidasDelUsuario = this.notiService.obtenerNotisLeidasDeUnUsuario(usuario)
-        return res.status(201).json({
-            //devolver notificaciones leidas en paginas
-        })
+    async findAll(req, res) {
+        const {page = 1, limit = 10} = req.query
+        const notificacionesPaginadas = await this.notiService.findAll({page, limit})
+        res.status(200).json(notificacionesPaginadas)
     }
 
-    obtenerNotificacionesNoLeidasDeUnUsuario(req, res) {
-        const { usuario } = req.params
-        if(usuario !== typeof Usuario) { //Hay que ver si es necesario pasar el usuario completo o seria mejor agregarle
-                                         //un atributo ID al usuario y pasar eso, ya que la info completa del usuario
-                                         //no es requerida
-            return res.status(400).json({ error: 'El parametro Usuario es requerido.' })
+    async findAnUserNotification(req, res) {
+        const userId = Number(req.params.userId)
+        const notiId = Number(req.params.notiId)
+
+        if((typeof userId !== "number") || (typeof notiId !== "number")) { 
+            return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
         }
 
-        notisNoLeidasDelUsuario = this.notiService.obtenerNotisNoLeidasDeUnUsuario(usuario)
-        return res.status(201).json({
-            //devolver notificaciones no leidas en paginas
-        })
+        notificacion = await this.notiService.findByUserAndId(userId, notiId)
+        res.status(200).json(notificacion)
     }
 
-    marcarNotificacionComoLeida(req, res) {
-        const { usuario, notificacion } = req.params
+    async obtenerNotisLeidasDeUnUsuario(req, res) {
+        const userId = Number(req.params.userId)
+        const { page, limit } = req.query
 
-        if(usuario !== typeof Usuario || notificacion !== typeof Notificacion) {
-            return res.status(400).json({ error: 'Los parametros Usuario y Notificacion son requeridos'})
+        if(typeof userId !== "number") { 
+            return res.status(400).json({ error: "El parametro ID de usuario es requerido" })
         }
-        
+
+        notisLeidasDelUsuario = await this.notiService.obtenerNotisLeidasDeUnUsuario(userId, {page, limit})
+        return res.status(200).json(notisLeidasDelUsuario)
+    }
+
+    async obtenerNotisNoLeidasDeUnUsuario(req, res) {
+        const userId = Number(req.params.userId)
+        const { page, limit } = req.query
+
+        if(typeof userId !== "number") {
+            return res.status(400).json({ error: "El parametro ID de usuario es requerido" })
+        }
+
+        notisNoLeidasDelUsuario = await this.notiService.obtenerNotisNoLeidasDeUnUsuario(userId, {page, limit})
+        return res.status(201).json(notisNoLeidasDelUsuario)
+    }
+
+    async marcarNotificacionComoLeida(req, res) {
+        const userId = Number(req.params.userId)
+        const notificacion = req.body
+        const { mensaje, usuario } = notificacion
+
+        if (!mensaje || !usuario || typeof userId !== "number") {
+            return res.status(400).json({ error: "Datos invalidos" })
+        }
+
         try {
-            this.notiService.marcarNotificacionComoLeidaDeUnUsuario({usuario, notificacion})
-            return res.status(200).json({ message: 'Notificacion marcada como leida exitosamente'})
+            notificacionMarcada = await this.notiService.marcarNotificacionComoLeidaDeUnUsuario({userId, notificacion})
+            return res.status(200).json(notificacionMarcada)
         }
-        catch (error) {
-            res.status(400).json({ error: error.message}) //Ver el tema de los nros de error, xq no creo que sea
-                                                          //lo mismo los dos tipos de errores
+        catch (error) { 
+            throw error
         }
-    }
-
-    obtenerTodasLasNotificaciones(req, res) {
-        const notificaciones = this.notiService.obtenerTodasLasNotificaciones()
-
-        return res.status(201).json({
-            //devolver todas las notificaciones en paginas
-        })
     }
 }
