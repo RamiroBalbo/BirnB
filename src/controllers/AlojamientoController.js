@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { alojamientoNotFoundException } from "../exceptions/alojamientoNotFoundExceptions.js";
+import { alojamientoAlreadyExistsException } from "../exceptions/alojamientoAlreadyExistsException.js";
 
 // Esquema de validación para crear un alojamiento
 const alojamientoSchema = z.object({
@@ -29,8 +31,11 @@ export class AlojamientoController {
     try {
       const alojamientosPaginados = await this.servicio.getAll({ page, limit });
       res.status(200).json(alojamientosPaginados);
-    } catch (error) {
-      res.status(500).json({ error: 'Error al obtener los alojamientos' });
+    } catch (e) {
+      if(e.constructor.name === alojamientoNotFoundException.name) {
+        return res.status(404).json({ error: e.message });
+      }
+      res.status(500).json({ error: 'Error del servidor al obtener los alojamientos' });
     }
   };
 
@@ -46,9 +51,12 @@ export class AlojamientoController {
 
     try {
       const nuevoAlojamiento = await this.servicio.create(body);
-      res.status(201).json(nuevoAlojamiento);
-    } catch (error) {
-      res.status(500).json({ error: 'Error al crear el alojamiento' });
+      return res.status(201).json(nuevoAlojamiento);
+    } catch (e) {
+      if(e.constructor.name === alojamientoAlreadyExistsException.name) {
+        return res.status(404).json({ error: e.message });
+      }
+      res.status(500).json({ error: 'Error del servidor al crear el alojamiento' });
     }
   };
 }

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "start": "node app.js",
+    "start": "node src/app.js",
     "dev": "nodemon src/app.js",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "test:watch": "npm test -- --watchAll",
