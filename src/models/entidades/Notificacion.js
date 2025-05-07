@@ -1,3 +1,5 @@
+import { NotificationAlreadyReadError } from "../../exceptions/notificationException/notificationAlreadyRead"
+
 export class Notificacion {
 
     #id             // Integer
@@ -17,7 +19,7 @@ export class Notificacion {
 
     marcarComoLeida() {
         if(this.#leida) {
-            throw new Error("La notificación ya fue marcada como leída."); //Hacer try and catch en la parte de service
+            throw new NotificationAlreadyReadError(this.id); //Hacer try and catch en la parte de service
         }
 
         this.#leida = true
@@ -40,6 +42,11 @@ export class Notificacion {
     get fechaLeida() {
         return this.#fechaLeida
     }
+
+    set id(id) {
+        this.#id = id
+    }
+
     get id() {
         return this.#id
     }
