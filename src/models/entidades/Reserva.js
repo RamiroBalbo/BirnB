@@ -1,6 +1,6 @@
-import { factoryNotificacion } from "./factories/FactoryNotificacion"
-import { EstadoReserva } from "./enums/EstadoReserva"
-import { minutosEntre } from "../../utils/minutosEntre"
+
+import { factoryNotificacion } from "./factories/FactoryNotificacion.js"
+import { EstadoReserva } from "./enums/EstadoReserva.js"
 
 export class Reserva {
     #fechaAlta          // Date
