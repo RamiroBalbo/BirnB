@@ -1,6 +1,7 @@
 import { AlojamientoModel } from "../models/AlojamientoModel"
 
 export class AlojamientoMongoRepository {
+    /*
     async crear(alojamiento) {
         const creado = await AlojamientoModel.create(alojamiento)
         return creado.toObject()
@@ -22,4 +23,5 @@ export class AlojamientoMongoRepository {
         const res = await AlojamientoModel.findByIdAndDelete(id)
         return res !== null
     }
+    */
 }
