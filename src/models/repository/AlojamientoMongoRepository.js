@@ -1,27 +1,34 @@
 import { AlojamientoModel } from "../models/AlojamientoModel"
 
 export class AlojamientoMongoRepository {
-    /*
-    async crear(alojamiento) {
-        const creado = await AlojamientoModel.create(alojamiento)
-        return creado.toObject()
+    async findAll(pageNum, limitNum) {
+        const skip = (pageNum - 1) * limitNum;
+        const totalItems = await AlojamientoModel.countDocuments();
+        const totalPages = Math.ceil(totalItems / limitNum);
+
+        const items = await AlojamientoModel
+            .find()
+            .skip(skip)
+            .limit(limitNum)
+            .lean(); // .lean() mejora performance si no necesitás instancias Mongoose
+
+        return {
+            page: pageNum,
+            limit: limitNum,
+            totalItems,
+            totalPages,
+            items
+        };
     }
 
-    async buscarPorId(id) {
-        return AlojamientoModel.findById(id).lean()
+    async findByName(nombre) {
+        return await AlojamientoModel.findOne({ nombre }).lean();
     }
 
-    async listar() {
-        return AlojamientoModel.find().lean()
+    async save(alojamiento) {
+        const nuevo = new AlojamientoModel(alojamiento);
+        await nuevo.save();
+        return nuevo.toObject();
     }
 
-    async actualizar(id, data) {
-        return AlojamientoModel.findByIdAndUpdate(id, data, { new: true }).lean()
-    }
-
-    async eliminar(id) {
-        const res = await AlojamientoModel.findByIdAndDelete(id)
-        return res !== null
-    }
-    */
 }
