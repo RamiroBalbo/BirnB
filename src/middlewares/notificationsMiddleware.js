@@ -19,5 +19,7 @@ export function notificationErrorHandler(err, req, res, next) {
         res.status(403).json({error: err.message})
         return
     }
+
+    return res.status(500).json({ error: 'Error del servidor' })
 }
 
