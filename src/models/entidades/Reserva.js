@@ -1,5 +1,6 @@
-import { factoryNotificacion } from "./factories/FactoryNotificacion"
-import { EstadoReserva } from "./enums/EstadoReserva"
+
+import { factoryNotificacion } from "./factories/FactoryNotificacion.js"
+import { EstadoReserva } from "./enums/EstadoReserva.js"
 
 export class Reserva {
     #fechaAlta          // Date
@@ -9,6 +10,7 @@ export class Reserva {
     #rangoFechas        // RangoFEchas
     #estado             // EstadoReserva
     #precioPorNoche     // Double
+    #notifChecksEnviada = false //Boolean
 
 
     constructor({ huespedReservador, cantHuespedes, alojamiento
@@ -22,8 +24,8 @@ export class Reserva {
         this.#estado                = EstadoReserva.PENDIENTE
         this.#fechaAlta             = new Date()
 
-        
-        factoryNotificacion.seCreoReserva(this)
+        factoryNotificacion.crearReserva(this)  
+                                               
     }
 
 
@@ -45,6 +47,10 @@ export class Reserva {
         if (nuevoEstado === EstadoReserva.CANCELADA) {
             factoryNotificacion.seCanceloReserva(this, motivo)
         }
+
+        if (nuevoEstado == EstadoReserva.RECHAZADA) {
+            factoryNotificacion.seRechazoReserva(this, motivo)
+        }
     }
     
     
@@ -52,6 +58,16 @@ export class Reserva {
         return this.#rangoFechas.seSolapaCon(rangoFechas)
     }
 
+    revisarCheckInYCheckOut() {
+        const ahora = new Date()
+        const checkIn = this.#alojamiento.horarioCheckIn()
+        const checkOut = this.#alojamiento.horarioCheckOut()
+
+        if (minutosEntre(ahora, checkIn) < 60 && this.#notifChecksEnviada) {
+            factoryNotificacion.recordarCheckInYCheckOut(this)
+            this.#notifChecksEnviada = true
+          }
+    }
 
     get alojamiento() {
         return this.#alojamiento
@@ -82,8 +98,5 @@ export class Reserva {
     get precioPorNoche() {
         return this.#precioPorNoche
     }
-
-
-
 
 }
