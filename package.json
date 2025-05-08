@@ -7,14 +7,14 @@
     "lint": "eslint .",
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "test:watch": "npm test -- --watchAll",
     "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPattern=unit",
-    "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPattern=integration"
+    "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPattern=integration",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nicolasrey9/tp-prototipo.git"
+    "url": "git+https://github.com/ddso-utn/2025-1c-lu-sa-grupo-05.git"
   },
   "author": "",
   "license": "ISC",
