@@ -28,4 +28,4 @@ const reservaSchema = new Schema({
 })
 
 reservaSchema.loadClass(Reserva)
-export const ReservaoModel = model('Reserva', reservaSchema)
+export const ReservaModel = model('Reserva', reservaSchema)
