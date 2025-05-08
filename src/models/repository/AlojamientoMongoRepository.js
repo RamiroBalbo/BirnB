@@ -10,7 +10,7 @@ export class AlojamientoMongoRepository {
             .find()
             .skip(skip)
             .limit(limitNum)
-            .lean(); // .lean() mejora performance si no necesitás instancias Mongoose
+            .lean();
 
         return {
             page: pageNum,
