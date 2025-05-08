@@ -1,4 +1,4 @@
-import { AlojamientoModel } from "../models/AlojamientoModel"
+import { AlojamientoModel } from "../dbModels/AlojamientoModel"
 
 export class AlojamientoMongoRepository {
     async findAll(pageNum, limitNum) {
