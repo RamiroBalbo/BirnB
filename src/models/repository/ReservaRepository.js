@@ -22,5 +22,13 @@ export class ReservaRepository {
         return reserva; 
         
     }
+    saveUpdate(reservaActualizada) {
+        const index = this.reservas.findIndex((r) => r.id === reservaActualizada.id);
+        if (index !== -1) {
+          return (this.reservas[index] = reservaActualizada);
+        } else {
+          throw new Error("No se pudo actualizar reserva");
+        }
+      }
 
 }
