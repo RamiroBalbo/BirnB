@@ -42,7 +42,6 @@ export function reservaRoutes(getController) {
         }
     })
 
-    //middleware para manejar los errores 404
     router.use(reservaErrorHandler)
     return router
 }
