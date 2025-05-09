@@ -22,11 +22,6 @@ app.use('/health', healthRouter)
 
 app.use('/notificacion', notificacionRouter)
 
-// Configuración de dependencias de Reserva
-const reservaRepo = new ReservaRepository();
-const reservaService = new ReservaService(reservaRepo);
-const reservaController = new ReservaController(reservaService);
-
 // Registro del controlador en el servidor
 server.setController(ReservaController, reservaController);
 
