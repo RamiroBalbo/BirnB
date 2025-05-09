@@ -1,5 +1,4 @@
 import express from "express";
-import { reservaRoutes } from "./routes/ReservaRoutes.js";
 
 export class Server {
     #controllers = {}
@@ -21,22 +20,14 @@ export class Server {
         this.#controllers[controllerClass.name] = controller;
     }
 
-    // Trae un controlador de #controllers
-    getController(controllerClass) {
-        const controller = this.#controllers[controllerClass.name];
-        if (!controller) {
-            throw new Error("Controller missing for the given route.");
-        }
-        return controller;
+    configureRoutes() {
+        this.#routes.forEach((r) => {
+            this.app.use(r)
+        })
     }
 
     addRoute(route) {
         this.#routes.push(route)
-    }
-
-    // Inicia todas las funciones con sus respectivos endpoints
-    configureRoutes() {
-        reservaRoutes(this.getController.bind(this));
     }
 
     // Levanta el servidor
