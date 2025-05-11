@@ -8,7 +8,7 @@ import { ReservaRepository } from "./models/repository/ReservaRepository.js";
 import { ReservaService } from "./services/ReservaService.js";
 import { ReservaController } from "./controllers/ReservaController.js";
 import {routes} from "./routes/Routes.js";
-import alojamientoRouter from './routes/alojamientoRouter.js';
+import alojamientoRouter from './routes/alojamientoRoutes.js';
 import  swaggerRouter from './routes/swaggerRoutes.js';
 
 const app = express()
