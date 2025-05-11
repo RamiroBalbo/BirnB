@@ -37,11 +37,19 @@ fotoSchema.loadClass(Foto)
 
 const alojamientoSchema = new Schema({
     anfitrion: { 
-        type: mongoose.Schema.Types.ObjectId, ref:'Usuario'
+        type: mongoose.Schema.Types.ObjectId,
+        ref:'Usuario'
     },         
-    nombre: { type: String, required: true, trim: true },             
+    nombre: { 
+        type: String, 
+        required: true, 
+        trim: true 
+    },             
     descripcion: String,      
-    precioPorNoche: { type: Number, min: 0 },   
+    precioPorNoche: { 
+        type: Number, 
+        min: 0 
+    },   
     moneda: {
         type: String,
         enum: Object.values(Moneda),
@@ -50,7 +58,10 @@ const alojamientoSchema = new Schema({
     horarioCheckIn: String,  
     horarioCheckOut: String,  
     direccion: direccionSchema,          
-    cantHuespedesMax: { type: Number, min: 1 },  
+    cantHuespedesMax: { 
+        type: Number, 
+        min: 1 
+    },  
     caracteristicas: [{
         type: String,
         enum: Object.values(Caracteristica),

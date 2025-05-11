@@ -1,12 +1,16 @@
 import { AlojamientoModel } from "../dbModels/AlojamientoModel"
 
 export class AlojamientoMongoRepository {
+    constructor() {
+        this.model = AlojamientoModel
+    }
+
     async findAll(pageNum, limitNum) {
         const skip = (pageNum - 1) * limitNum;
-        const totalItems = await AlojamientoModel.countDocuments();
+        const totalItems = await this.model.countDocuments();
         const totalPages = Math.ceil(totalItems / limitNum);
 
-        const items = await AlojamientoModel
+        const items = await this.model
             .find()
             .skip(skip)
             .limit(limitNum)
@@ -22,11 +26,11 @@ export class AlojamientoMongoRepository {
     }
 
     async findByName(nombre) {
-        return await AlojamientoModel.findOne({ nombre }).lean();
+        return await this.model.findOne({ nombre }).lean();
     }
 
     async save(alojamiento) {
-        const nuevo = new AlojamientoModel(alojamiento);
+        const nuevo = new this.model(alojamiento);
         await nuevo.save();
         return nuevo.toObject();
     }

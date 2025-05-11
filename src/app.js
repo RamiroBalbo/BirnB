@@ -2,7 +2,6 @@ import express from 'express'
 import "dotenv/config"
 import healthRouter from './routes/health.js' 
 import notificacionRouter from './routes/notificacionRouter.js'
-import healthRouter from './routes/health.js'
 import { Server } from "./server.js";
 import { ReservaRepository } from "./models/repository/ReservaRepository.js";
 import { ReservaService } from "./services/ReservaService.js";
