@@ -68,7 +68,8 @@ const alojamientoSchema = new Schema({
         required: true
     }],    
     reservas: [{ 
-        type: mongoose.Schema.Types.ObjectId, ref:'Reserva'
+        type: mongoose.Schema.Types.ObjectId, 
+        ref:'Reserva'
     }],        
     fotos: [fotoSchema] 
 })

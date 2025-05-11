@@ -4,7 +4,8 @@ import { Notificacion } from "../entidades/Notificacion"
 const notificacionSchema = new Schema({
     id: Number,
     usuario: {
-        type: mongoose.Schema.Types.ObjectId, ref: 'Usuario'
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'Usuario'
     },
     mensaje: String,
     fechaAlta: Date,
