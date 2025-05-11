@@ -1,55 +1,80 @@
-import { z } from "zod";
-import { alojamientoExceptionMiddleware } from "../middlewares/alojamientoExceptionMiddleware.js";
-
-// Esquema de validación para crear un alojamiento
-const alojamientoSchema = z.object({
-  anfitrion: z.string().min(1),
-  nombre: z.string().min(1),
-  descripcion: z.string().min(1),
-  precioPorNoche: z.number().positive(),
-  moneda: z.enum(['USD', 'EUR', 'ARS']),
-  horarioCheckIn: z.string().min(1),
-  horarioCheckOut: z.string().min(1),
-  direccion: z.object({
-    ciudad: z.string().min(1),
-    pais: z.string().min(1)
-  }),
-  cantHuespedesMax: z.number().positive(),
-  caracteristicas: z.array(z.string()).nonempty()
-});
-
 export class AlojamientoController {
-  constructor(servicio) {
-    this.servicio = servicio;
+  constructor(alojamientoService) {
+    this.alojamientoService = alojamientoService; 
+}
+async findAll(req, res, next) {
+  try {
+    const alojamientos = await this.alojamientoService.findAll();
+    res.status(200).json(alojamientos);
+  }catch (error) {
+    next(error);
   }
-
-  // GET /alojamientos
-  obtenerTodos = async (req, res) => {
-    const { page = 1, limit = 10 } = req.query;
-
-    try {
-      const alojamientosPaginados = await this.servicio.getAll({ page, limit });
-      res.status(200).json(alojamientosPaginados);
-    } catch (e) {
-      alojamientoExceptionMiddleware(e, res);
+}
+async create(req, res, next) {
+  try {
+    const alojamiento = await this.alojamientoService.create(req.body);
+    res.status(201).json(alojamiento);
+  } catch (error) {
+    next(error);
+  }
+}
+async delete(req, res, next) {
+  try {
+    await this.alojamientoService.delete(req.params.id);
+    res.status(204).send();
+  }
+  catch (error) {
+    next(error);
+  }
+}
+async findByCantHuespedesMax(req, res, next) {
+  try {
+    const { cantHuespedesMax } = req.params;
+    const alojamientos = await this.alojamientoService.findByCantHuespedesMax(cantHuespedesMax);
+    if (alojamientos.length === 0) {
+      return res.status(404).json({ message: 'No se encontraron alojamientos' });
     }
-  };
-
-  // POST /alojamientos
-  crearAlojamiento = async (req, res) => {
-    const body = req.body;
-    const resultBody = alojamientoSchema.safeParse(body);
-
-    if (resultBody.error) {
-      res.status(400).json(resultBody.error.issues);
-      return;
+    res.status(200).json(alojamientos);
+  } catch (error) {
+    next(error);
+  }
+}
+async findByRangoPrecio(req, res, next) {
+  try {
+    const { min, max } = req.query;
+    const alojamientos = await this.alojamientoService.findByRangoPrecio(min, max);
+    if (alojamientos.length === 0) {
+      return res.status(404).json({ message: 'No se encontraron alojamientos' });
     }
-
-    try {
-      const nuevoAlojamiento = await this.servicio.create(body);
-      return res.status(201).json(nuevoAlojamiento);
-    } catch (e) {
-      alojamientoExceptionMiddleware(e,res);
+    res.status(200).json(alojamientos);
+  } catch (error) {
+    next(error);
+  }
+}
+async findByCaracteristicas(req, res, next) {
+  try {
+    const { caracteristicas } = req.query;
+    const alojamientos = await this.alojamientoService.findByCaracteristicas(caracteristicas);
+    if (alojamientos.length === 0) {
+      return res.status(404).json({ message: 'No se encontraron alojamientos' });
     }
-  };
+    res.status(200).json(alojamientos);
+  } catch (error) {
+    next(error);
+  }
+}
+// DEBERIA MOSTRAR UN DESPLEGABLE EN EL FRONT CON LAS CIUDADES Y PAISES
+// LA PERSONA ELIGE DE AHI Y ENVIA EL ID DE LA UBICACION
+// async findByUbicacion(req, res, next) {
+//   try {
+//     const { ciudad, pais } = req.query;
+//     const alojamientos = await this.alojamientoService.findByUbicacion(ciudad, pais);
+//     if (alojamientos.length === 0) {
+//       return res.status(404).json({ message: 'No se encontraron alojamientos' });
+//     }
+//     res.status(200).json(alojamientos);
+//   } catch (error) {
+//     next(error);
+//   }
+// }
 }
