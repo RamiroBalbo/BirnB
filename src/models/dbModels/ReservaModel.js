@@ -10,13 +10,21 @@ const rangoFechasSchema = new Schema({
 rangoFechasSchema.loadClass(RangoFechas)
 
 const reservaSchema = new Schema({
-    fechaAlta: { type: Date, default: Date.now },
-    huespedReservador: {
-        type: mongoose.Schema.Types.ObjectId, ref: 'Usuario'
+    fechaAlta: { 
+        type: Date, 
+        default: Date.now 
     },
-    cantHuespedes: { type: Number, min: 1 },
+    huespedReservador: {
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'Usuario'
+    },
+    cantHuespedes: { 
+        type: Number, 
+        min: 1 
+    },
     alojamiento: {
-        type: mongoose.Schema.Types.ObjectId, ref: 'Alojamiento'
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'Alojamiento'
     },
     rangoFechas: rangoFechasSchema,
     estado: {
@@ -24,7 +32,10 @@ const reservaSchema = new Schema({
         enum: Object.values(EstadoReserva),
         required: true
     },
-    precioPorNoche: { type: Number, min: 0 }
+    precioPorNoche: { 
+        type: Number, 
+        min: 0 
+    }
 })
 
 reservaSchema.loadClass(Reserva)
