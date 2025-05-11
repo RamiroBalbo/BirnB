@@ -14,6 +14,8 @@ export class AlojamientoMongoRepository {
             .find()
             .skip(skip)
             .limit(limitNum)
+            .populate('anfitrion') 
+            .populate('reservas')
             .lean();
 
         return {
@@ -26,7 +28,11 @@ export class AlojamientoMongoRepository {
     }
 
     async findByName(nombre) {
-        return await this.model.findOne({ nombre }).lean();
+        return await this.model
+        .findOne({ nombre })
+        .populate('anfitrion') 
+        .populate('reservas')
+        .lean();
     }
 
     async save(alojamiento) {
