@@ -7,4 +7,5 @@ export function configureRoutes(app, getController) {
     registerAlojamientoRoutes(app, getController);
     registerReservaRoutes(app, getController);
     registerNotificationRoutes(app, getController);
+    //TODO: Faltan los swagger routes
 }
