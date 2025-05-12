@@ -21,9 +21,9 @@ export class AlojamientoNotFoundException extends AppError {
   }
 }
 
-export class ReservaValidation extends AppError {
-  constructor(detalle) {
-    super(`Solicitud de reserva inválida: ${detalle}`, 400);
+export class ReservaValidationError extends AppError {
+  constructor(mensaje) {
+    super(`Solicitud de reserva inválida: ${mensaje}`, 400);
   }
 }
 
