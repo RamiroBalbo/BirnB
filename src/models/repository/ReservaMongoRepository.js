@@ -33,7 +33,10 @@ export class AlojamientoMongoRepository {
     async save(reserva) {
         const nuevo = new this.model(reserva);
         await nuevo.save();
-        return nuevo.toObject();
+        return nuevo
+            .toObject()
+            .populate('huespedReservador')
+            .populate('alojamiento');
     }
 
     async saveUpdate(reservaActualizada) {
@@ -44,7 +47,9 @@ export class AlojamientoMongoRepository {
         );
 
         if (updated) {
-            return updated;
+            return updated
+                .populate('huespedReservador')
+                .populate('alojamiento');
         } else {
             throw new Error("No se pudo actualizar reserva"); //TODO cambiar error
         }
