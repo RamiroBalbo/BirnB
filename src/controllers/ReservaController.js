@@ -1,7 +1,4 @@
 import reservaSchema from "../schemas/reservaSchema.js"
-import {paginacionSchema} from "../schemas/paginacionSchema.js";
-import ReservaBadRequest from "../exceptions/reservaBadRequest.js";
-import {idSchema} from "../schemas/idSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js";
 
 export class ReservaController {
