@@ -1,7 +1,7 @@
 import { ReservaModel } from "../dbModels/ReservaModel"
 
 
-export class AlojamientoMongoRepository {
+export class ReservaMongoRepository {
     contructor() {
         this.model = ReservaModel
     }

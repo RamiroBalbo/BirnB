@@ -8,7 +8,7 @@ import { AlojamientoController } from "./megasuper/controllers/AlojamientoContro
 import { AlojamientoService } from "./megasuper/services/AlojamientoService.js";
 import { AlojamientoRepositorioMemoria } from "./megasuper/models/repository/AlojamientoRepositorioMemoria.js";
 
-import { AlojamientoMongoRepository } from "./megasuper/models/repository/AlojamientoMongoRepository.js";
+import { ReservaMongoRepository } from "./models/repository/ReservaMongoRepository.js";
 import { ReservaController } from "./controllers/ReservaController.js";
 import { ReservaService } from "./services/ReservaService.js";
 
@@ -31,8 +31,8 @@ const alojamientoRepository = new AlojamientoRepositorioMemoria();
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
-const alojamientoMongoRepository = new AlojamientoMongoRepository();
-const reservaService = new ReservaService(alojamientoMongoRepository);
+const reservaMongoRepository = new ReservaMongoRepository();
+const reservaService = new ReservaService(reservaMongoRepository);
 const reservaController = new ReservaController(reservaService);
 
 const notificacionRepositorio = new NotificacionRepositorio();
