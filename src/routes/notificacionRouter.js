@@ -11,7 +11,7 @@ const repositorio = new NotificacionRepositorio()
 const servicio = new NotificacionService(repositorio)
 const controller = new NotificacionController(servicio)
 
-export default function notificationRoutes(getController) {
+export default function registerNotificationRoutes(getController) {
     
     router.get("/notificaciones", async (req, res, next) => {
         try {

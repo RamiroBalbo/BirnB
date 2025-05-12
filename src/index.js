@@ -42,7 +42,6 @@ const notificacionController = new NotificacionController(notificacionService);
 server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
-//TODO: agregar sus respectivos repositorios, servicios y controladores
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();
