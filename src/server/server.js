@@ -30,7 +30,10 @@ export class Server {
 
   configureRoutes() {
     configureRoutes(this.app, this.getController.bind(this));
-    
+    //TODO: definir estrucutra de middlewares
+    // try catchs van en el controller y NO en el router
+    // 
+
     // Middleware para manejar rutas no encontradas
     this.#app.use((req, res, next) => {
       res.status(404).json({

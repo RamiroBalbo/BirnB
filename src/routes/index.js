@@ -5,4 +5,5 @@ import { registerNotificacionRoutes } from './notificacionRoutes.js';
 
 export function configureRoutes(app, getController) {
     registerAlojamientoRoutes(app, getController);
+    //TODO: cada uno debe agregar su route
 } 
