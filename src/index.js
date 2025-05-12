@@ -40,7 +40,7 @@ const notificacionService = new NotificacionService(notificacionRepositorio);
 const notificacionController = new NotificacionController(notificacionService);
 // Registro de controladores en el servidor
 server.setController(AlojamientoController, alojamientoController);
-server.setController(AlojamientoMongoRepository, reservaController);
+server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
 //TODO: agregar sus respectivos repositorios, servicios y controladores
 
