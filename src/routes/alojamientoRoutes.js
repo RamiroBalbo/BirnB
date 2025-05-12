@@ -13,6 +13,10 @@ export function registerAlojamientoRoutes(app, getController) {
         getController(AlojamientoController).create(req, res, next)
     );
 
+    app.get("/alojamientos?precioMinimo=0&precioMaximo=100", (req, res, next) =>
+        getController(AlojamientoController).findByRangoPrecio(req, res, next)
+    );
+
     // app.delete("/alojamientos/:id", (req, res, next) =>
     //     getController(AlojamientoController).delete(req, res, next)
     // );

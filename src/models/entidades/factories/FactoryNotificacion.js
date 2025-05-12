@@ -28,15 +28,15 @@ export const factoryNotificacion = {
     confirmarReserva(reserva) {
         const quienRealizoLaReserva = reserva.huespedReservador
         const alojamiento = reserva.alojamiento
-        const fechaInicio = reserva.rangoFechas.fechaInicio()
-        const fechaFin = reserva.rangoFechas.fechaFin()
+        const fechaInicio = reserva.rangoFechas.fechaInicio
+        const fechaFin = reserva.rangoFechas.fechaFin
         const horarioCheckIn = alojamiento.horarioCheckIn
         const horarioCheckOut = alojamiento.horarioCheckOut
 
         const mensaje = `
 ✅ *Tu reserva fue confirmada*  
 
-🏠 *Alojamiento:* ${alojamiento.nombre()}
+🏠 *Alojamiento:* ${alojamiento.nombre}
 📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
     *Check-In:* A las ${horarioCheckIn}
     *Check-Out:* A las ${horarioCheckOut}
@@ -50,8 +50,8 @@ export const factoryNotificacion = {
     cancelarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
         const quienRealizoLaReserva = reserva.huespedReservador
-        const fechaInicio = reserva.rangoFechas.fechaInicio()
-        const fechaFin = reserva.rangoFechas.fechaFin()
+        const fechaInicio = reserva.rangoFechas.fechaInicio
+        const fechaFin = reserva.rangoFechas.fechaFin
 
         let mensaje = `
 ❌ *Reserva cancelada por el huésped*  
@@ -70,8 +70,8 @@ export const factoryNotificacion = {
     rechazarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
         const quienRealizoLaReserva = reserva.huespedReservador
-        const fechaInicio = reserva.rangoFechas.fechaInicio()
-        const fechaFin = reserva.rangoFechas.fechaFin()
+        const fechaInicio = reserva.rangoFechas.fechaInicio
+        const fechaFin = reserva.rangoFechas.fechaFin
 
         let mensaje = `
 ❌ *Reserva rechazada por el anfitrion*
