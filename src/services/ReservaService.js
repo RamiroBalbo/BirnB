@@ -80,20 +80,17 @@ export class ReservaService {
         return reserva ? this.toDTO(reserva) : null
     }
 
-    async findAllByUser(userId, {page, limit}) {
-        const pageNum = Number(page)
-        const limitNum = Number(limit)
-
-        let reservas = await this.reservaRepository.findAllByUser(userId, pageNum, limitNum)
+    async findAllByUser(userId, {page = 1, limit = 10}) {
+        let reservas = await this.reservaRepository.findAllByUser(userId, page, limit)
 
         const total = this.reservaRepository.countAll();
-        const total_pages = Math.ceil(total / limitNum);
+        const total_pages = Math.ceil(total / limit);
 
         const data = reservas.map(r => this.toDTO(r))
 
         return {
-            page: pageNum,
-            limit: limitNum,
+            page: page,
+            limit: limit,
             total: total,
             total_pages: total_pages,
             data: data
