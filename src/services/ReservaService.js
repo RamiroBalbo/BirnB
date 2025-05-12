@@ -147,26 +147,17 @@ export class ReservaService {
       
     toDTO(reserva) {
         return {
-          reservaid: reserva.id,
-          alojamiento: {
-            id: reserva.alojamiento.id,
-            nombre: reserva.alojamiento.nombre,
-            precioPorNoche: reserva.precioPorNoche, 
-            direccion: reserva.alojamiento.direccion?.ciudad,
-            caracteristica : reserva.alojamiento.caracteristica
-          },
-          huespedReservador: {
-            id: reserva.huespedReservador.id,
-            nombre: reserva.huespedReservador.nombre,
-          },
-          estado: reserva.estado,
-          fechaAlta: reserva.fechaAlta,
-          cantidadHuespedes: reserva.cantHuespedes,
-          rangoFechas: {
-            fechaInicio: reserva.rangoFechas.fechaInicio,
-            fechaFin: reserva.rangoFechas.fechaFin,
-          },
-          precioNoche: reserva.precioPorNoche,
+            reservaId: reserva.id,
+            alojamientoId: reserva.alojamiento?.id,
+            huespedReservadorId: reserva.huespedReservador?.id,
+            estado: reserva.estado,
+            fechaAlta: reserva.fechaAlta,
+            cantidadHuespedes: reserva.cantHuespedes,
+            rangoFechas: {
+                fechaInicio: reserva.rangoFechas.fechaInicio,
+                fechaFin: reserva.rangoFechas.fechaFin,
+            },
+            precioNoche: reserva.precioPorNoche,
         };
       }
 }

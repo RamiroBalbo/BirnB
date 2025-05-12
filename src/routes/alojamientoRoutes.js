@@ -1,6 +1,6 @@
 import { AlojamientoController } from '../controllers/AlojamientoController.js';
 
-export function registerAlojamientoRoutes(app, getController) {
+export default function registerAlojamientoRoutes(app, getController) {
     app.get("/alojamientos", (req, res, next) =>
         getController(AlojamientoController).findAll(req, res, next)
     );
