@@ -1,6 +1,9 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
 import {ReservaConflict} from "../exceptions/reservaConflict.js";
 import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
+import {ReservaNotFound, ReservaValidationError} from "../exceptions/AppError.js";
+import reservaSchema from "../schemas/reservaSchema.js";
+import {idSchema} from "../schemas/idSchema.js";
 
 export class ReservaService {
     constructor(reservaRepo) {
@@ -76,11 +79,20 @@ export class ReservaService {
 
     async findById(id) {
         let reserva = await this.reservaRepository.findById(id)
+        if (!reserva) {
+            throw new ReservaNotFound(id)
+        }
 
-        return reserva ? this.toDTO(reserva) : null
+        return this.toDTO(reserva)
     }
 
     async findAllByUser(userId, {page = 1, limit = 10}) {
+        const resultUserId = idSchema.safeParse(req.params.userId);
+        if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse({page, limit})
+        if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
+
         let reservas = await this.reservaRepository.findAllByUser(userId, page, limit)
 
         const total = this.reservaRepository.countAll();
@@ -98,8 +110,19 @@ export class ReservaService {
     }
 
     async update(id, { rangoFechas, cantHuespedes }) {
+        const resultUserId = idSchema.safeParse(id);
+        if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
+
+        if (!rangoFechas && !cantHuespedes) {
+            throw new ReservaValidationError("No se envio ningun parametro para modificar")
+        }
+
+        const updateReservaSchema = reservaSchema.pick({cantidadHuespedes: true, rangoFechas: true }).partial()
+        const resultBody = updateReservaSchema.safeParse({rangoFechas, cantHuespedes})
+
+        if (!resultBody.success) { throw new ReservaValidationError(resultBody.error.issues)}
+
         const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) return null; // o lanza NotFound
 
         if (rangoFechas) {
             if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
@@ -107,7 +130,6 @@ export class ReservaService {
             } else {
                 reserva.rangoFechas = rangoFechas;
             }
-            return null;
         }
 
         if (cantHuespedes) {
@@ -116,7 +138,6 @@ export class ReservaService {
             } else {
                 reserva.cantHuespedes = cantHuespedes;
             }
-            return null
         }
 
         await this.reservaRepository.update(reserva);
