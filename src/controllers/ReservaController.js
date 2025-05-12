@@ -57,40 +57,48 @@ export class ReservaController {
         });
       };
 
-    findAllByUser = async (req , res) => {
-        const userId = Number(req.params.id)
-        const { page = 1, limit = 10 } = req.query;
+    findAllByUser = async (req , res, next) => {
+        try {
+            const userId = Number(req.params.id)
+            const { page = 1, limit = 10 } = req.query;
 
-        const resultUserId = idSchema.safeParse(userId)
-        if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
+            const resultUserId = idSchema.safeParse(userId)
+            if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
 
-        const resultPage = paginacionSchema.safeParse({page, limit})
-        if (!resultPage.success) { throw new ReservaBadRequest(resultPage.error.issues) }
+            const resultPage = paginacionSchema.safeParse({page, limit})
+            if (!resultPage.success) { throw new ReservaBadRequest(resultPage.error.issues) }
 
-        //TODO: Faltaria un middleware que manege los 404 (Not found), peor nose si el user tiene q
+            //TODO: Faltaria un middleware que manege los 404 (Not found), peor nose si el user tiene q
 
-        const reservasPaginadas = await this.reservaService.findAllByUser(userId, {page, limit})
+            const reservasPaginadas = await this.reservaService.findAllByUser(userId, {page, limit})
 
-        if (!reservasPaginadas) { return res.status(204).json({ exception: "El ususario no tiene reservas hechas"}) }
+            if (!reservasPaginadas) { return res.status(204).json({ exception: "El ususario no tiene reservas hechas"}) }
 
-        return res.status(200).json(reservasPaginadas)
+            return res.status(200).json(reservasPaginadas)
+        } catch (err) {
+            next(err)
+        }
     }
 
-    update = async (req, res) => {
-        const id = Number(req.params.id)
+    update = async (req, res, next) => {
+        try {
+            const id = Number(req.params.id)
 
-        const resultUserId = idSchema.safeParse(id)
-        if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
+            const resultUserId = idSchema.safeParse(id)
+            if (!resultUserId.success) { throw new ReservaBadRequest(resultUserId.error.issues) }
 
-        const updateReservaSchema = reservaSchema.pick({cantHuespedes: true, rangoFechas: true }).partial()
-        const resultBody = updateReservaSchema.safeParse(req.body)
+            const updateReservaSchema = reservaSchema.pick({cantHuespedes: true, rangoFechas: true }).partial()
+            const resultBody = updateReservaSchema.safeParse(req.body)
 
-        if (!resultBody.success) { throw new ReservaBadRequest(resultBody.error.issues)}
+            if (!resultBody.success) { throw new ReservaBadRequest(resultBody.error.issues)}
 
-        const actualizado = await this.reservaService.update(id, req.body)
-        if (!actualizado) { return {error: "No se pudo actualizar la reserva"} }
+            const actualizado = await this.reservaService.update(id, req.body)
+            if (!actualizado) { return {error: "No se pudo actualizar la reserva"} }
 
-        res.json(actualizado)
+            res.json(actualizado)
+        } catch (err) {
+            next(err)
+        }
 
     }
 
