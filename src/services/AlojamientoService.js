@@ -2,9 +2,8 @@ import { Alojamiento } from "../models/entidades/Alojamiento";
 import { ValidationError, NotFoundError, ConflictError } from "../errors/AppError.js";
 
 export class AlojamientoService {
-  constructor(alojamientoRepositorio, usuarioRepository) {
+  constructor(alojamientoRepositorio) {
     this.alojamientoRepositorio = alojamientoRepositorio;
-    this.usuarioRepository = usuarioRepository;
   }
 
   async findAll() {
@@ -18,6 +17,13 @@ export class AlojamientoService {
       throw new NotFoundError(`Alojamiento con id ${id} no encontrado`);
     }
     return this.toDTO(alojamiento);
+  }
+  async findByRangoPrecio(min, max) {
+    const alojamientos = await this.alojamientoRepositorio.findByRangoPrecio(min, max);
+    if (alojamientos.length === 0) {
+      throw new NotFoundError('No se encontraron alojamientos en el rango de precio especificado');
+    }
+    return alojamientos.map(alojamiento => this.toDTO(alojamiento));
   }
 
   async create(alojamientoData) {

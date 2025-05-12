@@ -5,10 +5,19 @@ export class Alojamiento {
     disponibilidad = null;
     
     // Constructor simplificado (solo propiedades obligatorias)
-    constructor(nombre, precioPorNoche, anfitrion) {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos) {
         this.nombre = nombre;
         this.precioPorNoche = precioPorNoche;
         this.anfitrion = anfitrion;
+        this.descripcion = descripcion || '';
+        this.moneda = moneda ||'ARS'; // Valor por defecto
+        this.horarioCheckIn = horarioCheckIn;
+        this.horarioCheckOut = horarioCheckOut;
+        this.direccion = direccion || { ciudad: '', pais: '' };
+        this.cantHuespedesMax = cantHuespedesMax || 1; // Valor por defecto
+        this.caracteristicas = caracteristicas || [];
+        this.reservas = reservas || [];
+        this.fotos = fotos || [];   
     }
 
     // Métodos para establecer propiedades opcionales
