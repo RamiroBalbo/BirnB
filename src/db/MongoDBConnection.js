@@ -1,32 +1,26 @@
 import mongoose from "mongoose"
   
 export class MongoDBConnection {
-    uri
-    dbName
-
-    constructor(uri, dbName) {
-        this.dbName = dbName ?? "birbnb"
-        this.uri = uri ?? `mongodb://localhost:27017/${this.dbName}`
-    }
-
-
-    async connect() {
+    static async connect() {
         if (mongoose.connection.readyState === 1) {
             console.log("🔁 Ya estás conectado a MongoDB")
             return mongoose
         }
 
         try {
-            const connection = await mongoose.connect(this.uri)
-            console.log(`✅ Conectado a MongoDB (${this.dbName})`)
-            return connection
+            const connection = await mongoose.connect(
+                (process.env.DB_URI + "/" + process.env.DB_NAME)
+                || 'mongodb://localhost:27017/birbnb'
+            )
+            console.log(`✅ Conectado a MongoDB (${connection.connection.host})`)
+            // return connection
         } catch (err) {
             console.error("❌ Error al conectar a MongoDB:", err)
-            throw err
+            process.exit(1)
         }
     }
 
-    async disconnect() {
+    static async disconnect() {
         if (mongoose.connection.readyState !== 0) {
             await mongoose.disconnect()
             console.log("🔌 Desconectado de MongoDB")
