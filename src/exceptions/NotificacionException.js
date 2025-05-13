@@ -11,9 +11,3 @@ export class NotificationDoesNotBelongToUserError extends AppError {
         super(`Notification with ID ${notiId} does not belong to the user with ID ${userId}`, )
     }
 }
-
-export class NotificationNotFoundError extends AppError {
-    constructor(notiId) {
-        super(`Notification with ID ${notiId} not found`)
-    }
-}
