@@ -1,5 +1,6 @@
 import { Alojamiento } from "../models/entidades/Alojamiento";
 import {AlojamientoNotFoundException} from "../exceptions/AlojamientoException.js";
+import mongoose from "mongoose";
 
 export class AlojamientoService {
   constructor(alojamientoRepositorio) {
@@ -18,14 +19,61 @@ export class AlojamientoService {
     }
     return this.toDTO(alojamiento);
   }
-  async findByRangoPrecio(min, max) {
-    const alojamientos = await this.alojamientoRepositorio.findByRangoPrecio(min, max);
-    if (alojamientos.length === 0) {
-      throw new AlojamientoNotFoundException('No se encontraron alojamientos en el rango de precio especificado');
+  async findByRangoPrecio(min, max, page = 1, limit = 10) {
+    // Validar parámetros
+    if (isNaN(min) || isNaN(max)) {
+        throw new ValidationError('Los valores de precio deben ser números');
     }
-    return alojamientos.map(alojamiento => this.toDTO(alojamiento));
-  }
+    
+    if (min < 0 || max < 0) {
+        throw new ValidationError('Los precios no pueden ser negativos');
+    }
+    
+    if (min > max) {
+        throw new ValidationError('El precio mínimo no puede ser mayor al máximo');
+    }
 
+    const result = await this.alojamientoRepositorio.findByRangoPrecio(
+        parseFloat(min),
+        parseFloat(max),
+        parseInt(page),
+        parseInt(limit)
+    );
+
+    if (result.items.length === 0) {
+        throw new AlojamientoNotFoundException('No se encontraron alojamientos en el rango de precio especificado');
+    }
+
+    return {
+        ...result,
+        items: result.items.map(alojamiento => this.toDTO(alojamiento))
+    };
+}
+async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
+    // Validar parámetros
+    if (isNaN(cantidad)) {
+        throw new ValidationError('La cantidad de huéspedes debe ser un número');
+    }
+    
+    if (cantidad < 1) {
+        throw new ValidationError('La cantidad de huéspedes debe ser al menos 1');
+    }
+
+    const result = await this.alojamientoRepositorio.findByCantidadHuespedes(
+        parseInt(cantidad),
+        parseInt(page),
+        parseInt(limit)
+    );
+
+    if (result.items.length === 0) {
+        throw new AlojamientoNotFoundException('No se encontraron alojamientos con esa capacidad');
+    }
+
+    return {
+        ...result,
+        items: result.items.map(alojamiento => this.toDTO(alojamiento))
+    };
+}
   async create(alojamientoData) {
     // Validaciones completas
     const errores = this.validarAlojamiento(alojamientoData);
@@ -50,6 +98,67 @@ export class AlojamientoService {
     const alojamientoCreado = await this.alojamientoRepositorio.create(alojamiento);
     return this.toDTO(alojamientoCreado);
   }
+  async findByCaracteristicas(caracteristicas, page = 1, limit = 10) {
+    // Validar parámetros
+    if (!caracteristicas || (Array.isArray(caracteristicas) && caracteristicas.length === 0)) {
+        throw new ValidationError('Debe proporcionar al menos una característica');
+    }
+
+    // Convertir a array si es un string único
+    const caracteristicasArray = Array.isArray(caracteristicas) 
+        ? caracteristicas 
+        : [caracteristicas];
+
+    // Validar características permitidas
+    const caracteristicasValidas = ['wifi', 'piscina', 'aire acondicionado', 'cocina', 'tv', 'estacionamiento', 'apto mascotas'];
+    const caracteristicasInvalidas = caracteristicasArray.filter(c => !caracteristicasValidas.includes(c));
+    
+    if (caracteristicasInvalidas.length > 0) {
+        throw new ValidationError(`Características no válidas: ${caracteristicasInvalidas.join(', ')}`);
+    }
+
+    const result = await this.alojamientoRepositorio.findByCaracteristicas(
+        caracteristicasArray,
+        parseInt(page),
+        parseInt(limit)
+    );
+
+    if (result.items.length === 0) {
+        throw new AlojamientoNotFoundException('No se encontraron alojamientos con las características especificadas');
+    }
+
+    return {
+        ...result,
+        items: result.items.map(alojamiento => this.toDTO(alojamiento))
+    };
+}
+async findByUbicacion({ ciudadId, paisId }, page = 1, limit = 10) {
+        if (!ciudadId && !paisId) {
+            throw new ValidationError('Debe proporcionar ciudadId o paisId');
+        }
+
+        if (ciudadId && !mongoose.isValidObjectId(ciudadId)) {
+            throw new ValidationError('ID de ciudad no válido');
+        }
+        if (paisId && !mongoose.isValidObjectId(paisId)) {
+            throw new ValidationError('ID de país no válido');
+        }
+
+        const result = await this.alojamientoRepositorio.findByUbicacion(
+            { ciudadId, paisId },
+            parseInt(page),
+            parseInt(limit)
+        );
+
+        if (result.items.length === 0) {
+            throw new AlojamientoNotFoundException('No se encontraron alojamientos');
+        }
+
+        return {
+            ...result,
+            items: result.items.map(this.toDTO)
+        };
+    }
 
   validarAlojamiento(alojamientoData) {
     const errores = [];
@@ -126,19 +235,29 @@ export class AlojamientoService {
   }
 
   toDTO(alojamiento) {
-    return {
-      id: alojamiento._id || alojamiento.id,
-      nombre: alojamiento.nombre,
-      descripcion: alojamiento.descripcion,
-      precioPorNoche: alojamiento.precioPorNoche,
-      moneda: alojamiento.moneda,
-      horarioCheckIn: alojamiento.horarioCheckIn,
-      horarioCheckOut: alojamiento.horarioCheckOut,
-      direccion: alojamiento.direccion,
-      cantHuespedesMax: alojamiento.cantHuespedesMax,
-      caracteristicas: alojamiento.caracteristicas || [],
-      fotos: alojamiento.fotos || [],
-      anfitrionId: alojamiento.anfitrion
-    };
-  }
+        return {
+            id: alojamiento._id,
+            nombre: alojamiento.nombre,
+            descripcion: alojamiento.descripcion,
+            precioPorNoche: alojamiento.precioPorNoche,
+            moneda: alojamiento.moneda,
+            direccion: {
+                calle: alojamiento.direccion?.calle,
+                ciudad: {
+                    id: alojamiento.direccion?.ciudad?._id,
+                    nombre: alojamiento.direccion?.ciudad?.nombre,
+                    pais: {
+                        id: alojamiento.direccion?.ciudad?.pais?._id,
+                        nombre: alojamiento.direccion?.ciudad?.pais?.nombre
+                    }
+                },
+                coordenadas: {
+                    lat: alojamiento.direccion?.lat,
+                    long: alojamiento.direccion?.long
+                }
+            },
+            caracteristicas: alojamiento.caracteristicas,
+            fotos: alojamiento.fotos
+        };
+    }
 }

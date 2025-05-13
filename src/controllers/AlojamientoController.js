@@ -28,53 +28,59 @@ async delete(req, res, next) {
   }
 }
 async findByCantHuespedesMax(req, res, next) {
-  try {
-    const { cantHuespedesMax } = req.params;
-    const alojamientos = await this.alojamientoService.findByCantHuespedesMax(cantHuespedesMax);
-    if (alojamientos.length === 0) {
-      return res.status(404).json({ message: 'No se encontraron alojamientos' });
+    try {
+        const { cantidad } = req.query;
+        const { page = 1, limit = 10 } = req.query;
+        const result = await this.alojamientoService.findByCantidadHuespedes(
+            cantidad, 
+            page, 
+            limit
+        );
+        res.status(200).json(result);
+    } catch (error) {
+        next(error);
     }
-    res.status(200).json(alojamientos);
-  } catch (error) {
-    next(error);
-  }
 }
 async findByRangoPrecio(req, res, next) {
-  try {
-    const { min, max } = req.query;
-    const alojamientos = await this.alojamientoService.findByRangoPrecio(min, max);
-    if (alojamientos.length === 0) {
-      return res.status(404).json({ message: 'No se encontraron alojamientos' });
+    try {
+        const { min, max, page = 1, limit = 10 } = req.query;
+        const result = await this.alojamientoService.findByRangoPrecio(min, max, page, limit);
+        res.status(200).json(result);
+    } catch (error) {
+        next(error);
     }
-    res.status(200).json(alojamientos);
-  } catch (error) {
-    next(error);
-  }
 }
 async findByCaracteristicas(req, res, next) {
-  try {
-    const { caracteristicas } = req.query;
-    const alojamientos = await this.alojamientoService.findByCaracteristicas(caracteristicas);
-    if (alojamientos.length === 0) {
-      return res.status(404).json({ message: 'No se encontraron alojamientos' });
+    try {
+        const { caracteristicas } = req.query;
+        const { page = 1, limit = 10 } = req.query;
+        
+        // Convertir query param a array si viene como string separado por comas
+        const caracteristicasArray = typeof caracteristicas === 'string' 
+            ? caracteristicas.split(',') 
+            : caracteristicas;
+
+        const result = await this.alojamientoService.findByCaracteristicas(
+            caracteristicasArray,
+            page,
+            limit
+        );
+        res.status(200).json(result);
+    } catch (error) {
+        next(error);
     }
-    res.status(200).json(alojamientos);
-  } catch (error) {
-    next(error);
-  }
 }
-// DEBERIA MOSTRAR UN DESPLEGABLE EN EL FRONT CON LAS CIUDADES Y PAISES
-// LA PERSONA ELIGE DE AHI Y ENVIA EL ID DE LA UBICACION
-// async findByUbicacion(req, res, next) {
-//   try {
-//     const { ciudad, pais } = req.query;
-//     const alojamientos = await this.alojamientoService.findByUbicacion(ciudad, pais);
-//     if (alojamientos.length === 0) {
-//       return res.status(404).json({ message: 'No se encontraron alojamientos' });
-//     }
-//     res.status(200).json(alojamientos);
-//   } catch (error) {
-//     next(error);
-//   }
-// }
+async findByUbicacion(req, res, next) {
+        try {
+            const { ciudadId, paisId, page = 1, limit = 10 } = req.query;
+            const result = await this.alojamientoService.findByUbicacion(
+                { ciudadId, paisId },
+                page,
+                limit
+            );
+            res.status(200).json(result);
+        } catch (error) {
+            next(error);
+        }
+    }
 }

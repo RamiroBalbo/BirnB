@@ -13,4 +13,4 @@ export class Ciudad {
     get pais() {
         return this.#pais
     }
-}
+}   
