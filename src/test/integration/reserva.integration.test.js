@@ -7,7 +7,7 @@ import { ReservaController } from "../../controllers/ReservaController.js";
 import { AlojamientoMongoRepository } from "../../models/repository/AlojamientoMongoRepository.js";
 
 import { ReservaMongoRepository } from "../../models/repository/ReservaMongoRepository.js";
-import {Reserva} from "../../models/entidades/Reserva.js"
+import { Reserva } from "../../models/entidades/Reserva.js";
 import request from "supertest";
 import { NotificacionRepositorio } from "../../models/repository/NotificacionRepositorio.js";
 
@@ -17,8 +17,7 @@ const server = buildTestServer()
 
 server.configureRoutes()
 const notificacionRepositorio = new NotificacionRepositorio
-const alojamientoMon
-goRepository = new AlojamientoMongoRepository()
+const alojamientoMongoRepository = new AlojamientoMongoRepository()
 const reservaMongoRepository = new ReservaMongoRepository()
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoMongoRepository,notificacionRepositorio)
 const reservaController = new ReservaController(reservaService)

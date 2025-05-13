@@ -2,15 +2,16 @@ import { Reserva } from "./../models/entidades/Reserva.js";
 import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
 import reservaSchema from "../schemas/reservaSchema.js";
 import {idSchema} from "../schemas/idSchema.js";
-import {ValidationError,ConflictError,NotFoundError} from "../errors/AppError.js";
-import {ReservaConflict, ReservaValidationError} from "../exceptions/ReservaException.js";
-import {paginacionSchema} from "../schemas/paginacionSchema.js";
 
+import {ReservaConflict, ReservaValidationError , ReservaNotFound} from "../exceptions/ReservaException.js";
+import {paginacionSchema} from "../schemas/paginacionSchema.js";
+import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
 
 export class ReservaService {
-    constructor(reservaRepo ,alojamientoRepository) {
+    constructor(reservaRepo ,alojamientoRepository,notificacionRepositorio) {
       this.reservaRepository = reservaRepo
       this.alojamientoRepository = alojamientoRepository
+      this.notificacionRepositorio = notificacionRepositorio
     }
    
    async create(reserva) {
@@ -25,26 +26,26 @@ export class ReservaService {
     
 
      if (!resultBody) {
-      throw new ValidationError("Datos invalidos");
+      throw new ReservaValidationError("Datos invalidos");
      }
     const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
 
     if (!alojamiento) {
-      throw new NotFoundError("Alojamiento no encontrado");
+      throw new ReservaNotFound("Alojamiento no encontrado");
     }
    
     if (!reserva.alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
-      throw new ConflictError("No esta disponible en las fechas seleccionadas");
+      throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
     if (!reserva.alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
-      throw new ConflictError(
+      throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
     }
-    const huespedReservador = this.usuarioReposito.findById(idhuespedReservador)
+    const huespedReservador = this.notificacionRepositorio.findById(idhuespedReservador)
     if(!huespedReservador)
     {
-      throw new NotFoundError("No se encontro al usuario")
+      throw new ReservaNotFound("No se encontro al usuario")
     }
     
     
@@ -76,7 +77,7 @@ export class ReservaService {
 
     const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva.data);
     if (!resultBody) {
-      throw new ValidationError("Datos invalidos");
+      throw new ReservaValidationError("Datos invalidos");
     }
 
     if (fechaActual > fechaInicio) {
