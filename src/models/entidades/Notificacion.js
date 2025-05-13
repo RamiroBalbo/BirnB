@@ -19,7 +19,7 @@ export class Notificacion {
 
     marcarComoLeida() {
         if(this.leida) {
-            throw new NotificationAlreadyReadError(this.id); //Hacer try and catch en la parte de service
+            throw new NotificationAlreadyReadError(this.id)
         }
 
         this.leida = true
