@@ -1,5 +1,3 @@
-import reservaSchema from "../schemas/reservaSchema.js";
-import validarCambioEstado from "../schemas/cambioEstadoSchema.js";
 
 export class ReservaController {
   constructor(reservaService) {
