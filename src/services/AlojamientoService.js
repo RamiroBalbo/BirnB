@@ -1,5 +1,5 @@
 import { Alojamiento } from "../models/entidades/Alojamiento";
-import { ValidationError, NotFoundError, ConflictError } from "../errors/AppError.js";
+import {AlojamientoNotFoundException} from "../exceptions/AlojamientoException.js";
 
 export class AlojamientoService {
   constructor(alojamientoRepositorio) {
@@ -14,14 +14,14 @@ export class AlojamientoService {
   async findById(id) {
     const alojamiento = await this.alojamientoRepositorio.findById(id);
     if (!alojamiento) {
-      throw new NotFoundError(`Alojamiento con id ${id} no encontrado`);
+      throw new AlojamientoNotFoundException(`Alojamiento con id ${id} no encontrado`);
     }
     return this.toDTO(alojamiento);
   }
   async findByRangoPrecio(min, max) {
     const alojamientos = await this.alojamientoRepositorio.findByRangoPrecio(min, max);
     if (alojamientos.length === 0) {
-      throw new NotFoundError('No se encontraron alojamientos en el rango de precio especificado');
+      throw new AlojamientoNotFoundException('No se encontraron alojamientos en el rango de precio especificado');
     }
     return alojamientos.map(alojamiento => this.toDTO(alojamiento));
   }
@@ -42,7 +42,7 @@ export class AlojamientoService {
     // Verificar que el anfitrión existe
     const anfitrion = await this.usuarioRepository.findById(alojamientoData.anfitrion);
     if (!anfitrion) {
-      throw new NotFoundError(`El anfitrión con id ${alojamientoData.anfitrion} no existe`);
+      throw new AlojamientoNotFoundException(`El anfitrión con id ${alojamientoData.anfitrion} no existe`);
     }
 
     // Crear instancia después de validar
@@ -120,7 +120,7 @@ export class AlojamientoService {
   async delete(id) {
     const deleted = await this.alojamientoRepositorio.delete(id);
     if (!deleted) {
-      throw new NotFoundError(`Alojamiento con id ${id} no encontrado`);
+      throw new AlojamientoNotFoundException(`Alojamiento con id ${id} no encontrado`);
     }
     return deleted;
   }

@@ -1,86 +1,126 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
-import {ReservaConflict} from "../exceptions/reservaConflict.js";
 import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
+import reservaSchema from "../schemas/reservaSchema.js";
+import {idSchema} from "../schemas/idSchema.js";
+import {
+  ValidationError,
+  ConflictError,
+  NotFoundError,
+} from "../errors/AppError.js";
+import {ReservaConflict, ReservaValidationError} from "../exceptions/ReservaException.js";
+import {paginacionSchema} from "../schemas/paginacionSchema.js";
+
 
 export class ReservaService {
-    constructor(reservaRepo) {
+    constructor(reservaRepo ,alojamientoRepository) {
       this.reservaRepository = reservaRepo
+      this.alojamientoRepository = alojamientoRepository
     }
    
-    async create(reserva) {
-        const {
-            huespedReservador,
-            cantidadHuespedes,
-            alojamiento,
-            rangoFechas,
-            precioNoche
-        }  = reserva
-         //Falta tarer el alojamiento
+   async create(reserva) {
+    const resultBody = reservaSchema.safeParse(reserva);
+    const {
+      idalojamiento,
+      idhuespedReservador,
+      cantidadHuespedes,
+      rangoFechas,
+      precioNoche,
+    } = reserva;
+    
 
-        // const Alojamiento = await this.alojamientoRepositorio.findById(alojamiento.id)
+     if (!resultBody) {
+      throw new ValidationError("Datos invalidos");
+     }
+    const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
 
-        // if(!Alojamiento){
-        //     return {error:"Alojamiento no encontrado"}
-        // }
-        
-        // if(!alojamiento.estaDisponibleEn(rangoFechas)){
-        //     return {error : "No esta disponible en las fechas seleccionadas"}
-        // }
-
-        const nuevaReserva = new Reserva({
-            huespedReservador,
-            cantidadHuespedes,
-            alojamiento,
-            rangoFechas,
-            precioNoche,
-        })
-        
-        await this.reservaRepository.save(nuevaReserva)
-        
-
-         return this.toDTO(nuevaReserva)
+    if (!alojamiento) {
+      throw new NotFoundError("Alojamiento no encontrado");
     }
-    async post(idReserva, cambioEstadoReserva) {
-        const reserva = await this.reservaRepository.findById(idReserva);
+   
+    if (!reserva.alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+      throw new ConflictError("No esta disponible en las fechas seleccionadas");
+    }
+    if (!reserva.alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+      throw new ConflictError(
+        "El alojamiento no admite esa cantidad de huéspedes"
+      );
+    }
+    const huespedReservador = this.usuarioReposito.findById(idhuespedReservador)
+    if(!huespedReservador)
+    {
+      throw new NotFoundError("No se encontro al usuario")
+    }
     
-        if (!reserva) {
-          return { error: "Reserva no encontrada" };
-        }
-        const fechaActual = new Date();
-        const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
     
-        const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
-    
-        if (fechaActual > fechaInicio) {
-          return { error: "No se puede cancelar la reserva" };
-        }
-        if (reserva.estado === estado) {
-          return { error: "La reserva ya tiene el estado" };
-        }
-    
-        new CambioEstadoReserva({
-          fecha,
-          estado,
-          reserva,
-          usuario,
-          motivo,
-        });
-    
-        const reservaActualizada = await this.reservaRepository.saveUpdate(
-          reserva
-        );
-        return this.toDTO(reservaActualizada);
-      }
+    const nuevaResera = new Reserva({
+      huespedReservador,
+      cantidadHuespedes,
+      alojamiento,
+      rangoFechas,
+      precioNoche,
+    });
+
+    await this.reservaRepository.save(nuevaResera);
+
+    return this.toDTO(reserva);
+  }
+      async post(idReserva, cambioEstadoReserva) {
+    if (!idReserva) {
+      throw new ReservaValidationError("id" + idReserva + "es invalida");
+    }
+    const reserva = await this.reservaRepository.findById(idReserva);
+
+    if (!reserva) {
+      throw new ReservaNotFound("Reserva no encontrada");
+    }
+    const fechaActual = new Date();
+    const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
+
+    const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
+
+    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva.data);
+    if (!resultBody) {
+      throw new ValidationError("Datos invalidos");
+    }
+
+    if (fechaActual > fechaInicio) {
+      throw new ReservaConflict("No se puede cancelar la reserva");
+    }
+
+    if (reserva.estado === estado) {
+      throw new ReservaConflict("La reserva ya tiene el estado");
+    }
+
+    new CambioEstadoReserva({
+      fecha,
+      estado,
+      reserva,
+      usuario,
+      motivo,
+    });
+
+    const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
+    return this.toDTO(reservaActualizada);
+  }
 
 
 
     async findById(id) {
         let reserva = await this.reservaRepository.findById(id)
+        if (!reserva) {
+            throw new ReservaNotFound(id)
+        }
 
-        return reserva ? this.toDTO(reserva) : null
+        return this.toDTO(reserva)
     }
 
     async findAllByUser(userId, {page = 1, limit = 10}) {
+        const resultUserId = idSchema.safeParse(req.params.userId);
+        if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse({page, limit})
+        if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
+
         let reservas = await this.reservaRepository.findAllByUser(userId, page, limit)
 
         const total = this.reservaRepository.countAll();
@@ -98,8 +138,19 @@ export class ReservaService {
     }
 
     async update(id, { rangoFechas, cantHuespedes }) {
+        const resultUserId = idSchema.safeParse(id);
+        if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
+
+        if (!rangoFechas && !cantHuespedes) {
+            throw new ReservaValidationError("No se envio ningun parametro para modificar")
+        }
+
+        const updateReservaSchema = reservaSchema.pick({cantidadHuespedes: true, rangoFechas: true }).partial()
+        const resultBody = updateReservaSchema.safeParse({rangoFechas, cantHuespedes})
+
+        if (!resultBody.success) { throw new ReservaValidationError(resultBody.error.issues)}
+
         const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) return null; // o lanza NotFound
 
         if (rangoFechas) {
             if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
@@ -107,7 +158,6 @@ export class ReservaService {
             } else {
                 reserva.rangoFechas = rangoFechas;
             }
-            return null;
         }
 
         if (cantHuespedes) {
@@ -116,7 +166,6 @@ export class ReservaService {
             } else {
                 reserva.cantHuespedes = cantHuespedes;
             }
-            return null
         }
 
         await this.reservaRepository.update(reserva);
@@ -126,26 +175,17 @@ export class ReservaService {
       
     toDTO(reserva) {
         return {
-          reservaid: reserva.id,
-          alojamiento: {
-            id: reserva.alojamiento.id,
-            nombre: reserva.alojamiento.nombre,
-            precioPorNoche: reserva.precioPorNoche, 
-            direccion: reserva.alojamiento.direccion?.ciudad,
-            caracteristica : reserva.alojamiento.caracteristica
-          },
-          huespedReservador: {
-            id: reserva.huespedReservador.id,
-            nombre: reserva.huespedReservador.nombre,
-          },
-          estado: reserva.estado,
-          fechaAlta: reserva.fechaAlta,
-          cantidadHuespedes: reserva.cantHuespedes,
-          rangoFechas: {
-            fechaInicio: reserva.rangoFechas.fechaInicio,
-            fechaFin: reserva.rangoFechas.fechaFin,
-          },
-          precioNoche: reserva.precioPorNoche,
+            reservaId: reserva.id,
+            alojamientoId: reserva.alojamiento?.id,
+            huespedReservadorId: reserva.huespedReservador?.id,
+            estado: reserva.estado,
+            fechaAlta: reserva.fechaAlta,
+            cantidadHuespedes: reserva.cantHuespedes,
+            rangoFechas: {
+                fechaInicio: reserva.rangoFechas.fechaInicio,
+                fechaFin: reserva.rangoFechas.fechaFin,
+            },
+            precioNoche: reserva.precioPorNoche,
         };
       }
 }

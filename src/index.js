@@ -32,7 +32,7 @@ const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository);
 const reservaController = new ReservaController(reservaService);
 
 const notificacionRepositorio = new NotificacionRepositorio();
@@ -42,7 +42,6 @@ const notificacionController = new NotificacionController(notificacionService);
 server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
-//TODO: agregar sus respectivos repositorios, servicios y controladores
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();
