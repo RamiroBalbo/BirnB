@@ -13,23 +13,21 @@ const controller = new NotificacionController(servicio)
 
 export default function registerNotificationRoutes(getController) {
     
-    router.get("/notificaciones", async (req, res, next) => {
+    router.get("usuarios/:userId/notificaciones/:notiId", async (req, res, next) => {
         try {
-           await getController(controller).findAll(req, res)
+            await getController(controller).findByUser(req, res)
         } catch (error) {
             next(error)
         }
     })
 
-    router.get("notificaciones/:id", async (req, res, next) => {
+    router.get("usuarios/:userId/notificaciones", async (req, res, next) => {
         try {
-            await getController(controller).findById(req, res)
+            await getController(controller).findAllByUser(req, res)
         } catch (error) {
             next(error)
         }
     })
-
-    
 
     router.use(notificationErrorHandler)
 
