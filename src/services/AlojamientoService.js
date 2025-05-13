@@ -12,10 +12,10 @@ export class AlojamientoService {
     return alojamientos.map(alojamiento => this.toDTO(alojamiento));
   }
 
-  async findById(id) {
-    const alojamiento = await this.alojamientoRepositorio.findById(id);
+  async findByName(name) {
+    const alojamiento = await this.alojamientoRepositorio.findByName(name);
     if (!alojamiento) {
-      throw new AlojamientoNotFoundException(`Alojamiento con id ${id} no encontrado`);
+      throw new AlojamientoNotFoundException(`Alojamiento con id ${name} no encontrado`);
     }
     return this.toDTO(alojamiento);
   }
