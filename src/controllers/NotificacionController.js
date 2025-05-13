@@ -6,22 +6,22 @@ export class NotificacionController {
     findById = async (req, res) => {
         const notiId = Number(req.params.notiId)
 
-        if(typeof notiId !== "number") {
+        if (typeof notiId !== "number") {
             return res.status(400).json({ error: "El parametro ID es requerido" })
         }
 
         const notificacion = await this.notiService.findById(notiId)
         res.status(200).json(notificacion)
     }
-    
+
     findByUser = async (req, res) => {
         const userId = Number(req.params.userId)
         const notiId = Number(req.params.notiId)
-    
+
         if ((typeof userId !== "number") || (typeof notiId !== "number")) {
             return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
         }
-    
+
         const notificacion = await this.notiService.findByUser(userId, notiId)
         res.status(200).json(notificacion)
     }
@@ -30,52 +30,47 @@ export class NotificacionController {
         const userId = Number(req.params.userId)
         const { page, limit } = req.query
 
-        if(typeof userId !== "number") {
+        if (typeof userId !== "number") {
             return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
         }
 
         const notificaciones = await this.notiService.findAllByUser(userId, page, limit)
         res.status(200).json(notificaciones)
     }
-    
+
     obtenerNotisLeidasDeUnUsuario = async (req, res) => {
         const userId = Number(req.params.userId)
         const { page, limit } = req.query
-    
+
         if (typeof userId !== "number") {
             return res.status(400).json({ error: "El parametro ID de usuario es requerido" })
         }
-    
+
         const notisLeidasDelUsuario = await this.notiService.findLeidasByUser(userId, page, limit)
         return res.status(201).json(notisLeidasDelUsuario)
     }
-    
+
     obtenerNotisNoLeidasDeUnUsuario = async (req, res) => {
         const userId = Number(req.params.userId)
         const { page, limit } = req.query
-    
+
         if (typeof userId !== "number") {
             return res.status(400).json({ error: "El parametro ID de usuario es requerido" })
         }
-    
+
         const notisNoLeidasDelUsuario = await this.notiService.findNoLeidasByUser(userId, page, limit)
         return res.status(201).json(notisNoLeidasDelUsuario)
     }
-    
+
     marcarNotificacionComoLeida = async (req, res) => {
         const userId = Number(req.params.userId)
         const notiId = Number(req.params.notiId)
-    
+
         if ((typeof userId !== "number") || (typeof notiId !== "number")) {
             return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
         }
-    
-        try {
-            const notificacionMarcada = await this.notiService.marcarNotificacionComoLeida(userId, notiId)
-            return res.status(200).json(notificacionMarcada)
-        } catch (error) {
-            throw error
-        }
+
+        const notificacionMarcada = await this.notiService.marcarNotificacionComoLeida(userId, notiId)
+        return res.status(200).json(notificacionMarcada)
     }
-    
 }
