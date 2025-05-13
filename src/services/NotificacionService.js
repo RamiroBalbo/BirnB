@@ -9,52 +9,71 @@ export class NotificacionService {
         this.notificacionRepo = notificacionRepo
     }
 
-    async findAll({ page = 1, limit = 10 }) {
-        const notis = await this.notificacionRepo.findAll()
-        const paginadas = paginate(notis, page, limit)
+    async findAllByUser(userId, {page = 1, limit = 10}) {
+        let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId}, page, limit)
+        
+        const total = this.notificacionRepo.countAll()
+        const total_pages = Math.ceil(total / limit)
 
-        paginadas.data = paginadas.data.map(n => this.toDTO(n))
-        return paginadas
+        const data = notificaciones.map(n => this.toDTO(n))
+
+        return {
+            page: page,
+            limit: limit,
+            total: total,
+            total_pages: total_pages,
+            data: data
+        }
     }
 
-    async findByUser(userId, {page = 1, limit = 10}) {
-        const notisDeUsuario = await this.notificacionRepo.findByUsuario(userId)
-        const paginadas = paginate(notisDeUsuario, page, limit)
+    async findLeidasByUser(userId, {page = 1, limit = 10}) {
+        let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: true}, page, limit)
+        
+        const total = this.notificacionRepo.countAll()
+        const total_pages = Math.ceil(total / limit)
 
-        paginadas.data = paginadas.data.map(n => this.toDTO(n))
-        return paginadas
+        const data = notificaciones.map(n => this.toDTO(n))
+
+        return {
+            page: page,
+            limit: limit,
+            total: total,
+            total_pages: total_pages,
+            data: data
+        }
+    }
+
+    async findNoLeidasByUser(userId, {page = 1, limit = 10}) {
+        let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: false}, page, limit)
+        
+        const total = this.notificacionRepo.countAll()
+        const total_pages = Math.ceil(total / limit)
+
+        const data = notificaciones.map(n => this.toDTO(n))
+
+        return {
+            page: page,
+            limit: limit,
+            total: total,
+            total_pages: total_pages,
+            data: data
+        }
     }
 
     async findById(id) {
         const notificacion = await this.notificacionRepo.findById(id)
+
         return notificacion ? this.toDTO(notificacion) : null 
     }
 
-    async findByUserAndId(userId, notiId) {
-        const notificacion = await this.notificacionRepo.notificacionesDeUnUsuario(userId, notiId)
+    async findByUser(userId, notiId) {
+        const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
+
         return notificacion ? this.toDTO(notificacion) : null
     }
 
-    async obtenerNotisLeidasDeUnUsuario(userId, {page = 1, limit = 10}) { 
-        const notisDeUsuario = await this.notificacionRepo.findByUsuario(userId)
-        const notificacionesLeidas = notisDeUsuario.filter(n => n.leida)
-
-        const paginadas = paginate(notificacionesLeidas, page, limit)
-        paginadas.data = paginadas.data.map(n => this.toDTO(n))
-        return paginadas
-    }
-
-    async obtenerNotisNoLeidasDeUnUsuario(userId, {}) {  
-        const notisDeUsuario = await this.notificacionRepo.findByUsuario(userId)
-        const notificacionesNoLeidas = notisDeUsuario.filter(n => !n.leida)
-
-        const paginadas = paginate(notificacionesNoLeidas, page, limit)
-        paginadas.data = paginadas.data.map(n => this.toDTO(n))
-        return paginadas
-    }
-
-    async marcarNotificacionComoLeidaDeUnUsuario(userId, notificacion) {
-        const notisDeUsuario = await this.notificacionRepo.findByUsuario(userId)
+    async marcarNotificacionComoLeida(userId, notificacion) {
+        const notisNoLeid = await this.notificacionRepo.findAllByUser(userId)
         if(notisDeUsuario.includes(notificacion)) {
            try {
             notificacion.marcarComoLeida()
@@ -66,25 +85,28 @@ export class NotificacionService {
             throw error
            }
         }
-        throw new NotificationDoesNotBelongToUserError(notificacion.id, userId)
+        throw new NotificationDoesNotBelongToUserError(notificacion.id, userId) //cambiar
     }
 
-    async create(mensaje, usuario) {
+    async create({mensaje, usuario}) {
         const nuevaNoti = new Notificacion(mensaje, usuario)
-        await this.notificacionRepo.save(nuevaNoti)
+        const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
         
-        return this.toDTO(nuevaNoti)
+        return this.toDTO(notiGuardada)
     }
 
-    async update(id, datos) {
-        const notificacion = await this.notificacionRepo.findById(id)
-        if (!notificacion) return new NotificationNotFoundError(id)
+    async update(id, {leida}) {
+        const notificacion = await this.notificacionRepo.findBy(id)
+        if (!notificacion) return new NotificationNotFoundError(id) //cambiar
 
-        notificacion.mensaje = datos.mensaje
-        notificacion.usuario = datos.usuario
+        if (typeof leida !== "boolean") {
+        throw new Error("El campo 'leida' debe ser un booleano.")
+        }
 
-        const actualizado = await this.notificacionRepo.update(notificacion)
-        return this.toDTO(actualizado)
+        notificacion.leida = leida
+
+        const notiActualizada = await this.notificacionRepo.update(notificacion)
+        return this.toDTO(notiActualizada)
     }
 
     toDTO(notificacion) {
@@ -98,21 +120,3 @@ export class NotificacionService {
         }
     }
 }   
-
-function paginate(items, page = 1, limit = 10) {
-    const pageNum = Math.max(Number(page), 1);
-    const limitNum = Math.min(Math.max(Number(limit), 1), 100);
-
-    const offset = (pageNum - 1) * limitNum;
-    const paginados = items.slice(offset, offset + limitNum);
-    const total = items.length;
-    const totalPages = Math.ceil(total / limitNum);
-
-    return {
-        page: pageNum,
-        per_page: limitNum,
-        total: total,
-        total_pages: totalPages,
-        data: paginados
-    };
-}
