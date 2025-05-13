@@ -1,5 +1,6 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import {NotificationDoesNotBelongToUserError, NotificationNotFoundError} from "../exceptions/NotificacionException.js";
+import {NotificationDoesNotBelongToUserError, NotificationNotFoundError} from "../exceptions/NotificacionException.js"
+import { AppError, NotFoundError } from "../errors/AppError.js"
 
 //Agregar el retorno de los distintos errores en esta capa 
 
@@ -8,8 +9,10 @@ export class NotificacionService {
         this.notificacionRepo = notificacionRepo
     }
 
-    async findAllByUser(userId, {page = 1, limit = 10}) {
+    async findAllByUser(userId, page = 1, limit = 10) {
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId}, page, limit)
+
+        if(!notificaciones) throw new NotFoundError(`Notificaciones del usuario con ID ${userId} no encontradas`)
         
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
@@ -25,7 +28,7 @@ export class NotificacionService {
         }
     }
 
-    async findLeidasByUser(userId, {page = 1, limit = 10}) {
+    async findLeidasByUser(userId, page = 1, limit = 10) {
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: true}, page, limit)
         
         const total = this.notificacionRepo.countAll()
@@ -42,7 +45,7 @@ export class NotificacionService {
         }
     }
 
-    async findNoLeidasByUser(userId, {page = 1, limit = 10}) {
+    async findNoLeidasByUser(userId, page = 1, limit = 10) {
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: false}, page, limit)
         
         const total = this.notificacionRepo.countAll()
@@ -71,41 +74,30 @@ export class NotificacionService {
         return notificacion ? this.toDTO(notificacion) : null
     }
 
-    async marcarNotificacionComoLeida(userId, notificacion) {
-        const notisNoLeid = await this.notificacionRepo.findAllByUser(userId)
-        if(notisDeUsuario.includes(notificacion)) {
-           try {
-            notificacion.marcarComoLeida()
+    async marcarNotificacionComoLeida(userId, notiId) {
+        const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
-            const marcada = await this.notificacionRepo.update(notificacion)
-            return this.toDTO(marcada)
-           }
-           catch (error) {
-            throw error
-           }
+        if (notificacion) {
+            try {
+               const instanciaDeNotificacion = new Notificacion(notificacion)
+               const notiLeida = instanciaDeNotificacion.marcarNotificacionComoLeida()
+
+               return await this.notificacionRepo.update(notiLeida)
+            }
+            catch (error) {
+                throw error //Caso de que la notificacion ya haya sido leida
+            }
         }
-        throw new NotificationDoesNotBelongToUserError(notificacion.id, userId) //cambiar
+        else {
+            throw new Error("Esta notificacion no existe o no pertenece al usuario")
+        }
     }
 
-    async create({mensaje, usuario}) {
+    async create(mensaje, usuario) {
         const nuevaNoti = new Notificacion(mensaje, usuario)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
         
         return this.toDTO(notiGuardada)
-    }
-
-    async update(id, {leida}) {
-        const notificacion = await this.notificacionRepo.findBy(id)
-        if (!notificacion) return new NotificationNotFoundError(id) //cambiar
-
-        if (typeof leida !== "boolean") {
-        throw new Error("El campo 'leida' debe ser un booleano.")
-        }
-
-        notificacion.leida = leida
-
-        const notiActualizada = await this.notificacionRepo.update(notificacion)
-        return this.toDTO(notiActualizada)
     }
 
     toDTO(notificacion) {
