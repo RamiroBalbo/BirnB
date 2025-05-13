@@ -1,4 +1,4 @@
-import { between } from '../../utils/between';
+import { between } from '../../utils/between.js';
 
 export class Alojamiento {
     // Propiedades no persistentes (no van en el schema)
@@ -6,8 +6,8 @@ export class Alojamiento {
     
     // Constructor simplificado (solo propiedades obligatorias)
     constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos) {
-        this.nombre = nombre;
-        this.precioPorNoche = precioPorNoche;
+        this.nombre = nombre
+        this.precioPorNoche = precioPorNoche
         this.anfitrion = anfitrion;
         this.descripcion = descripcion || '';
         this.moneda = moneda ||'ARS'; // Valor por defecto
