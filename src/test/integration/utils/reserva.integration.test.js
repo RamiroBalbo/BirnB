@@ -17,7 +17,8 @@ const server = buildTestServer()
 
 server.configureRoutes()
 const notificacionRepositorio = new NotificacionRepositorio
-const alojamientoMongoRepository = new AlojamientoMongoRepository()
+const alojamientoMon
+goRepository = new AlojamientoMongoRepository()
 const reservaMongoRepository = new ReservaMongoRepository()
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoMongoRepository,notificacionRepositorio)
 const reservaController = new ReservaController(reservaService)
