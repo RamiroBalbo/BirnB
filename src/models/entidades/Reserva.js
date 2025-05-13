@@ -41,15 +41,15 @@ export class Reserva {
 
         // podria borrarse todo esto y que el mensaje a factory se haga en el service
         if (nuevoEstado === EstadoReserva.CONFIRMADA) {
-            factoryNotificacion.seConfirmoReserva(this)
+            factoryNotificacion.confirmarReserva(this)
         }
 
         if (nuevoEstado === EstadoReserva.CANCELADA) {
-            factoryNotificacion.seCanceloReserva(this, motivo)
+            factoryNotificacion.cancelarReserva(this, motivo)
         }
 
         if (nuevoEstado == EstadoReserva.RECHAZADA) {
-            factoryNotificacion.seRechazoReserva(this, motivo)
+            factoryNotificacion.rechazarReserva(this, motivo)
         }
     }
     

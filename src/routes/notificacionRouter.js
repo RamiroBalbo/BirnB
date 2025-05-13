@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { NotificacionRepositorio } from '../models/repository/NotificacionRepositorio.js'
 import { NotificacionController } from '../controllers/NotificacionController.js'
 import { NotificacionService } from '../services/NotificacionService.js'
-import { notificationErrorHandler } from '../middlewares/notificationsMiddleware.js'
+// import { notificationErrorHandler } from '../middlewares/notificationsMiddleware.js'
 
 const router = Router()
 
@@ -29,7 +29,7 @@ export default function registerNotificationRoutes(getController) {
         }
     })
 
-    router.use(notificationErrorHandler)
+    // router.use(notificationErrorHandler)
 
     return router
 }
