@@ -1,5 +1,5 @@
-import { Alojamiento } from "../models/entidades/Alojamiento";
-import {AlojamientoAlreadyExistsException, AlojamientoNotFoundException, AlojamientoQueryParamsInvalidException, AlojamientoValidationException} from "../exceptions/AlojamientoException.js";
+import { Alojamiento } from "../models/entidades/Alojamiento.js";
+import {AlojamientoAlreadyExistsException, AlojamientoNotFoundException, AlojamientoQueryParamsInvalidException } from "../exceptions/AlojamientoException.js";
 import mongoose from "mongoose";
 
 export class AlojamientoService {

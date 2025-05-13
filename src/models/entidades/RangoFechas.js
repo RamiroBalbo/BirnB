@@ -1,28 +1,16 @@
 export class RangoFechas {
-    #fechaInicio        // Date
-    #fechaFin           // Date
-
     constructor(fechaInicio, fechaFin) {
-        this.#fechaInicio = fechaInicio
-        this.#fechaFin = fechaFin
+        this.fechaInicio = fechaInicio
+        this.fechaFin = fechaFin
 
         if (fechaInicio > fechaFin) throw new Error("La fecha de inicio debe ser anterior a la fecha de fin.")
-    }
-
-
-    get fechaInicio() {
-        return this.#fechaInicio
-    }
-    
-    get fechaFin() {
-        return this.#fechaFin
     }
 
     
     seSolapaCon(otroRango) {
         return (
-            this.#fechaInicio <= otroRango.fechaFin &&
-            this.#fechaFin >= otroRango.fechaInicio
+            this.fechaInicio <= otroRango.fechaFin &&
+            this.fechaFin >= otroRango.fechaInicio
         )
     }
 }

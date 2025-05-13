@@ -26,13 +26,14 @@ const alojamientoRepository = new AlojamientoMongoRepository();
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
+const notificacionRepositorio = new NotificacionRepositorio();
+const notificacionService = new NotificacionService(notificacionRepositorio);
+const notificacionController = new NotificacionController(notificacionService);
+
 const reservaMongoRepository = new ReservaMongoRepository();
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
 
-const notificacionRepositorio = new NotificacionRepositorio();
-const notificacionService = new NotificacionService(notificacionRepositorio);
-const notificacionController = new NotificacionController(notificacionService);
 // Registro de controladores en el servidor
 server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
