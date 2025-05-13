@@ -2,18 +2,14 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import express from "express";
-import { Server } from "./megasuper/server/server.js";
-import { MongoDBClient } from "./megasuper/config/database.js";
-import { AlojamientoController } from "./megasuper/controllers/AlojamientoController.js";
-import { AlojamientoService } from "./megasuper/services/AlojamientoService.js";
-import { AlojamientoRepositorioMemoria } from "./megasuper/models/repository/AlojamientoRepositorioMemoria.js";
-
+import { Server } from "./server/server.js";
+import { MongoDBConnection } from "./db/MongoDBConnection.js";
+import { AlojamientoController } from "./controllers/AlojamientoController.js";
+import { AlojamientoService } from "./services/AlojamientoService.js";
+import { AlojamientoMongoRepository } from "./models/repository/AlojamientoMongoRepository.js"
 import { ReservaMongoRepository } from "./models/repository/ReservaMongoRepository.js";
 import { ReservaController } from "./controllers/ReservaController.js";
 import { ReservaService } from "./services/ReservaService.js";
-
-import { ReservaConflict } from "./exceptions/reservaConflict.js";
-
 import { NotificacionRepositorio } from "./models/repository/NotificacionRepositorio.js";
 import { NotificacionService } from "./services/NotificacionService.js";
 import { NotificacionController } from "./controllers/NotificacionController.js";
@@ -22,12 +18,11 @@ const app = express();
 const port = process.env.PORT || 3000;
 const server = new Server(app, port);
 
-MongoDBClient.connect();
+MongoDBConnection.connect();
 
 // Configuración de dependencias
 
-// const alojamientoRepository = new AlojamientoMongoRepository();
-const alojamientoRepository = new AlojamientoRepositorioMemoria();
+const alojamientoRepository = new AlojamientoMongoRepository();
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
