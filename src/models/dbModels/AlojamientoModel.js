@@ -1,11 +1,11 @@
 import mongoose, { Schema, model } from "mongoose"
-import { Alojamiento } from "../entidades/Alojamiento"
-import { Moneda } from "../entidades/enums/Moneda"
-import { Caracteristica } from "../entidades/enums/Caracteristica"
-import { Foto } from "../entidades/Foto"
-import { Direccion } from "../entidades/Direccion"
-import { Ciudad } from "../entidades/Ciudad"
-import { Pais } from "../entidades/Pais"
+import { Alojamiento } from "../entidades/Alojamiento.js"
+import { Moneda } from "../entidades/enums/Moneda.js"
+import { Caracteristica } from "../entidades/enums/Caracteristica.js"
+import { Foto } from "../entidades/Foto.js"
+import { Direccion } from "../entidades/Direccion.js"
+import { Ciudad } from "../entidades/Ciudad.js"
+import { Pais } from "../entidades/Pais.js"
 
 const paisSchema = new Schema({
     nombre: String

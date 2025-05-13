@@ -12,7 +12,7 @@ import { ReservaMongoRepository } from "./models/repository/ReservaMongoReposito
 import { ReservaController } from "./controllers/ReservaController.js";
 import { ReservaService } from "./services/ReservaService.js";
 
-import { ReservaConflict } from "./exceptions/reservaConflict.js";
+
 
 import { NotificacionRepositorio } from "./models/repository/NotificacionRepositorio.js";
 import { NotificacionService } from "./services/NotificacionService.js";
@@ -32,7 +32,7 @@ const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
 
 const notificacionRepositorio = new NotificacionRepositorio();

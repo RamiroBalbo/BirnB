@@ -1,5 +1,5 @@
 import mongoose, { Schema, model } from "mongoose"
-import { Notificacion } from "../entidades/Notificacion"
+import { Notificacion } from "../entidades/Notificacion.js"
 
 const notificacionSchema = new Schema({
     id: Number,
