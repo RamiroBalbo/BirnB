@@ -27,7 +27,7 @@ const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
 
 const notificacionRepositorio = new NotificacionRepositorio();

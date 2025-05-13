@@ -1,8 +1,8 @@
-import { ReservaModel } from "../dbModels/ReservaModel"
+import { ReservaModel } from "../dbModels/ReservaModel.js"
 
 
 export class ReservaMongoRepository {
-    contructor() {
+    constructor() {
         this.model = ReservaModel
     }
 

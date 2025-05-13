@@ -1,7 +1,7 @@
 import mongoose, { Schema, model } from "mongoose"
-import Reserva from "../entidades/Reserva"
-import { EstadoReserva } from "../entidades/enums/EstadoReserva"
-import { RangoFechas } from "../entidades/RangoFechas"
+import {Reserva} from "../entidades/Reserva.js"
+import { EstadoReserva } from "../entidades/enums/EstadoReserva.js"
+import { RangoFechas } from "../entidades/RangoFechas.js"
 
 const rangoFechasSchema = new Schema({
     fechaInicio: Date,

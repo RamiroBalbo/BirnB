@@ -1,4 +1,4 @@
-import { NotificationAlreadyReadError } from "../../exceptions/notificationException/notificationAlreadyRead"
+import { NotificationAlreadyReadError } from "../../exceptions/NotificacionException.js"
 
 export class Notificacion {
 
