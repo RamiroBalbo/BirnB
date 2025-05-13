@@ -1,55 +1,94 @@
-import { z } from "zod";
-import { alojamientoExceptionMiddleware } from "../middlewares/alojamientoExceptionMiddleware.js";
-
-// Esquema de validación para crear un alojamiento
-const alojamientoSchema = z.object({
-  anfitrion: z.string().min(1),
-  nombre: z.string().min(1),
-  descripcion: z.string().min(1),
-  precioPorNoche: z.number().positive(),
-  moneda: z.enum(['USD', 'EUR', 'ARS']),
-  horarioCheckIn: z.string().min(1),
-  horarioCheckOut: z.string().min(1),
-  direccion: z.object({
-    ciudad: z.string().min(1),
-    pais: z.string().min(1)
-  }),
-  cantHuespedesMax: z.number().positive(),
-  caracteristicas: z.array(z.string()).nonempty()
-});
-
 export class AlojamientoController {
-  constructor(servicio) {
-    this.servicio = servicio;
+  constructor(alojamientoService) {
+    this.alojamientoService = alojamientoService;
   }
 
-  // GET /alojamientos
-  obtenerTodos = async (req, res) => {
-    const { page = 1, limit = 10 } = req.query;
-
+  async findAll(req, res, next) {
     try {
-      const alojamientosPaginados = await this.servicio.getAll({ page, limit });
-      res.status(200).json(alojamientosPaginados);
-    } catch (e) {
-      alojamientoExceptionMiddleware(e, res);
+      const alojamientos = await this.alojamientoService.findAll();
+      res.status(200).json(alojamientos);
+    } catch (error) {
+      next(error);
     }
-  };
+  }
 
-  // POST /alojamientos
-  crearAlojamiento = async (req, res) => {
-    const body = req.body;
-    const resultBody = alojamientoSchema.safeParse(body);
-
-    if (resultBody.error) {
-      res.status(400).json(resultBody.error.issues);
-      return;
-    }
-
+  async create(req, res, next) {
     try {
-      const nuevoAlojamiento = await this.servicio.create(body);
-      return res.status(201).json(nuevoAlojamiento);
-    } catch (e) {
-      alojamientoExceptionMiddleware(e,res);
+      const alojamiento = await this.alojamientoService.create(req.body);
+      res.status(201).json(alojamiento);
+    } catch (error) {
+      next(error);
     }
-  };
+  }
+
+  async delete(req, res, next) {
+    try {
+      await this.alojamientoService.delete(req.params.id);
+      res.status(204).send();
+    }
+    catch (error) {
+      next(error);
+    }
+  }
+
+  async findByCantHuespedesMax(req, res, next) {
+    try {
+      const { cantidad } = req.query;
+      const { page = 1, limit = 10 } = req.query;
+      const result = await this.alojamientoService.findByCantidadHuespedes(
+        cantidad,
+        page,
+        limit
+      );
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async findByRangoPrecio(req, res, next) {
+    try {
+      const { min, max, page = 1, limit = 10 } = req.query;
+      const result = await this.alojamientoService.findByRangoPrecio(min, max, page, limit);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async findByCaracteristicas(req, res, next) {
+    try {
+      const { caracteristicas } = req.query;
+      const { page = 1, limit = 10 } = req.query;
+
+      // Convertir query param a array si viene como string separado por comas
+      const caracteristicasArray = typeof caracteristicas === 'string'
+        ? caracteristicas.split(',')
+        : caracteristicas;
+
+      const result = await this.alojamientoService.findByCaracteristicas(
+        caracteristicasArray,
+        page,
+        limit
+      );
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async findByUbicacion(req, res, next) {
+    try {
+      const { ciudadId, paisId, page = 1, limit = 10 } = req.query;
+      const result = await this.alojamientoService.findByUbicacion(
+        { ciudadId, paisId },
+        page,
+        limit
+      );
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+  
 }

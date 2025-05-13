@@ -1,0 +1,44 @@
+import dotenv from "dotenv";
+dotenv.config();
+
+import express from "express";
+import { Server } from "./server/server.js";
+import { MongoDBConnection } from "./db/MongoDBConnection.js";
+import { AlojamientoController } from "./controllers/AlojamientoController.js";
+import { AlojamientoService } from "./services/AlojamientoService.js";
+import { AlojamientoMongoRepository } from "./models/repository/AlojamientoMongoRepository.js"
+import { ReservaMongoRepository } from "./models/repository/ReservaMongoRepository.js";
+import { ReservaController } from "./controllers/ReservaController.js";
+import { ReservaService } from "./services/ReservaService.js";
+import { NotificacionRepositorio } from "./models/repository/NotificacionRepositorio.js";
+import { NotificacionService } from "./services/NotificacionService.js";
+import { NotificacionController } from "./controllers/NotificacionController.js";
+
+const app = express();
+const port = process.env.PORT || 3000;
+const server = new Server(app, port);
+
+MongoDBConnection.connect();
+
+// Configuración de dependencias
+
+const alojamientoRepository = new AlojamientoMongoRepository();
+const alojamientoService = new AlojamientoService(alojamientoRepository);
+const alojamientoController = new AlojamientoController(alojamientoService);
+
+const notificacionRepositorio = new NotificacionRepositorio();
+const notificacionService = new NotificacionService(notificacionRepositorio);
+const notificacionController = new NotificacionController(notificacionService);
+
+const reservaMongoRepository = new ReservaMongoRepository();
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,notificacionRepositorio);
+const reservaController = new ReservaController(reservaService);
+
+// Registro de controladores en el servidor
+server.setController(AlojamientoController, alojamientoController);
+server.setController(ReservaController, reservaController);
+server.setController(NotificacionController, notificacionController);
+
+// Configuración de rutas y lanzamiento
+server.configureRoutes();
+server.launch();

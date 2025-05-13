@@ -1,11 +1,11 @@
 import mongoose, { Schema, model } from "mongoose"
-import { Alojamiento } from "../entidades/Alojamiento"
-import { Moneda } from "../entidades/enums/Moneda"
-import { Caracteristica } from "../entidades/enums/Caracteristica"
-import { Foto } from "../entidades/Foto"
-import { Direccion } from "../entidades/Direccion"
-import { Ciudad } from "../entidades/Ciudad"
-import { Pais } from "../entidades/Pais"
+import { Alojamiento } from "../entidades/Alojamiento.js"
+import { Moneda } from "../entidades/enums/Moneda.js"
+import { Caracteristica } from "../entidades/enums/Caracteristica.js"
+import { Foto } from "../entidades/Foto.js"
+import { Direccion } from "../entidades/Direccion.js"
+import { Ciudad } from "../entidades/Ciudad.js"
+import { Pais } from "../entidades/Pais.js"
 
 const paisSchema = new Schema({
     nombre: String
@@ -37,11 +37,19 @@ fotoSchema.loadClass(Foto)
 
 const alojamientoSchema = new Schema({
     anfitrion: { 
-        type: mongoose.Schema.Types.ObjectId, ref:'Usuario'
+        type: mongoose.Schema.Types.ObjectId,
+        ref:'Usuario'
     },         
-    nombre: { type: String, required: true, trim: true },             
+    nombre: { 
+        type: String, 
+        required: true, 
+        trim: true 
+    },             
     descripcion: String,      
-    precioPorNoche: { type: Number, min: 0 },   
+    precioPorNoche: { 
+        type: Number, 
+        min: 0 
+    },   
     moneda: {
         type: String,
         enum: Object.values(Moneda),
@@ -50,14 +58,18 @@ const alojamientoSchema = new Schema({
     horarioCheckIn: String,  
     horarioCheckOut: String,  
     direccion: direccionSchema,          
-    cantHuespedesMax: { type: Number, min: 1 },  
+    cantHuespedesMax: { 
+        type: Number, 
+        min: 1 
+    },  
     caracteristicas: [{
         type: String,
         enum: Object.values(Caracteristica),
         required: true
     }],    
     reservas: [{ 
-        type: mongoose.Schema.Types.ObjectId, ref:'Reserva'
+        type: mongoose.Schema.Types.ObjectId, 
+        ref:'Reserva'
     }],        
     fotos: [fotoSchema] 
 })
