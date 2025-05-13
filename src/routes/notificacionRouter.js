@@ -29,6 +29,14 @@ export default function registerNotificationRoutes(getController) {
         }
     })
 
+    router.patch("usuarios/:userId/notificaciones/:notiId/leer", async (req, res, next) => {
+        try {
+            await getController(controller).marcarNotificacionComoLeida(req, res)
+        } catch (error) {
+            next(error)
+        }
+    })
+
     // router.use(notificationErrorHandler)
 
     return router
