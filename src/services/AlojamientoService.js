@@ -1,5 +1,5 @@
 import { Alojamiento } from "../models/entidades/Alojamiento";
-import {AlojamientoNotFoundException} from "../exceptions/AlojamientoException.js";
+import {AlojamientoAlreadyExistsException, AlojamientoNotFoundException, AlojamientoQueryParamsInvalidException, AlojamientoValidationException} from "../exceptions/AlojamientoException.js";
 import mongoose from "mongoose";
 
 export class AlojamientoService {
@@ -22,15 +22,15 @@ export class AlojamientoService {
   async findByRangoPrecio(min, max, page = 1, limit = 10) {
     // Validar parámetros
     if (isNaN(min) || isNaN(max)) {
-        throw new ValidationError('Los valores de precio deben ser números');
+        throw new AlojamientoQueryParamsInvalidException('Los valores de precio deben ser números');
     }
     
     if (min < 0 || max < 0) {
-        throw new ValidationError('Los precios no pueden ser negativos');
+        throw new AlojamientoQueryParamsInvalidException('Los precios no pueden ser negativos');
     }
     
     if (min > max) {
-        throw new ValidationError('El precio mínimo no puede ser mayor al máximo');
+        throw new AlojamientoQueryParamsInvalidException('El precio mínimo no puede ser mayor al máximo');
     }
 
     const result = await this.alojamientoRepositorio.findByRangoPrecio(
@@ -52,11 +52,11 @@ export class AlojamientoService {
 async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
     // Validar parámetros
     if (isNaN(cantidad)) {
-        throw new ValidationError('La cantidad de huéspedes debe ser un número');
+        throw new AlojamientoQueryParamsInvalidException('La cantidad de huéspedes debe ser un número');
     }
     
     if (cantidad < 1) {
-        throw new ValidationError('La cantidad de huéspedes debe ser al menos 1');
+        throw new AlojamientoQueryParamsInvalidException('La cantidad de huéspedes debe ser al menos 1');
     }
 
     const result = await this.alojamientoRepositorio.findByCantidadHuespedes(
@@ -78,19 +78,13 @@ async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
     // Validaciones completas
     const errores = this.validarAlojamiento(alojamientoData);
     if (errores.length > 0) {
-      throw new ValidationError('Error de validación', errores);
+      //throw new AlojamientoAtributosNoValidosException('Error de validación', errores);
     }
 
     // Verificar unicidad del nombre
     const existe = await this.alojamientoRepositorio.findByName(alojamientoData.nombre);
     if (existe) {
-      throw new ConflictError(`Ya existe un alojamiento con el nombre ${alojamientoData.nombre}`);
-    }
-
-    // Verificar que el anfitrión existe
-    const anfitrion = await this.usuarioRepository.findById(alojamientoData.anfitrion);
-    if (!anfitrion) {
-      throw new AlojamientoNotFoundException(`El anfitrión con id ${alojamientoData.anfitrion} no existe`);
+      throw new AlojamientoAlreadyExistsException(`Ya existe un alojamiento con el nombre ${alojamientoData.nombre}`);
     }
 
     // Crear instancia después de validar
@@ -101,7 +95,7 @@ async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
   async findByCaracteristicas(caracteristicas, page = 1, limit = 10) {
     // Validar parámetros
     if (!caracteristicas || (Array.isArray(caracteristicas) && caracteristicas.length === 0)) {
-        throw new ValidationError('Debe proporcionar al menos una característica');
+        throw new AlojamientoQueryParamsInvalidException('Debe proporcionar al menos una característica');
     }
 
     // Convertir a array si es un string único
@@ -114,7 +108,7 @@ async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
     const caracteristicasInvalidas = caracteristicasArray.filter(c => !caracteristicasValidas.includes(c));
     
     if (caracteristicasInvalidas.length > 0) {
-        throw new ValidationError(`Características no válidas: ${caracteristicasInvalidas.join(', ')}`);
+        throw new AlojamientoQueryParamsInvalidException(`Características no válidas: ${caracteristicasInvalidas.join(', ')}`);
     }
 
     const result = await this.alojamientoRepositorio.findByCaracteristicas(
@@ -134,14 +128,14 @@ async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
 }
 async findByUbicacion({ ciudadId, paisId }, page = 1, limit = 10) {
         if (!ciudadId && !paisId) {
-            throw new ValidationError('Debe proporcionar ciudadId o paisId');
+            throw new AlojamientoQueryParamsInvalidException('Debe proporcionar ciudadId o paisId');
         }
 
         if (ciudadId && !mongoose.isValidObjectId(ciudadId)) {
-            throw new ValidationError('ID de ciudad no válido');
+            throw new AlojamientoQueryParamsInvalidException('ID de ciudad no válido');
         }
         if (paisId && !mongoose.isValidObjectId(paisId)) {
-            throw new ValidationError('ID de país no válido');
+            throw new AlojamientoQueryParamsInvalidException('ID de país no válido');
         }
 
         const result = await this.alojamientoRepositorio.findByUbicacion(
