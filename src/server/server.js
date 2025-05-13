@@ -1,6 +1,7 @@
 import express from "express";
 import { configureRoutes } from "../routes/index.js";
 import { errorHandler } from "../middlewares/errorHandler.js";
+import { AppError } from "../exceptions/AppError.js";
 
 export class Server {
   #controllers = {};
@@ -36,10 +37,7 @@ export class Server {
 
     // Middleware para manejar rutas no encontradas
     this.#app.use((req, res, next) => {
-      res.status(404).json({
-        status: 'fail',
-        message: "La ruta solicitada no existe"
-      });
+      next(new AppError(`La ruta ${req.originalUrl} no existe`, 404));
     });
 
     // Middleware global de manejo de errores
