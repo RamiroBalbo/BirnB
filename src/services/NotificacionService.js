@@ -1,6 +1,5 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import { NotificationDoesNotBelongToUserError } from "../exceptions/notificationException/notificationDoesNotBelongToUser.js"
-import { NotificationNotFoundError } from "../exceptions/notificationException/notificationNotFound.js"
+import {NotificationDoesNotBelongToUserError, NotificationNotFoundError} from "../exceptions/NotificacionException.js";
 
 //Agregar el retorno de los distintos errores en esta capa 
 
