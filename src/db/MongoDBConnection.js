@@ -10,7 +10,7 @@ export class MongoDBConnection {
         try {
             const connection = await mongoose.connect(
                 (process.env.DB_URI + "/" + process.env.DB_NAME)
-                || 'mongodb://localhost:27017/birbnb'
+                || 'mongodb://admin:admin@localhost:27017/birbnb'
             )
             console.log(`✅ Conectado a MongoDB (${connection.connection.host})`)
             // return connection
