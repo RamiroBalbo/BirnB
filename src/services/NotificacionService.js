@@ -1,8 +1,5 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import {NotificationDoesNotBelongToUserError, NotificationNotFoundError} from "../exceptions/NotificacionException.js"
-import { AppError, NotFoundError } from "../errors/AppError.js"
-
-//Agregar el retorno de los distintos errores en esta capa 
+import { NotFoundError, CreationError} from "../exceptions/ErroresComunes.js" 
 
 export class NotificacionService {
     constructor(notificacionRepo) {
@@ -30,7 +27,9 @@ export class NotificacionService {
 
     async findLeidasByUser(userId, page = 1, limit = 10) {
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: true}, page, limit)
-        
+
+        if(!notificaciones) throw new NotFoundError(`Notificaciones leidas del usuario con ID ${userId} no encontradas`)
+
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
 
@@ -48,6 +47,8 @@ export class NotificacionService {
     async findNoLeidasByUser(userId, page = 1, limit = 10) {
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: false}, page, limit)
         
+        if(!notificaciones) throw new NotFoundError(`Notificaciones no leidas del usuario con ID ${userId} no encontradas`)
+
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
 
@@ -65,11 +66,16 @@ export class NotificacionService {
     async findById(id) {
         const notificacion = await this.notificacionRepo.findById(id)
 
+        if(!notificacion) throw new NotFoundError(`Notificacion de ID ${id} no encontrada`)
+
         return notificacion ? this.toDTO(notificacion) : null 
     }
 
     async findByUser(userId, notiId) {
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
+
+        if(!notificacion) throw new NotFoundError
+                            (`Notificacion de ID ${notiId} del usuario con ID ${userId} no encontrada`)
 
         return notificacion ? this.toDTO(notificacion) : null
     }
@@ -78,24 +84,21 @@ export class NotificacionService {
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
         if (notificacion) {
-            try {
-               const instanciaDeNotificacion = new Notificacion(notificacion)
-               const notiLeida = instanciaDeNotificacion.marcarNotificacionComoLeida()
+            const instanciaDeNotificacion = new Notificacion(notificacion)
+            const notiLeida = instanciaDeNotificacion.marcarNotificacionComoLeida()
 
-               return await this.notificacionRepo.update(notiLeida)
-            }
-            catch (error) {
-                throw error //Caso de que la notificacion ya haya sido leida
-            }
+            return await this.notificacionRepo.update(notiLeida)
         }
         else {
-            throw new Error("Esta notificacion no existe o no pertenece al usuario")
+            throw new NotFoundError(`Notificacion de ID ${notiId} del usuario con ID ${userId} no encontrada`)
         }
     }
 
     async create(mensaje, usuario) {
         const nuevaNoti = new Notificacion(mensaje, usuario)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
+
+        if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
         
         return this.toDTO(notiGuardada)
     }

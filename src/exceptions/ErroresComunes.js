@@ -1,13 +1,4 @@
-export class AppError extends Error {
-  constructor(message, statusCode) {
-    super(message);
-    this.statusCode = statusCode;
-    this.status = `${statusCode}`.startsWith('4') ? 'fail' : 'error';
-    this.isOperational = true;
-
-    Error.captureStackTrace(this, this.constructor);
-  }
-}
+import { AppError } from "./AppError";
 
 export class NotFoundError extends AppError {
   constructor(message = 'Recurso no encontrado') {
@@ -18,6 +9,12 @@ export class NotFoundError extends AppError {
 export class ValidationError extends AppError {
   constructor(message = 'Datos de validación inválidos') {
     super(message, 400);
+  }
+}
+
+export class CreationError extends AppError {
+  constructor(message = 'El recurso no se ha podido crear') {
+    super(message, 400)
   }
 }
 
