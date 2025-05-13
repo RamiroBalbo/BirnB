@@ -2,78 +2,106 @@ import { Reserva } from "./../models/entidades/Reserva.js";
 import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
 import reservaSchema from "../schemas/reservaSchema.js";
 import {idSchema} from "../schemas/idSchema.js";
+import {
+  ValidationError,
+  ConflictError,
+  NotFoundError,
+} from "../errors/AppError.js";
 import {ReservaConflict, ReservaValidationError} from "../exceptions/ReservaException.js";
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 
+
 export class ReservaService {
-    constructor(reservaRepo) {
+    constructor(reservaRepo ,alojamientoRepository) {
       this.reservaRepository = reservaRepo
+      this.alojamientoRepository = alojamientoRepository
     }
    
-    async create(reserva) {
-        const {
-            huespedReservador,
-            cantidadHuespedes,
-            alojamiento,
-            rangoFechas,
-            precioNoche
-        }  = reserva
-         //Falta tarer el alojamiento
+   async create(reserva) {
+    const resultBody = reservaSchema.safeParse(reserva);
+    const {
+      idalojamiento,
+      idhuespedReservador,
+      cantidadHuespedes,
+      rangoFechas,
+      precioNoche,
+    } = reserva;
+    
 
-        // const Alojamiento = await this.alojamientoRepositorio.findById(alojamiento.id)
+     if (!resultBody) {
+      throw new ValidationError("Datos invalidos");
+     }
+    const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
 
-        // if(!Alojamiento){
-        //     return {error:"Alojamiento no encontrado"}
-        // }
-        
-        // if(!alojamiento.estaDisponibleEn(rangoFechas)){
-        //     return {error : "No esta disponible en las fechas seleccionadas"}
-        // }
-
-        const nuevaReserva = new Reserva({
-            huespedReservador,
-            cantidadHuespedes,
-            alojamiento,
-            rangoFechas,
-            precioNoche,
-        })
-        
-        await this.reservaRepository.save(nuevaReserva)
-        
-
-         return this.toDTO(nuevaReserva)
+    if (!alojamiento) {
+      throw new NotFoundError("Alojamiento no encontrado");
     }
-    async post(idReserva, cambioEstadoReserva) {
-        const reserva = await this.reservaRepository.findById(idReserva);
+   
+    if (!reserva.alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+      throw new ConflictError("No esta disponible en las fechas seleccionadas");
+    }
+    if (!reserva.alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+      throw new ConflictError(
+        "El alojamiento no admite esa cantidad de huéspedes"
+      );
+    }
+    const huespedReservador = this.usuarioReposito.findById(idhuespedReservador)
+    if(!huespedReservador)
+    {
+      throw new NotFoundError("No se encontro al usuario")
+    }
     
-        if (!reserva) {
-          return { error: "Reserva no encontrada" };
-        }
-        const fechaActual = new Date();
-        const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
     
-        const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
-    
-        if (fechaActual > fechaInicio) {
-          return { error: "No se puede cancelar la reserva" };
-        }
-        if (reserva.estado === estado) {
-          return { error: "La reserva ya tiene el estado" };
-        }
-    
-        new CambioEstadoReserva({
-          fecha,
-          estado,
-          reserva,
-          usuario,
-          motivo,
-        });
-    
-        const reservaActualizada = await this.reservaRepository.saveUpdate(
-          reserva
-        );
-        return this.toDTO(reservaActualizada);
-      }
+    const nuevaResera = new Reserva({
+      huespedReservador,
+      cantidadHuespedes,
+      alojamiento,
+      rangoFechas,
+      precioNoche,
+    });
+
+    await this.reservaRepository.save(nuevaResera);
+
+    return this.toDTO(reserva);
+  }
+      async post(idReserva, cambioEstadoReserva) {
+    if (!idReserva) {
+      throw new ReservaValidationError("id" + idReserva + "es invalida");
+    }
+    const reserva = await this.reservaRepository.findById(idReserva);
+
+    if (!reserva) {
+      throw new ReservaNotFound("Reserva no encontrada");
+    }
+    const fechaActual = new Date();
+    const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
+
+    const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
+
+    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva.data);
+    if (!resultBody) {
+      throw new ValidationError("Datos invalidos");
+    }
+
+    if (fechaActual > fechaInicio) {
+      throw new ReservaConflict("No se puede cancelar la reserva");
+    }
+
+    if (reserva.estado === estado) {
+      throw new ReservaConflict("La reserva ya tiene el estado");
+    }
+
+    new CambioEstadoReserva({
+      fecha,
+      estado,
+      reserva,
+      usuario,
+      motivo,
+    });
+
+    const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
+    return this.toDTO(reservaActualizada);
+  }
 
 
 
