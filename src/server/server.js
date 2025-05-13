@@ -1,5 +1,5 @@
 import express from "express";
-import { configureRoutes } from "../routes/index.js";
+import { configureRoutes } from "../routes/routes.js";
 import { errorHandler } from "../middlewares/errorHandler.js";
 import { AppError } from "../exceptions/AppError.js";
 
@@ -31,16 +31,11 @@ export class Server {
 
   configureRoutes() {
     configureRoutes(this.app, this.getController.bind(this));
-    //TODO: definir estrucutra de middlewares
-    // try catchs van en el controller y NO en el router
-    // 
-
-    // Middleware para manejar rutas no encontradas
+    
     this.#app.use((req, res, next) => {
       next(new AppError(`La ruta ${req.originalUrl} no existe`, 404));
     });
 
-    // Middleware global de manejo de errores
     this.#app.use(errorHandler);
   }
 
