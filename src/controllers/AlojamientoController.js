@@ -4,13 +4,14 @@ export class AlojamientoController {
   }
 
   async findAll(req, res, next) {
-    try {
-      const alojamientos = await this.alojamientoService.findAll();
-      res.status(200).json(alojamientos);
-    } catch (error) {
-      next(error);
-    }
+  try {
+    const { page = 1, limit = 10 } = req.query; // Parámetros opcionales
+    const result = await this.alojamientoService.findAll(page, limit);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
   }
+}
 
   async create(req, res, next) {
     try {

@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose"
-import Usuario from "../entidades/Usuario.js"
+import { Usuario } from "../entidades/Usuario.js"
 import { TipoUsuario } from "../entidades/enums/TipoUsuario.js"
 
 const usuarioSchema = new Schema({

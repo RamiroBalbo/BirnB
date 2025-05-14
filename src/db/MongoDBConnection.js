@@ -9,9 +9,9 @@ export class MongoDBConnection {
         }
 
         try {
-            const dbUri = process.env.DB_URI || 'mongodb://admin:admin@localhost:27017';
+            const dbUri = process.env.DB_URI || 'mongodb+srv://admin:admin@birbnb.s4wmc4k.mongodb.net/?retryWrites=true&w=majority&appName=birbnb';
             const dbName = process.env.DB_NAME || 'birbnb';
-            const fullUri = `${dbUri}/${dbName}?authSource=admin`;  // lo de auth es solo en caso de Nico
+            const fullUri = `${dbUri}/${dbName}`;
 
             const connection = await mongoose.connect(fullUri)
             console.log(`✅ Conectado a MongoDB (${connection.connection.host})`)
