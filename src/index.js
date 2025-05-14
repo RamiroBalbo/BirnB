@@ -13,6 +13,9 @@ import { ReservaService } from "./services/ReservaService.js";
 import { NotificacionRepositorio } from "./models/repository/NotificacionRepositorio.js";
 import { NotificacionService } from "./services/NotificacionService.js";
 import { NotificacionController } from "./controllers/NotificacionController.js";
+import { UsuarioMongoRepository } from "./models/repository/UsuarioMongoRepositorio.js"
+import { UsuarioService } from "./services/UsuarioService.js"
+import { UsuarioController } from "./controllers/UsuarioController.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -34,10 +37,15 @@ const reservaMongoRepository = new ReservaMongoRepository();
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
 
+const usuarioRepository = new UsuarioMongoRepository();
+const usuarioService = new UsuarioService(usuarioRepository);
+const usuarioController = new UsuarioController(usuarioService)
+
 // Registro de controladores en el servidor
 server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
+server.setController(UsuarioController, usuarioController);
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();
