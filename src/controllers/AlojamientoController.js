@@ -4,14 +4,14 @@ export class AlojamientoController {
   }
 
   async findAll(req, res, next) {
-  try {
-    const { page = 1, limit = 10 } = req.query; // Parámetros opcionales
-    const result = await this.alojamientoService.findAll(page, limit);
-    res.status(200).json(result);
-  } catch (error) {
-    next(error);
+    try {
+      const { page = 1, limit = 10 } = req.query; // Parámetros opcionales
+      const result = await this.alojamientoService.findAll(page, limit);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
   }
-}
 
   async create(req, res, next) {
     try {
@@ -26,8 +26,7 @@ export class AlojamientoController {
     try {
       await this.alojamientoService.delete(req.params.id);
       res.status(204).send();
-    }
-    catch (error) {
+    } catch (error) {
       next(error);
     }
   }
@@ -50,7 +49,12 @@ export class AlojamientoController {
   async findByRangoPrecio(req, res, next) {
     try {
       const { min, max, page = 1, limit = 10 } = req.query;
-      const result = await this.alojamientoService.findByRangoPrecio(min, max, page, limit);
+      const result = await this.alojamientoService.findByRangoPrecio(
+        min,
+        max,
+        page,
+        limit
+      );
       res.status(200).json(result);
     } catch (error) {
       next(error);
@@ -63,9 +67,10 @@ export class AlojamientoController {
       const { page = 1, limit = 10 } = req.query;
 
       // Convertir query param a array si viene como string separado por comas
-      const caracteristicasArray = typeof caracteristicas === 'string'
-        ? caracteristicas.split(',')
-        : caracteristicas;
+      const caracteristicasArray =
+        typeof caracteristicas === "string"
+          ? caracteristicas.split(",")
+          : caracteristicas;
 
       const result = await this.alojamientoService.findByCaracteristicas(
         caracteristicasArray,
@@ -91,5 +96,4 @@ export class AlojamientoController {
       next(error);
     }
   }
-  
 }

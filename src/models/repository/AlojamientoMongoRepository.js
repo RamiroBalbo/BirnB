@@ -159,7 +159,6 @@ async findAll(page = 1, limit = 10) {  // Valores por defecto
   
   // Populate antes de convertir a objeto
   const populated = await this.model
-    .findById(nuevo._id)
     .populate("anfitrion")
     .populate("reservas")
     .lean(); // lean() ya devuelve un objeto plano
