@@ -11,16 +11,16 @@ export class AlojamientoService {
   }
 
   async findAll(page = 1, limit = 10) {
-  const result = await this.alojamientoRepositorio.findAll(
-    parseInt(page),
-    parseInt(limit)
-  );
-  
-  return {
-    ...result,
-    items: result.items.map(alojamiento => this.toDTO(alojamiento))
-  };
-}
+    const result = await this.alojamientoRepositorio.findAll(
+      parseInt(page),
+      parseInt(limit)
+    );
+
+    return {
+      ...result,
+      items: result.items.map(alojamiento => this.toDTO(alojamiento))
+    };
+  }
 
   async findByName(name) {
     const alojamiento = await this.alojamientoRepositorio.findByName(name);
@@ -192,10 +192,10 @@ export class AlojamientoService {
     if (!alojamientoData.moneda) {
       errores.push('La moneda es obligatoria');
     } else if (!MONEDAS.includes(alojamientoData.moneda)) {
-        errores.push(
-          `Moneda no válida: ${alojamientoData.moneda}. ` +
-          `Valores permitidos: ${MONEDAS.join(', ')}`
-        );
+      errores.push(
+        `Moneda no válida: ${alojamientoData.moneda}. ` +
+        `Valores permitidos: ${MONEDAS.join(', ')}`
+      );
     }
 
     if (!alojamientoData.horarioCheckIn || !this.validarFormatoHora(alojamientoData.horarioCheckIn)) {
@@ -219,12 +219,12 @@ export class AlojamientoService {
       errores.push('Debe permitir al menos 1 huésped');
     }
 
-     if (!alojamientoData.direccion?.ciudad?.nombre?.trim()) {
-        errores.push('El nombre de la ciudad es obligatorio');
+    if (!alojamientoData.direccion?.ciudad?.nombre?.trim()) {
+      errores.push('El nombre de la ciudad es obligatorio');
     }
 
     if (!alojamientoData.direccion?.ciudad?.pais?.nombre?.trim()) {
-        errores.push('El nombre del país es obligatorio');
+      errores.push('El nombre del país es obligatorio');
     }
 
     return errores;

@@ -21,4 +21,16 @@ export class UsuarioController {
       next(error);
     }
   }
+
+  async findAll(req, res, next) {
+    try {
+      const { page = 1, limit = 10 } = req.query; // Parámetros opcionales
+      const result = await this.usuarioService.findAll(page, limit);
+      res.status(200).json(result);
+    }
+    catch (error) {
+      next(error);
+    }
+  }
+
 }
