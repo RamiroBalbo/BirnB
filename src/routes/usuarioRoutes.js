@@ -9,4 +9,9 @@ export default function registerUsuarioRoutes(app, getController) {
     app.get("/usuario", (req, res, next) => {
         getController(UsuarioController).findAll(req, res, next);
     })
+
+    app.delete("/usuario/:id", (req, res, next) => {
+        getController(UsuarioController).delete(req, res, next)
+    })
+
 } 
