@@ -4,7 +4,6 @@ import {
   AlojamientoNotFoundException,
   AlojamientoQueryParamsInvalidException,
 } from "../exceptions/AlojamientoException.js";
-import mongoose from "mongoose";
 import { CARACTERISTICAS_VALIDAS } from "../models/entidades/enums/Caracteristica.js";
 import { AlojamientoAtributosNoValidosException } from "../exceptions/AlojamientoException.js";
 import { MONEDAS } from "../models/entidades/enums/Moneda.js";
@@ -41,6 +40,7 @@ export class AlojamientoService {
     return {
       ...result,
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
+
     };
   }
 
