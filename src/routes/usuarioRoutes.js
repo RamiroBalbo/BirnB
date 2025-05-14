@@ -6,4 +6,7 @@ export default function registerUsuarioRoutes(app, getController) {
         getController(UsuarioController).create(req, res, next)
     );
 
+    app.get("/usuario", (req, res, next) => {
+        getController(UsuarioController).findAll(req, res, next);
+    })
 } 
