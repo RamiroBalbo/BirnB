@@ -38,7 +38,7 @@ export class NotificacionController {
         res.status(200).json(notificaciones)
     }
 
-    obtenerNotisLeidasDeUnUsuario = async (req, res) => {
+    findLeidasByUser  = async (req, res) => {
         const userId = Number(req.params.userId)
         const { page, limit } = req.query
 
@@ -50,7 +50,7 @@ export class NotificacionController {
         return res.status(201).json(notisLeidasDelUsuario)
     }
 
-    obtenerNotisNoLeidasDeUnUsuario = async (req, res) => {
+    findNoLeidasByUser = async (req, res) => {
         const userId = Number(req.params.userId)
         const { page, limit } = req.query
 
