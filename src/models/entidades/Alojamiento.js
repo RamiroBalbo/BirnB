@@ -5,7 +5,7 @@ export class Alojamiento {
     disponibilidad = null;
     
     // Constructor simplificado (solo propiedades obligatorias)
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos) {
+    constructor({ anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos }) {
         this.nombre = nombre
         this.precioPorNoche = precioPorNoche
         this.anfitrion = anfitrion;
