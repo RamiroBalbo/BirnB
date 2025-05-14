@@ -11,7 +11,8 @@ export class AlojamientoMongoRepository {
     const totalItems = await this.model.countDocuments();
     const totalPages = Math.ceil(totalItems / limit);
 
-    const items = await this.model.find()
+    const items = await this.model
+      .find()
       .skip(skip)
       .limit(limit)
       .populate("anfitrion")
