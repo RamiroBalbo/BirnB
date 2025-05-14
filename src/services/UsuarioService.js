@@ -1,4 +1,5 @@
 import { Usuario } from "../models/entidades/Usuario.js";
+import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js";
 
 export class UsuarioService {
   constructor(usuarioRepositorio) {
@@ -30,6 +31,14 @@ export class UsuarioService {
       ...result,
       items: result.items.map(alojamiento => this.toDTO(alojamiento))
     };
+  }
+
+  async delete(id) {
+    const deleted = await this.usuarioRepositorio.delete(id);
+    if (!deleted) {
+      throw new UsuarioNotFoundException(`Usuario con id ${id} no encontrado`);
+    }
+    return deleted;
   }
 
   toDTO(usuario) {

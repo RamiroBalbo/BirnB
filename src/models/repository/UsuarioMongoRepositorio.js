@@ -1,5 +1,5 @@
 import { UsuarioModel } from "../dbModels/UsuarioModel.js"
-
+import { UsuarioNotFoundException } from "../../exceptions/UsuarioExceptions.js";
 export class UsuarioMongoRepository {
     constructor() {
         this.model = UsuarioModel;
@@ -28,6 +28,14 @@ export class UsuarioMongoRepository {
             totalPages,
             items,
         };
+    }
+
+    async delete(id) {
+        const resultado = await this.model.findByIdAndDelete(id);
+        if (!resultado) {
+            throw new UsuarioNotFoundException(`Usuario con id ${id} no encontrado`);
+        }
+        return resultado.toObject();
     }
 
 }
