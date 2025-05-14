@@ -6,14 +6,14 @@ export default function registerReservaRoutes(app, getController) {
 
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
     app.post("/reserva", (req, res, next) =>
-    getController(ReservaController).create(req, res, next)
-  )
+        getController(ReservaController).create(req, res, next)
+    )
 
     // Cancelación de una reserva antes de su fecha de inicio.
-    app.post("/reserva/:id/cancel", (req, res, next) => 
-        getController(ReservaController).cancel(req, res , next)
-  )
- // Es un post porque hay que instanciar una reserva
+    app.post("/reserva/:id/cancel", (req, res, next) =>
+        getController(ReservaController).cancel(req, res, next)
+    )
+    // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
     router.get("/reserva/historial/:userId", (req, res, next) => {

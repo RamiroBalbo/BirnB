@@ -6,26 +6,26 @@ export class AlojamientoMongoRepository {
     this.model = AlojamientoModel;
   }
 
-async findAll(page = 1, limit = 10) {  // Valores por defecto
-  const skip = (page - 1) * limit;
-  const totalItems = await this.model.countDocuments();
-  const totalPages = Math.ceil(totalItems / limit);
+  async findAll(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    const totalItems = await this.model.countDocuments();
+    const totalPages = Math.ceil(totalItems / limit);
 
-  const items = await this.model.find()
-    .skip(skip)
-    .limit(limit)
-    .populate("anfitrion")
-    .populate("reservas")
-    .lean();
+    const items = await this.model.find()
+      .skip(skip)
+      .limit(limit)
+      .populate("anfitrion")
+      .populate("reservas")
+      .lean();
 
-  return {
-    page: parseInt(page),
-    limit: parseInt(limit),
-    totalItems,
-    totalPages,
-    items,
-  };
-}
+    return {
+      page: parseInt(page),
+      limit: parseInt(limit),
+      totalItems,
+      totalPages,
+      items,
+    };
+  }
 
   async findByName(nombre) {
     return await this.model
@@ -154,15 +154,15 @@ async findAll(page = 1, limit = 10) {  // Valores por defecto
     };
   }
   async create(alojamiento) {
-  const nuevo = new this.model(alojamiento);
-  await nuevo.save();
-  
-  const populated = await this.model
-    .findById(nuevo._id)
-    .populate("anfitrion")
-    .populate("reservas")
-    .lean();
-  
-  return populated;
-}
+    const nuevo = new this.model(alojamiento);
+    await nuevo.save();
+
+    const populated = await this.model
+      .findById(nuevo._id)
+      .populate("anfitrion")
+      .populate("reservas")
+      .lean();
+
+    return populated;
+  }
 }
