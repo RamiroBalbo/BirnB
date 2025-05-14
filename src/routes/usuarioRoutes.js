@@ -1,0 +1,9 @@
+import { UsuarioController } from "../controllers/UsuarioController.js";
+
+export default function registerUsuarioRoutes(app, getController) {
+
+    app.post("/usuario", (req, res, next) =>
+        getController(UsuarioController).create(req, res, next)
+    );
+
+} 

@@ -1,7 +1,8 @@
 import { Alojamiento } from "../models/entidades/Alojamiento.js";
 import { AlojamientoAlreadyExistsException, AlojamientoNotFoundException, AlojamientoQueryParamsInvalidException } from "../exceptions/AlojamientoException.js";
-import mongoose from "mongoose";
-
+import mongoose from "mongoose"
+import { CARACTERISTICAS_VALIDAS } from "../models/entidades/enums/Caracteristica.js"
+import { AlojamientoAtributosNoValidosException } from "../exceptions/AlojamientoException.js";
 export class AlojamientoService {
   constructor(alojamientoRepositorio) {
     this.alojamientoRepositorio = alojamientoRepositorio;
@@ -75,50 +76,60 @@ export class AlojamientoService {
     };
   }
   async create(alojamientoData) {
-    // Validaciones completas
     const errores = this.validarAlojamiento(alojamientoData);
-    if (errores.length > 0) {
-      //throw new AlojamientoAtributosNoValidosException('Error de validación', errores);
-    }
+    const erroresCaracteristicas = this.validarCaracteristicas(alojamientoData.caracteristicas);
+    errores.push(...erroresCaracteristicas);
 
-    // Verificar unicidad del nombre
+    if (errores.length > 0) {
+      throw new AlojamientoAtributosNoValidosException(errores);
+    }
     const existe = await this.alojamientoRepositorio.findByName(alojamientoData.nombre);
     if (existe) {
       throw new AlojamientoAlreadyExistsException(`Ya existe un alojamiento con el nombre ${alojamientoData.nombre}`);
     }
 
-    // Crear instancia después de validar
     const alojamiento = new Alojamiento(alojamientoData);
     const alojamientoCreado = await this.alojamientoRepositorio.create(alojamiento);
     return this.toDTO(alojamientoCreado);
   }
   async findByCaracteristicas(caracteristicas, page = 1, limit = 10) {
-    // Validar parámetros
+    // Validar parámetros básicos
     if (!caracteristicas || (Array.isArray(caracteristicas) && caracteristicas.length === 0)) {
       throw new AlojamientoQueryParamsInvalidException('Debe proporcionar al menos una característica');
     }
 
-    // Convertir a array si es un string único
-    const caracteristicasArray = Array.isArray(caracteristicas)
-      ? caracteristicas
-      : [caracteristicas];
+    // Normalizar entrada a array y estandarizar formato (mayúsculas, trim)
+    const caracteristicasArray = (Array.isArray(caracteristicas) ? caracteristicas : [caracteristicas])
+      .map(c => c.trim().toUpperCase())
+      .filter(c => c); // Elimina strings vacíos
 
-    // Validar características permitidas
-    const caracteristicasValidas = ['wifi', 'piscina', 'aire acondicionado', 'cocina', 'tv', 'estacionamiento', 'apto mascotas'];
-    const caracteristicasInvalidas = caracteristicasArray.filter(c => !caracteristicasValidas.includes(c));
+    // Validar caracteristicas contra el enum
+    const caracteristicasInvalidas = caracteristicasArray.filter(
+      c => !Object.values(CARACTERISTICAS_VALIDAS).includes(c)
+    );
 
     if (caracteristicasInvalidas.length > 0) {
-      throw new AlojamientoQueryParamsInvalidException(`Características no válidas: ${caracteristicasInvalidas.join(', ')}`);
+      throw new AlojamientoQueryParamsInvalidException(
+        `Características no válidas: ${caracteristicasInvalidas.join(', ')}. ` +
+        `Valores permitidos: ${Object.values(CARACTERISTICAS_VALIDAS).join(', ')}`
+      );
     }
 
+    // Validar paginación
+    page = Math.max(1, parseInt(page) || 1);
+    limit = Math.min(100, Math.max(1, parseInt(limit) || 10));
+
+    // Ejecutar consulta
     const result = await this.alojamientoRepositorio.findByCaracteristicas(
-      caracteristicasArray,
-      parseInt(page),
-      parseInt(limit)
+      [...new Set(caracteristicasArray)], // Elimina duplicados
+      page,
+      limit
     );
 
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException('No se encontraron alojamientos con las características especificadas');
+      throw new AlojamientoNotFoundException(
+        `No se encontraron alojamientos con las características: ${caracteristicasArray.join(', ')}`
+      );
     }
 
     return {
@@ -157,7 +168,6 @@ export class AlojamientoService {
   validarAlojamiento(alojamientoData) {
     const errores = [];
 
-    // Validaciones obligatorias
     if (!alojamientoData.nombre?.trim()) {
       errores.push('El nombre es obligatorio');
     }
@@ -176,7 +186,6 @@ export class AlojamientoService {
       errores.push('Moneda no válida. Debe ser USD, EUR o ARS');
     }
 
-    // Validación de horarios
     if (!alojamientoData.horarioCheckIn || !this.validarFormatoHora(alojamientoData.horarioCheckIn)) {
       errores.push('Formato de hora de check-in inválido (HH:MM)');
     }
@@ -194,12 +203,10 @@ export class AlojamientoService {
       }
     }
 
-    // Validación de capacidad
     if (!alojamientoData.cantHuespedesMax || alojamientoData.cantHuespedesMax < 1) {
       errores.push('Debe permitir al menos 1 huésped');
     }
 
-    // Validación de dirección
     if (!alojamientoData.direccion?.ciudad?.trim()) {
       errores.push('La ciudad es obligatoria');
     }
@@ -227,31 +234,66 @@ export class AlojamientoService {
     }
     return deleted;
   }
+  validarCaracteristicas(caracteristicas) {
+    const errores = [];
+
+    if (!Array.isArray(caracteristicas)) {
+      errores.push('Las características deben ser un array');
+      return errores;
+    }
+
+    caracteristicas.forEach(caracteristica => {
+      if (!CARACTERISTICAS_VALIDAS.includes(caracteristica)) {
+        errores.push(
+          `Característica no válida: ${caracteristica}. ` +
+          `Valores permitidos: ${CARACTERISTICAS_VALIDAS.join(', ')}`
+        );
+      }
+    });
+
+    return errores;
+  }
 
   toDTO(alojamiento) {
+    // Validación básica del objeto de entrada
+    if (!alojamiento) return null;
+
     return {
-      id: alojamiento._id,
-      nombre: alojamiento.nombre,
-      descripcion: alojamiento.descripcion,
-      precioPorNoche: alojamiento.precioPorNoche,
-      moneda: alojamiento.moneda,
+      id: alojamiento._id?.toString() || alojamiento.id,
+      nombre: alojamiento.nombre?.trim() || '',
+      descripcion: alojamiento.descripcion?.trim() || '',
+      precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
+      moneda: ['USD', 'EUR', 'ARS'].includes(alojamiento.moneda?.toUpperCase())
+        ? alojamiento.moneda.toUpperCase()
+        : 'ARS', // Valor por defecto
+
+      // Dirección con protección contra null/undefined
       direccion: {
-        calle: alojamiento.direccion?.calle,
+        calle: alojamiento.direccion?.calle?.trim() || '',
         ciudad: {
-          id: alojamiento.direccion?.ciudad?._id,
-          nombre: alojamiento.direccion?.ciudad?.nombre,
+          id: alojamiento.direccion?.ciudad?._id?.toString() || alojamiento.direccion?.ciudad?.id || null,
+          nombre: alojamiento.direccion?.ciudad?.nombre?.trim() || '',
           pais: {
-            id: alojamiento.direccion?.ciudad?.pais?._id,
-            nombre: alojamiento.direccion?.ciudad?.pais?.nombre
+            id: alojamiento.direccion?.ciudad?.pais?._id?.toString() || alojamiento.direccion?.ciudad?.pais?.id || null,
+            nombre: alojamiento.direccion?.ciudad?.pais?.nombre?.trim() || ''
           }
         },
         coordenadas: {
-          lat: alojamiento.direccion?.lat,
-          long: alojamiento.direccion?.long
+          lat: parseFloat(alojamiento.direccion?.lat) || 0,
+          long: parseFloat(alojamiento.direccion?.long) || 0
         }
       },
-      caracteristicas: alojamiento.caracteristicas,
-      fotos: alojamiento.fotos
+
+      // Características normalizadas
+      caracteristicas: (alojamiento.caracteristicas || [])
+        .map(c => c?.trim().toUpperCase())
+        .filter(c => c && Object.values(CARACTERISTICAS_VALIDAS).includes(c)),
+
+      // Fotos con valores por defecto
+      fotos: (alojamiento.fotos || []).map(foto => ({
+        url: foto?.url?.trim() || '',
+        descripcion: foto?.descripcion?.trim() || ''
+      }))
     };
   }
 }
