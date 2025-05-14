@@ -30,8 +30,8 @@ const alojamientoSchema = new mongoose.Schema({
         type: String,
         required: true,
         enum: {
-            values: ['USD', 'EUR', 'ARS'],
-            message: 'Moneda no válida. Las opciones son: USD, EUR, ARS'
+            values: ['DOLAR_USA', 'PESO_ARG', 'REALES'],
+            message: 'Moneda no válida. Las opciones son: DOLAR_USA, PESO_ARG, REALES'
         }
     },
     horarioCheckIn: {

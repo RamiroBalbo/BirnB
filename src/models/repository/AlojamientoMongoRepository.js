@@ -6,27 +6,26 @@ export class AlojamientoMongoRepository {
     this.model = AlojamientoModel;
   }
 
-  async findAll(pageNum, limitNum) {
-    const skip = (pageNum - 1) * limitNum;
-    const totalItems = await this.model.countDocuments();
-    const totalPages = Math.ceil(totalItems / limitNum);
+async findAll(page = 1, limit = 10) {  // Valores por defecto
+  const skip = (page - 1) * limit;
+  const totalItems = await this.model.countDocuments();
+  const totalPages = Math.ceil(totalItems / limit);
 
-    const items = await this.model
-      .find()
-      .skip(skip)
-      .limit(limitNum)
-      .populate("anfitrion")
-      .populate("reservas")
-      .lean();
+  const items = await this.model.find()
+    .skip(skip)
+    .limit(limit)
+    .populate("anfitrion")
+    .populate("reservas")
+    .lean();
 
-    return {
-      page: pageNum,
-      limit: limitNum,
-      totalItems,
-      totalPages,
-      items,
-    };
-  }
+  return {
+    page: parseInt(page),
+    limit: parseInt(limit),
+    totalItems,
+    totalPages,
+    items,
+  };
+}
 
   async findByName(nombre) {
     return await this.model
@@ -155,8 +154,16 @@ export class AlojamientoMongoRepository {
     };
   }
   async create(alojamiento) {
-    const nuevo = new this.model(alojamiento);
-    await nuevo.save();
-    return nuevo.toObject().populate("anfitrion").populate("reservas");
-  }
+  const nuevo = new this.model(alojamiento);
+  await nuevo.save();
+  
+  // Populate antes de convertir a objeto
+  const populated = await this.model
+    .findById(nuevo._id)
+    .populate("anfitrion")
+    .populate("reservas")
+    .lean(); // lean() ya devuelve un objeto plano
+  
+  return populated;
+}
 }
