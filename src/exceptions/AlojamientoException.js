@@ -7,17 +7,17 @@ export class AlojamientoAlreadyExistsException extends AppError {
 }
 
 export class AlojamientoNotFoundException extends AppError {
-    constructor(message = "Alojamiento no encontrado") {
+    constructor(message) {
         super(message, 404);
     }
 }
 export class AlojamientoQueryParamsInvalidException extends AppError {
-    constructor(message = "Query params invalidos") {
+    constructor(message) {
         super(message, 400);
     }
 }
-// export class AlojamientoAtributosNoValidosException extends AppError {
-//     constructor(message = "Atributos no validos") {
-//         super(message, 400);
-//     }
-// }//TODO a la hora de crear alojaiento está, chequear si el alojamiento tiene los atributos correctos
+export class AlojamientoAtributosNoValidosException extends AppError {
+    constructor(message) {
+        super(message.toString(), 400);
+    }
+}//TODO a la hora de crear alojaiento está, chequear si el alojamiento tiene los atributos correctos
