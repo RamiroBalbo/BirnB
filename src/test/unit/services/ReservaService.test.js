@@ -1,6 +1,6 @@
 // ReservaService.test.js
 import {ReservaConflict, ReservaNotFound, ReservaValidationError} from '../../../exceptions/ReservaException.js';
-import {describe, jest, it, beforeEach, expect} from '@jest/globals';
+import {beforeEach, describe, expect, it, jest} from '@jest/globals';
 import {ReservaService} from "../../../services/ReservaService.js";
 
 
@@ -8,7 +8,7 @@ const mockReservaRepository = {
     findById: jest.fn(),
     update: jest.fn(),
     findAllByUserId: jest.fn(), // Añadido
-    countAll: jest.fn() // Añadido
+    countAllByUserId: jest.fn() // Añadido
 };
 const mockAlojamientoRepository = {};
 const mockUsuarioRepository = {};
@@ -56,7 +56,7 @@ describe('ReservaService - update method', () => {
     });
 
     it('Debería lanzar ReservaValidationError si no se proporciona ninguna identificación', async () => {
-        await expect(reservaService.update(null, {rangoFechas: {}, cantHuespedes: 1})).rejects.toThrow(ReservaValidationError);
+        await expect(reservaService.update(null, {rangoFechas: {}, cantHuespedes: 1})).rejects.toThrow(ReservaValidationError)
     })
 
     it('Debería lanzar ReservaValidationError si no se proporcionan parámetros para actualizar', async () => {
@@ -132,7 +132,7 @@ describe('ReservaService - findAllByUserId method', () => {
 
     it('Debe devolver las reservas si se proporciona una identificación de usuario válida', async () => {
         const mockUserId = 1;
-        const paginacion = { page: 1, limit: 2 };
+        const paginacion = { page: 1, limit: 2 }
 
         const mockReservas = [
             {
@@ -153,41 +153,47 @@ describe('ReservaService - findAllByUserId method', () => {
             },
         ];
 
-        mockReservaRepository.findAllByUserId.mockResolvedValue(mockReservas);
-        mockReservaRepository.countAll.mockResolvedValue(10);
+        mockReservaRepository.findAllByUserId.mockResolvedValue(mockReservas)
+        mockReservaRepository.countAllByUserId.mockResolvedValue(10)
 
-        const result = await reservaService.findAllByUserId(mockUserId, paginacion);
+        const result = await reservaService.findAllByUserId(mockUserId, paginacion)
 
-        expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, paginacion);
-        expect(result.page).toBe(1);
-        expect(result.limit).toBe(2);
-        expect(result.total).toBe(10);
-        expect(result.total_pages).toBe(5);
-        expect(result.data).toEqual(mockReservas.map(reserva => reservaService.toDTO(reserva)));
+        expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, paginacion)
+        expect(mockReservaRepository.countAllByUserId).toHaveBeenCalledWith(mockUserId)
+        expect(result.page).toBe(1)
+        expect(result.limit).toBe(2)
+        expect(result.total).toBe(10)
+        expect(result.total_pages).toBe(5)
+        expect(result.data).toEqual(mockReservas.map(reserva => reservaService.toDTO(reserva)))
     });
-
 
     it('Debe lanzar ReservaValidationError si se proporciona un ID de usuario no válido', async () => {
         const invalidUserId = null;
-        await expect(reservaService.findAllByUserId(invalidUserId, {page: 1, limit: 2}))
+
+        await expect(reservaService.findAllByUserId(invalidUserId, { page: 1, limit: 2}))
             .rejects.toThrow(ReservaValidationError)
-    })
+    });
 
     it('Debe lanzar ReservaValidationError si los parámetros de paginación no son válidos', async () => {
         const mockUserId = 1;
         const invalidPagination = {page: -1, limit: -10}
 
         await expect(reservaService.findAllByUserId(mockUserId, invalidPagination))
-            .rejects.toThrow(ReservaValidationError)
-    })
+            .rejects.toThrow(ReservaValidationError);
+    });
 
     it('Debe lanzar ReservaNotFound si no se encuentran reservas para el usuario', async () => {
-        const mockUserId = 2
-        mockReservaRepository.findAllByUserId.mockResolvedValue(null)
+        const mockUserId = 2;
+        const paginacion = { page: 1, limit: 2 };
+        
+        // Configuramos el mock para devolver un array vacío
+        mockReservaRepository.findAllByUserId.mockResolvedValue(null);
+        mockReservaRepository.countAllByUserId.mockResolvedValue(0)
 
-        await expect(reservaService.findAllByUserId(mockUserId, {page: 1, limit: 2}))
+        await expect(reservaService.findAllByUserId(mockUserId, paginacion))
             .rejects.toThrow(ReservaNotFound)
-        expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, {page: 1, limit: 2})
+        
+        expect(mockReservaRepository.findAllByUserId)
+            .toHaveBeenCalledWith(mockUserId, paginacion)
     })
-
 })
