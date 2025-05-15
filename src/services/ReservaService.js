@@ -111,14 +111,17 @@ export class ReservaService {
         return this.toDTO(reserva)
     }
 
-    async findAllByUser(userId, {page = 1, limit = 10}) {
-        const resultUserId = idSchema.safeParse(req.params.userId);
+    async findAllByUserId(userId, {page = 1, limit = 10}) {
+        const resultUserId = idSchema.safeParse(userId);
         if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
         const resultPage = paginacionSchema.safeParse({page, limit})
         if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
 
-        let reservas = await this.reservaRepository.findAllByUser(userId, page, limit)
+        let reservas = await this.reservaRepository.findAllByUserId(userId, {page, limit})
+        if (!reservas) {
+            throw new ReservaNotFound("No se encontraron reservas para el usuario con ID: " + userId + "")
+        }
 
         const total = this.reservaRepository.countAll();
         const total_pages = Math.ceil(total / limit);
@@ -148,6 +151,9 @@ export class ReservaService {
         if (!resultBody.success) { throw new ReservaValidationError(resultBody.error.issues)}
 
         const reserva = await this.reservaRepository.findById(id);
+        if (!reserva) {
+            throw new ReservaNotFound(id)
+        }
 
         if (rangoFechas) {
             if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
