@@ -35,10 +35,10 @@ export class ReservaService {
       throw new ReservaNotFound("Alojamiento no encontrado");
     }
    
-    if (alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+    if (!alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
-    if (alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+    if (!alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
       throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
