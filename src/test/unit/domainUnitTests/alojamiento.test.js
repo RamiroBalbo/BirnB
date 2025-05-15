@@ -1,4 +1,4 @@
-import { Alojamiento } from "../../models/entidades/Alojamiento";
+import { Alojamiento } from "../../../models/entidades/Alojamiento";
 import { describe, expect, test } from "@jest/globals";
 
 
