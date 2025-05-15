@@ -146,7 +146,7 @@ export class ReservaService {
             throw new ReservaNotFound("No se encontraron reservas para el usuario con ID: " + userId + "")
         }
 
-        const total = this.reservaRepository.countAll();
+        const total = await this.reservaRepository.countAllByUserId(userId);
         const total_pages = Math.ceil(total / limit);
 
         const data = reservas.map(r => this.toDTO(r))

@@ -26,7 +26,7 @@ export class ReservaMongoRepository {
             .lean();
     }
 
-    async countAll() {
+    async countAllByUserId(userId) {
         return await this.model.countDocuments();
     }
 
