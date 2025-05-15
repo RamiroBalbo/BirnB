@@ -29,7 +29,7 @@ export class ReservaController {
     try {
       const reservasPaginadas = await this.reservaService.findAllByUserId(req.params.userId, req.query);
 
-      return res.json(reservasPaginadas);
+      return res.status(200).json(reservasPaginadas);
 
     } catch (error) {
       next(error);
@@ -39,7 +39,7 @@ export class ReservaController {
   update = async (req, res, next) => {
     try {
       const actualizado = await this.reservaService.update(req.params.id, req.body);
-      res.json(actualizado);
+      res.status(200).json(actualizado);
 
     } catch (error) {
       next(error);
