@@ -1,7 +1,7 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { Alojamiento } from "../../models/entidades/Alojamiento.js";
-import {Moneda} from "../../models/entidades/enums/Moneda.js";
-import {Caracteristica} from "../../models/entidades/enums/Caracteristica.js";
+import { Alojamiento } from "../../../models/entidades/Alojamiento.js";
+import {Moneda} from "../../../models/entidades/enums/Moneda.js";
+import {Caracteristica} from "../../../models/entidades/enums/Caracteristica.js";
 
 describe("Clase Alojamiento - Pruebas Básicas", () => {
   const datosBasicos = {
