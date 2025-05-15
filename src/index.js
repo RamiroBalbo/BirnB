@@ -39,7 +39,7 @@ const usuarioService = new UsuarioService(usuarioRepository);
 const usuarioController = new UsuarioController(usuarioService)
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,usuarioRepository);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,usuarioRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
 
 // Registro de controladores en el servidor

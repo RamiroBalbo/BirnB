@@ -15,31 +15,21 @@ export class Reserva {
         this.fechaAlta             = new Date()
         this.notifChecksEnviada    = false
 
-        factoryNotificacion.crearReserva(this)  
+
                                                
     }
 
 
 
-    _actualizarEstado(nuevoEstado, motivo) {
-        if(this.estado === nuevoEstado) throw new Error("La reserva ya tenia ese estado")
+    _actualizarEstado(nuevoEstado) {
+             if (this.estado === nuevoEstado) {
+            throw new Error("La reserva ya tenía ese estado")
+        }
         this.estado = nuevoEstado
-
-
-        // podria borrarse todo esto y que el mensaje a factory se haga en el service
-        if (nuevoEstado === EstadoReserva.CONFIRMADA) {
-            factoryNotificacion.confirmarReserva(this)
-        }
-
-        if (nuevoEstado === EstadoReserva.CANCELADA) {
-            factoryNotificacion.cancelarReserva(this, motivo)
-        }
-
-        if (nuevoEstado === EstadoReserva.RECHAZADA) {
-            factoryNotificacion.rechazarReserva(this, motivo)
-        }
     }
-    
+
+
+
     
     ocupaElRango(rangoFechas) {
         return this.rangoFechas.seSolapaCon(rangoFechas)
