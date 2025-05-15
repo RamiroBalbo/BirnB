@@ -25,20 +25,12 @@ export class ReservaController {
     }
   };
 
-  findAllByUser = async (req, res, next) => {
+  findAllByUserId = async (req, res, next) => {
     try {
-      const reservasPaginadas = await this.reservaService.findAllByUser(
-        req.params.userId,
-        req.query
-      );
+      const reservasPaginadas = await this.reservaService.findAllByUserId(req.params.userId, req.query);
 
-      if (!reservasPaginadas) {
-        return res
-          .status(204)
-          .json({ exception: "El ususario no tiene reservas hechas" });
-      }
+      return res.status(200).json(reservasPaginadas);
 
-      return res.json(reservasPaginadas);
     } catch (error) {
       next(error);
     }
@@ -46,11 +38,9 @@ export class ReservaController {
 
   update = async (req, res, next) => {
     try {
-      const actualizado = await this.reservaService.update(
-        req.params.id,
-        req.body
-      );
-      res.json(actualizado);
+      const actualizado = await this.reservaService.update(req.params.id, req.body);
+      res.status(200).json(actualizado);
+
     } catch (error) {
       next(error);
     }

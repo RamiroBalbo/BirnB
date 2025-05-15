@@ -1,7 +1,7 @@
 {
   "name": "tp-birbnb",
   "version": "0.1.0",
-  "main": "app.js",
+  "main": "src/index.js",
   "type": "module",
   "scripts": {
     "lint": "eslint .",
@@ -36,6 +36,7 @@
     "swagger-jsdoc": "^6.2.8"
   },
   "dependencies": {
+    "clean": "^4.0.2",
     "colors": "^1.4.0",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",

@@ -14,8 +14,8 @@ export class UsuarioController {
 
   async delete(req, res, next) {
     try {
-      await this.usuarioService.delete(req.params.id);
-      res.status(204).send();
+      const eliminated = await this.usuarioService.delete(req.params.id);
+      res.status(200).send(eliminated);
     }
     catch (error) {
       next(error);
