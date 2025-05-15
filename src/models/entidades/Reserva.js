@@ -35,7 +35,7 @@ export class Reserva {
             factoryNotificacion.cancelarReserva(this, motivo)
         }
 
-        if (nuevoEstado == EstadoReserva.RECHAZADA) {
+        if (nuevoEstado === EstadoReserva.RECHAZADA) {
             factoryNotificacion.rechazarReserva(this, motivo)
         }
     }

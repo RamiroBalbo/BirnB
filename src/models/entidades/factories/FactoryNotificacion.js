@@ -1,7 +1,7 @@
 
 import { Notificacion } from "../Notificacion.js"
 
-export const factoryNotificacion = {
+export let factoryNotificacion = {
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
         const quienRealizoLaReserva   = reserva.huespedReservador
         const inicioReserva           = reserva.rangoFechas.fechaInicio
