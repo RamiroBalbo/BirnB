@@ -67,8 +67,7 @@ export class ReservaService {
     return this.toDTO(reserva);
   }
 
-
-      async post(idReserva, cambioEstadoReserva) {
+  async post(idReserva, cambioEstadoReserva) {
     if (!idReserva) {
       throw new ReservaValidationError("id" + idReserva + "es invalida");
     }
@@ -114,7 +113,7 @@ export class ReservaService {
             await this.notificacionRepository.save(notificacionCancelada)
         }
 
-        if (estado == EstadoReserva.RECHAZADA) {
+        if (estado === EstadoReserva.RECHAZADA) {
               const notificacionRechazada = factoryNotificacion.rechazarReserva(reserva, motivo)
               await this.notificacionRepository.save(notificacionRechazada)
         }
