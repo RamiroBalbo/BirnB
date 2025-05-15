@@ -1,16 +1,14 @@
 import { between } from '../../utils/between.js';
-
+import { MONEDAS } from '../enums/Monedas.js';
+import { CARACTERISTICAS_VALIDAS } from './enums/Caracteristica.js';
 export class Alojamiento {
-    // Propiedades no persistentes (no van en el schema)
     disponibilidad = null;
-    
-    // Constructor simplificado (solo propiedades obligatorias)
     constructor({ anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos }) {
-        this.nombre = nombre
-        this.precioPorNoche = precioPorNoche
         this.anfitrion = anfitrion;
+        this.nombre = nombre;
         this.descripcion = descripcion || '';
-        this.moneda = moneda ||'ARS'; // Valor por defecto
+        this.precioPorNoche = precioPorNoche
+        this.moneda = moneda || 'PESO_ARG'; // Valor por defecto
         this.horarioCheckIn = horarioCheckIn;
         this.horarioCheckOut = horarioCheckOut;
         this.direccion = direccion || { ciudad: '', pais: '' };
@@ -20,66 +18,65 @@ export class Alojamiento {
         this.fotos = fotos || [];   
     }
 
-    // Métodos para establecer propiedades opcionales
-    setDescripcion(descripcion) {
-        this.descripcion = descripcion;
-    }
+    // // Métodos para establecer propiedades opcionales
+    // setDescripcion(descripcion) {
+    //     this.descripcion = descripcion;
+    // }
 
-    setMoneda(moneda) {
-        const monedasValidas = ['USD', 'EUR', 'ARS'];
-        if (!monedasValidas.includes(moneda)) {
-            throw new Error(`Moneda no válida. Las opciones son: ${monedasValidas.join(', ')}`);
-        }
-        this.moneda = moneda;
-    }
+    // setMoneda(moneda) {
 
-    setHorarios(checkIn, checkOut) {
-        if (!this.validarFormatoHora(checkIn) || !this.validarFormatoHora(checkOut)) {
-            throw new Error('Formato de hora inválido (HH:MM)');
-        }
-        this.horarioCheckIn = checkIn;
-        this.horarioCheckOut = checkOut;
-    }
+    //     if (!MONEDAS.includes(moneda)) {
+    //         throw new Error(`Moneda no válida. Las opciones son: ${MONEDAS.join(', ')}`);
+    //     }
+    //     this.moneda = moneda;
+    // }
 
-    setDireccion(ciudad, pais, coordenadas = null) {
-        this.direccion = { ciudad, pais };
-        if (coordenadas) {
-            this.direccion.coordenadas = coordenadas;
-        }
-    }
+    // setHorarios(checkIn, checkOut) {
+    //     if (!this.validarFormatoHora(checkIn) || !this.validarFormatoHora(checkOut)) {
+    //         throw new Error('Formato de hora inválido (HH:MM)');
+    //     }
+    //     this.horarioCheckIn = checkIn;
+    //     this.horarioCheckOut = checkOut;
+    // }
 
-    setCapacidad(cantHuespedesMax) {
-        if (cantHuespedesMax < 1) {
-            throw new Error('Debe permitir al menos 1 huésped');
-        }
-        this.cantHuespedesMax = cantHuespedesMax;
-    }
+    // setDireccion(ciudad, pais, coordenadas = null) {
+    //     this.direccion = { ciudad, pais };
+    //     if (coordenadas) {
+    //         this.direccion.coordenadas = coordenadas;
+    //     }
+    // }
 
-    // Métodos de negocio
-    agregarCaracteristica(caracteristica) {
-        if (!this.caracteristicas) {
-            this.caracteristicas = [];
-        }
-        const caracteristicasValidas = ['wifi', 'piscina', 'aire acondicionado', 'cocina', 'tv', 'estacionamiento', 'apto mascotas'];
-        if (!caracteristicasValidas.includes(caracteristica)) {
-            throw new Error(`Característica no válida. Opciones: ${caracteristicasValidas.join(', ')}`);
-        }
-        this.caracteristicas.push(caracteristica);
-    }
+    // setCapacidad(cantHuespedesMax) {
+    //     if (cantHuespedesMax < 1) {
+    //         throw new Error('Debe permitir al menos 1 huésped');
+    //     }
+    //     this.cantHuespedesMax = cantHuespedesMax;
+    // }
 
-    agregarFoto(url, descripcion = '') {
-        if (!this.fotos) {
-            this.fotos = [];
-        }
-        this.fotos.push({ url, descripcion });
-    }
+    // // Métodos de negocio
+    // agregarCaracteristica(caracteristica) {
+    //     if (!this.caracteristicas) {
+    //         this.caracteristicas = [];
+    //     }
+    //     if (!CARACTERISTICAS_VALIDAS.includes(caracteristica)) {
+    //         throw new Error(`Característica no válida. Opciones: ${CARACTERISTICAS_VALIDAS.join(', ')}`);
+    //     }
+    //     this.caracteristicas.push(caracteristica);
+    // }
 
-    agregarReserva(reserva) {
-        if (!this.reservas) {
-            this.reservas = [];
-        }
-        this.reservas.push(reserva);
-    }
+    // agregarFoto(url, descripcion = '') {
+    //     if (!this.fotos) {
+    //         this.fotos = [];
+    //     }
+    //     this.fotos.push({ url, descripcion });
+    // }
+
+    // agregarReserva(reserva) {
+    //     if (!this.reservas) {
+    //         this.reservas = [];
+    //     }
+    //     this.reservas.push(reserva);
+    // }
 
     // Métodos de consulta
     estasDisponibleEn(rangoDeFechas) {

@@ -1,5 +1,4 @@
 import { AlojamientoModel } from "../dbModels/AlojamientoModel.js";
-import mongoose from "mongoose";
 
 export class AlojamientoMongoRepository {
   constructor() {
