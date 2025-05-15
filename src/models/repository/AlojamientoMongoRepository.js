@@ -1,5 +1,4 @@
 import { AlojamientoModel } from "../dbModels/AlojamientoModel.js";
-import mongoose from "mongoose";
 
 export class AlojamientoMongoRepository {
   constructor() {
@@ -11,7 +10,8 @@ export class AlojamientoMongoRepository {
     const totalItems = await this.model.countDocuments();
     const totalPages = Math.ceil(totalItems / limit);
 
-    const items = await this.model.find()
+    const items = await this.model
+      .find()
       .skip(skip)
       .limit(limit)
       .populate("anfitrion")
@@ -121,29 +121,30 @@ export class AlojamientoMongoRepository {
       items,
     };
   }
-  async findByUbicacion({ ciudadId, paisId }, page = 1, limit = 10) {
+  async findByUbicacion(ciudad, pais, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
-    const query = {};
 
-    if (ciudadId) {
-      query["direccion.ciudad._id"] = new mongoose.Types.ObjectId(ciudadId);
-    }
-
-    if (paisId) {
-      query["direccion.ciudad.pais._id"] = new mongoose.Types.ObjectId(paisId);
-    }
-
-    const [totalItems, items] = await Promise.all([
-      this.model.countDocuments(query),
-      this.model
-        .find(query)
-        .skip(skip)
-        .limit(limit)
-        .populate("anfitrion")
-        .lean(),
-    ]);
+    const totalItems = await this.model.countDocuments({
+      $or: [
+        { "direccion.ciudad.nombre": ciudad },
+        { "direccion.ciudad.pais.nombre": pais },
+      ],
+    });
 
     const totalPages = Math.ceil(totalItems / limit);
+
+    const items = await this.model
+      .find({
+        $or: [
+          { "direccion.ciudad.nombre": ciudad },
+          { "direccion.ciudad.pais.nombre": pais },
+        ],
+      })
+      .skip(skip)
+      .limit(limit)
+      .populate("anfitrion")
+      .populate("reservas")
+      .lean();
 
     return {
       page,

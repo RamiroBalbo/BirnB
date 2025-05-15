@@ -1,195 +1,298 @@
 {
-    "openapi": "3.0.0",
-    "info": {
-      "title": "API de Alojamientos",
-      "version": "1.0.0",
-      "description": "API para gestionar alojamientos turísticos"
-    },
-    "servers": [
-      {
-        "url": "http://localhost:3000",
-        "description": "Servidor local"
-      }
-    ],
-    "paths": {
-      "/alojamiento": {
-        "get": {
-          "summary": "Obtener todos los alojamientos",
-          "description": "Retorna una lista paginada de todos los alojamientos disponibles",
-          "parameters": [
-            {
-              "name": "page",
-              "in": "query",
-              "description": "Número de página",
-              "required": false,
-              "schema": {
-                "type": "integer",
-                "default": 1
-              }
-            },
-            {
-              "name": "limit",
-              "in": "query",
-              "description": "Cantidad de items por página",
-              "required": false,
-              "schema": {
-                "type": "integer",
-                "default": 10
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API de Alojamientos",
+    "version": "1.0.0",
+    "description": "API para gestionar alojamientos turísticos y sus reservas"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "paths": {
+    "/alojamiento": {
+      "get": {
+        "tags": ["Alojamiento"],
+        "summary": "Obtener todos los alojamientos",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer", "default": 1 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de alojamientos",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AlojamientosPaginados" }
               }
             }
-          ],
-          "responses": {
-            "200": {
-              "description": "Lista de alojamientos",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/AlojamientosPaginados"
-                  }
-                }
-              }
-            },
-            "500": {
-              "description": "Error del servidor"
+          }
+        }
+      },
+      "post": {
+        "tags": ["Alojamiento"],
+        "summary": "Crear un nuevo alojamiento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Alojamiento" }
             }
           }
         },
-        "post": {
-          "summary": "Crear un nuevo alojamiento",
-          "description": "Crea un nuevo alojamiento con los datos proporcionados",
-          "requestBody": {
-            "required": true,
+        "responses": {
+          "201": {
+            "description": "Alojamiento creado",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Alojamiento"
-                }
+                "schema": { "$ref": "#/components/schemas/Alojamiento" }
               }
-            }
-          },
-          "responses": {
-            "201": {
-              "description": "Alojamiento creado exitosamente",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Alojamiento"
-                  }
-                }
-              }
-            },
-            "400": {
-              "description": "Datos de entrada inválidos"
-            },
-            "409": {
-              "description": "El alojamiento ya existe"
-            },
-            "500": {
-              "description": "Error del servidor"
             }
           }
         }
       }
     },
-    "components": {
-      "schemas": {
-        "Alojamiento": {
-          "type": "object",
-          "required": [
-            "anfitrion",
-            "nombre",
-            "descripcion",
-            "precioPorNoche",
-            "moneda",
-            "horarioCheckIn",
-            "horarioCheckOut",
-            "direccion",
-            "cantHuespedesMax",
-            "caracteristicas"
-          ],
-          "properties": {
-            "anfitrion": {
-              "type": "string",
-              "description": "Nombre del anfitrión"
-            },
-            "nombre": {
-              "type": "string",
-              "description": "Nombre del alojamiento"
-            },
-            "descripcion": {
-              "type": "string",
-              "description": "Descripción del alojamiento"
-            },
-            "precioPorNoche": {
-              "type": "number",
-              "description": "Precio por noche"
-            },
-            "moneda": {
-              "type": "string",
-              "enum": ["USD", "EUR", "ARS"],
-              "description": "Moneda del precio"
-            },
-            "horarioCheckIn": {
-              "type": "string",
-              "description": "Horario de check-in"
-            },
-            "horarioCheckOut": {
-              "type": "string",
-              "description": "Horario de check-out"
-            },
-            "direccion": {
-              "type": "object",
-              "properties": {
-                "ciudad": {
-                  "type": "string",
-                  "description": "Ciudad del alojamiento"
-                },
-                "pais": {
-                  "type": "string",
-                  "description": "País del alojamiento"
-                }
-              }
-            },
-            "cantHuespedesMax": {
-              "type": "integer",
-              "description": "Cantidad máxima de huéspedes"
-            },
-            "caracteristicas": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Características del alojamiento"
+    "/reserva": {
+      "post": {
+        "tags": ["Reserva"],
+        "summary": "Crear una reserva",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NuevaReserva" }
             }
           }
         },
-        "AlojamientosPaginados": {
-          "type": "object",
-          "properties": {
-            "page": {
-              "type": "integer",
-              "description": "Página actual"
-            },
-            "limit": {
-              "type": "integer",
-              "description": "Límite de items por página"
-            },
-            "totalItems": {
-              "type": "integer",
-              "description": "Total de items"
-            },
-            "totalPages": {
-              "type": "integer",
-              "description": "Total de páginas"
-            },
-            "items": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Alojamiento"
+        "responses": {
+          "201": {
+            "description": "Reserva creada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Reserva" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reserva/{id}/cancel": {
+      "post": {
+        "tags": ["Reserva"],
+        "summary": "Cancelar una reserva",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reserva cancelada"
+          }
+        }
+      }
+    },
+    "/reserva/historial/{userId}": {
+      "get": {
+        "tags": ["Reserva"],
+        "summary": "Historial de reservas del usuario",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer", "default": 1 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reservas encontradas",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReservasPaginadas" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reserva/{id}": {
+      "put": {
+        "tags": ["Reserva"],
+        "summary": "Modificar una reserva",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModificarReserva"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reserva actualizada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Reserva" }
               }
             }
           }
         }
       }
     }
-  }
+  },
+  "components": {
+    "schemas": {
+      "Alojamiento": {
+        "type": "object",
+        "required": [
+          "anfitrion",
+          "nombre",
+          "descripcion",
+          "precioPorNoche",
+          "moneda",
+          "horarioCheckIn",
+          "horarioCheckOut",
+          "direccion",
+          "cantHuespedesMax",
+          "caracteristicas"
+        ],
+        "properties": {
+          "anfitrion": { "type": "string" },
+          "nombre": { "type": "string" },
+          "descripcion": { "type": "string" },
+          "precioPorNoche": { "type": "number" },
+          "moneda": {
+            "type": "string",
+            "enum": ["USD", "EUR", "ARS"]
+          },
+          "horarioCheckIn": { "type": "string" },
+          "horarioCheckOut": { "type": "string" },
+          "direccion": {
+            "type": "object",
+            "properties": {
+              "ciudad": { "type": "string" },
+              "pais": { "type": "string" }
+            }
+          },
+          "cantHuespedesMax": { "type": "integer" },
+          "caracteristicas": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "AlojamientosPaginados": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "totalItems": { "type": "integer" },
+          "totalPages": { "type": "integer" },
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Alojamiento" }
+          }
+        }
+      },
+      "Reserva": {
+        "type": "object",
+        "properties": {
+          "reservaId": { "type": "string" },
+          "alojamientoId": { "type": "string" },
+          "huespedReservadorId": { "type": "string" },
+          "estado": { "type": "string" },
+          "fechaAlta": { "type": "string", "format": "date-time" },
+          "cantidadHuespedes": { "type": "integer" },
+          "rangoFechas": {
+            "type": "object",
+            "properties": {
+              "fechaInicio": { "type": "string", "format": "date" },
+              "fechaFin": { "type": "string", "format": "date" }
+            }
+          },
+          "precioNoche": { "type": "number" }
+        }
+      },
+      "ReservasPaginadas": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "total": { "type": "integer" },
+          "total_pages": { "type": "integer" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Reserva" }
+          }
+        }
+      },
+      "NuevaReserva": {
+        "type": "object",
+        "required": ["alojamientoId", "huespedReservadorId", "rangoFechas", "cantidadHuespedes"],
+        "properties": {
+          "alojamientoId": { "type": "string" },
+          "huespedReservadorId": { "type": "string" },
+          "rangoFechas": {
+            "type": "object",
+            "properties": {
+              "fechaInicio": { "type": "string", "format": "date" },
+              "fechaFin": { "type": "string", "format": "date" }
+            }
+          },
+          "cantidadHuespedes": { "type": "integer" }
+        }
+      },
+      "ModificarReserva": {
+        "type": "object",
+        "properties": {
+          "cantHuespedes": { "type": "integer" },
+          "rangoFechas": {
+            "type": "object",
+            "properties": {
+              "fechaInicio": { "type": "string", "format": "date" },
+              "fechaFin": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    { "name": "Alojamiento", "description": "Operaciones relacionadas con alojamientos" },
+    { "name": "Reserva", "description": "Operaciones relacionadas con reservas" }
+  ]
+}

@@ -1,20 +1,19 @@
 import { Usuario } from "../models/entidades/Usuario.js";
-
+import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js";
+import { UsuarioAlreadyExistsException } from "../exceptions/UsuarioExceptions.js";
+import { UsuarioAtributosNoValidosException } from "../exceptions/UsuarioExceptions.js";
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
   }
 
   async create(usuarioData) {
-    // const errores = this.validarAlojamiento(usuarioData);
-    // if (errores.length > 0) {
-    //     throw new AlojamientoAtributosNoValidosException('Error de validación', errores);
-    // }
+    this.validarUsuario(usuarioData);
 
-    // const existe = await this.usuarioRepositorio.findByName(usuarioData.nombre);
-    // if (existe) {
-    //     // throw new AlojamientoAlreadyExistsException(`Ya existe un alojamiento con el nombre ${usuarioData.nombre}`);
-    // }
+    const existe = await this.usuarioRepositorio.findEmail(usuarioData.email);
+    if (existe) {
+        throw new UsuarioAlreadyExistsException(`Ya existe un usuario con el mail ${usuarioData.email}`);
+    }
     const usuario = new Usuario(usuarioData);
     const usuarioCreado = await this.usuarioRepositorio.create(usuario);
     return this.toDTO(usuarioCreado);
@@ -32,6 +31,14 @@ export class UsuarioService {
     };
   }
 
+  async delete(id) {
+    const deleted = await this.usuarioRepositorio.delete(id);
+    if (!deleted) {
+      throw new UsuarioNotFoundException(`Usuario con id ${id} no encontrado`);
+    }
+    return deleted;
+  }
+
   toDTO(usuario) {
     return {
       id: usuario._id,
@@ -39,5 +46,11 @@ export class UsuarioService {
       email: usuario.email?.trim() || '',
       tipo: usuario.tipo?.trim() || 'HUESPED'
     };
+  }
+
+  validarUsuario(usuarioData) {
+    if(!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
+      throw new UsuarioAtributosNoValidosException("El email es obligatorio!! ")
+    }
   }
 }

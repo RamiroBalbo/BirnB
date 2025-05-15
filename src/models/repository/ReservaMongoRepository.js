@@ -15,7 +15,7 @@ export class ReservaMongoRepository {
         .lean();
     }
 
-    async findAllByUser(userId, pageNum = 1, limitNum = 10) {
+    async findAllByUserId(userId, {pageNum = 1, limitNum = 10}) {
         const skip = (pageNum - 1) * limitNum;
         return await this.model
             .find({ huespedReservador: userId })
@@ -26,7 +26,7 @@ export class ReservaMongoRepository {
             .lean();
     }
 
-    async countAll() {
+    async countAllByUserId(userId) {
         return await this.model.countDocuments();
     }
 

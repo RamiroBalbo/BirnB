@@ -2,16 +2,17 @@ import { Reserva } from "./../models/entidades/Reserva.js";
 import {CambioEstadoReserva} from "../models/entidades/CambioEstadoReserva.js"
 import reservaSchema from "../schemas/reservaSchema.js";
 import {idSchema} from "../schemas/idSchema.js";
-
+import { factoryNotificacion } from "../models/entidades/factories/FactoryNotificacion.js"
 import {ReservaConflict, ReservaValidationError , ReservaNotFound} from "../exceptions/ReservaException.js";
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
-
+import{ EstadoReserva} from "../models/entidades/enums/EstadoReserva.js"
 export class ReservaService {
-    constructor(reservaRepo ,alojamientoRepository,notificacionRepositorio) {
+    constructor(reservaRepo ,alojamientoRepository,usuarioRepository,notificacionRepository) {
       this.reservaRepository = reservaRepo
       this.alojamientoRepository = alojamientoRepository
-      this.notificacionRepositorio = notificacionRepositorio
+      this.usuarioRepository = usuarioRepository
+      this.notificacionRepository = notificacionRepository
     }
    
    async create(reserva) {
@@ -28,28 +29,28 @@ export class ReservaService {
      if (!resultBody) {
       throw new ReservaValidationError("Datos invalidos");
      }
-    const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
+    const alojamiento = await this.alojamientoRepository.findByName(idalojamiento);
 
     if (!alojamiento) {
       throw new ReservaNotFound("Alojamiento no encontrado");
     }
    
-    if (!reserva.alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+    if (!alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
-    if (!reserva.alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+    if (!alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
       throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
     }
-    const huespedReservador = this.notificacionRepositorio.findById(idhuespedReservador)
+    const huespedReservador = await this.usuarioRepository.findEmail(idhuespedReservador)
     if(!huespedReservador)
     {
       throw new ReservaNotFound("No se encontro al usuario")
     }
     
     
-    const nuevaResera = new Reserva({
+    const Resera = new Reserva({
       huespedReservador,
       cantidadHuespedes,
       alojamiento,
@@ -57,11 +58,16 @@ export class ReservaService {
       precioNoche,
     });
 
-    await this.reservaRepository.save(nuevaResera);
+    const nuevaReserva = await this.reservaRepository.save(Resera);
+
+     const notificacion = factoryNotificacion.crearReserva(nuevaReserva)
+      
+      await this.notificacionRepository.save(notificacion)
 
     return this.toDTO(reserva);
   }
-      async post(idReserva, cambioEstadoReserva) {
+
+  async post(idReserva, cambioEstadoReserva) {
     if (!idReserva) {
       throw new ReservaValidationError("id" + idReserva + "es invalida");
     }
@@ -95,7 +101,23 @@ export class ReservaService {
       usuario,
       motivo,
     });
+     
+      
+        if (estado === EstadoReserva.CONFIRMADA) {
+                const notificacionConfirmada = factoryNotificacion.confirmarReserva(reserva)
+                await this.notificacionRepository.save(notificacionConfirmada)
+        }
 
+        if (estado === EstadoReserva.CANCELADA) {
+            const notificacionCancelada = factoryNotificacion.cancelarReserva(reserva, motivo)
+            await this.notificacionRepository.save(notificacionCancelada)
+        }
+
+        if (estado === EstadoReserva.RECHAZADA) {
+              const notificacionRechazada = factoryNotificacion.rechazarReserva(reserva, motivo)
+              await this.notificacionRepository.save(notificacionRechazada)
+        }
+    
     const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
     return this.toDTO(reservaActualizada);
   }
@@ -111,16 +133,19 @@ export class ReservaService {
         return this.toDTO(reserva)
     }
 
-    async findAllByUser(userId, {page = 1, limit = 10}) {
-        const resultUserId = idSchema.safeParse(req.params.userId);
+    async findAllByUserId(userId, {page = 1, limit = 10}) {
+        const resultUserId = idSchema.safeParse(userId);
         if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
         const resultPage = paginacionSchema.safeParse({page, limit})
         if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
 
-        let reservas = await this.reservaRepository.findAllByUser(userId, page, limit)
+        let reservas = await this.reservaRepository.findAllByUserId(userId, {page, limit})
+        if (!reservas) {
+            throw new ReservaNotFound("No se encontraron reservas para el usuario con ID: " + userId + "")
+        }
 
-        const total = this.reservaRepository.countAll();
+        const total = await this.reservaRepository.countAllByUserId(userId);
         const total_pages = Math.ceil(total / limit);
 
         const data = reservas.map(r => this.toDTO(r))
@@ -148,6 +173,9 @@ export class ReservaService {
         if (!resultBody.success) { throw new ReservaValidationError(resultBody.error.issues)}
 
         const reserva = await this.reservaRepository.findById(id);
+        if (!reserva) {
+            throw new ReservaNotFound(id)
+        }
 
         if (rangoFechas) {
             if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
