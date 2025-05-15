@@ -8,10 +8,10 @@ import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
 
 export class ReservaService {
-    constructor(reservaRepo ,alojamientoRepository,notificacionRepositorio) {
+    constructor(reservaRepo ,alojamientoRepository,usuarioRepository) {
       this.reservaRepository = reservaRepo
       this.alojamientoRepository = alojamientoRepository
-      this.notificacionRepositorio = notificacionRepositorio
+      this.usuarioRepository = usuarioRepository
     }
    
    async create(reserva) {
@@ -28,21 +28,21 @@ export class ReservaService {
      if (!resultBody) {
       throw new ReservaValidationError("Datos invalidos");
      }
-    const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
+    const alojamiento = await this.alojamientoRepository.findByName(idalojamiento);
 
     if (!alojamiento) {
       throw new ReservaNotFound("Alojamiento no encontrado");
     }
    
-    if (!reserva.alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+    if (alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
-    if (!reserva.alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+    if (alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
       throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
     }
-    const huespedReservador = this.notificacionRepositorio.findById(idhuespedReservador)
+    const huespedReservador = await this.usuarioRepository.findEmail(idhuespedReservador)
     if(!huespedReservador)
     {
       throw new ReservaNotFound("No se encontro al usuario")
