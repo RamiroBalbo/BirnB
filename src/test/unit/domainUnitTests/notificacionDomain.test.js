@@ -1,5 +1,5 @@
 // Notificacion.test.js
-import {Notificacion} from '../../models/entidades/Notificacion.js'
+import {Notificacion} from '../../../models/entidades/Notificacion.js'
 import {describe, test, expect} from '@jest/globals'
 
 

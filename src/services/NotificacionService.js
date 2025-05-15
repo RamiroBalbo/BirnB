@@ -85,7 +85,7 @@ export class NotificacionService {
 
         if (notificacion) {
             const instanciaDeNotificacion = new Notificacion(notificacion)
-            const notiLeida = instanciaDeNotificacion.marcarNotificacionComoLeida()
+            const notiLeida = instanciaDeNotificacion.marcarComoLeida()
 
             return await this.notificacionRepo.update(notiLeida)
         }
@@ -94,8 +94,8 @@ export class NotificacionService {
         }
     }
 
-    async create(mensaje, usuario) {
-        const nuevaNoti = new Notificacion(mensaje, usuario)
+    async create(mensaje, userId) {
+        const nuevaNoti = new Notificacion(mensaje, userId)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
 
         if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
