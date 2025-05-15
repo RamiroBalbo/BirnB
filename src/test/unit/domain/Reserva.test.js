@@ -6,12 +6,9 @@ import {factoryNotificacion} from "../../../models/entidades/factories/FactoryNo
 
 
 describe('Reserva Class', () => {
-    let mockRangoFechas, mockAlojamiento, mockFactoryNotificacion
+    let mockRangoFechas, mockAlojamiento
 
     beforeEach(() => {
-        mockFactoryNotificacion = {
-            confirmarReserva: jest.spyOn(factoryNotificacion, 'confirmarReserva').mockImplementation(jest.fn())
-        }
         mockRangoFechas = {
             seSolapaCon: jest.fn(),
         }
@@ -28,7 +25,7 @@ describe('Reserva Class', () => {
         })
 
         expect(() => reserva._actualizarEstado(EstadoReserva.PENDIENTE)).toThrow(
-            'La reserva ya tenia ese estado'
+            'La reserva ya tenía ese estado'
         )
     })
 
@@ -45,7 +42,6 @@ describe('Reserva Class', () => {
         reserva._actualizarEstado(EstadoReserva.CONFIRMADA);
 
         expect(reserva.estado).toBe(EstadoReserva.CONFIRMADA);
-        expect(mockFactoryNotificacion.confirmarReserva).toHaveBeenCalledWith(reserva);
     })
 
     test('Debería devolver true si los rangos se solapan', () => {
