@@ -1,4 +1,4 @@
-import {AlojamientoService} from './../../../services/AlojamientoService.js';
+import {AlojamientoService} from '../../../services/AlojamientoService.js';
 
 import {beforeEach, describe, expect, it, jest} from '@jest/globals';
 import {Moneda} from "../../../models/entidades/enums/Moneda.js";
