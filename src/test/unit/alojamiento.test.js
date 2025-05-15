@@ -11,9 +11,10 @@ describe('Clase Alojamiento - Pruebas Básicas', () => {
         moneda: "USD",
         horarioCheckIn: "15:00",
         horarioCheckOut: "11:00",
-        direccion: { ciudad: "Bariloche", pais: "Argentina" }, 
+        direccion: { 
+            ciudad: "Bariloche", pais: "Argentina" }, 
         cantHuespedesMax: 4,
-        caracteristicas: ["wifi", "chimenea"],
+        caracteristicas: ["WIFI"],
         reservas: [], 
         fotos: []
     };
@@ -39,9 +40,9 @@ describe('Clase Alojamiento - Pruebas Básicas', () => {
     test('debería tener las características correctas', () => {
         const alojamiento = new Alojamiento(datosBasicos);
 
-        expect(alojamiento.tenesCaracteristica("wifi")).toBe(true);
-        expect(alojamiento.tenesCaracteristica("chimenea")).toBe(true);
-        expect(alojamiento.tenesCaracteristica("piscina")).toBe(false);
+        expect(alojamiento.tenesCaracteristica(WIFI)).toBe(true);
+        expect(alojamiento.tenesCaracteristica(ESTACIONAMIENTO)).toBe(true);
+        expect(alojamiento.tenesCaracteristica(PISCINA)).toBe(false);
     });
 
     test('debería aceptar huéspedes según capacidad máxima', () => {

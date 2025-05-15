@@ -16,7 +16,7 @@ export default function registerAlojamientoRoutes(app, getController) {
     if (req.query.caracteristicas) {
         return getController(AlojamientoController).findByCaracteristicas(req, res, next);
     }
-    if (req.query.ciudadId || req.query.paisId) {
+    if (req.query.ciudad || req.query.pais) {
             return getController(AlojamientoController).findByUbicacion(req, res, next);
     }
     return getController(AlojamientoController).findAll(req, res, next);

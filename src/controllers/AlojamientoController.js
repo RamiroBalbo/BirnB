@@ -85,9 +85,10 @@ export class AlojamientoController {
 
   async findByUbicacion(req, res, next) {
     try {
-      const { ciudadId, paisId, page = 1, limit = 10 } = req.query;
+      const { ciudad, pais, page = 1, limit = 10 } = req.query;
       const result = await this.alojamientoService.findByUbicacion(
-        { ciudadId, paisId },
+        ciudad,
+        pais,
         page,
         limit
       );
