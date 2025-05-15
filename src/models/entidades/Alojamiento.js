@@ -1,6 +1,4 @@
 import { between } from '../../utils/between.js';
-import { MONEDAS } from '../enums/Monedas.js';
-import { CARACTERISTICAS_VALIDAS } from './enums/Caracteristica.js';
 export class Alojamiento {
     disponibilidad = null;
     constructor({ anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos }) {

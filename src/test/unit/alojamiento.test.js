@@ -1,8 +1,7 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import request from "supertest";
 import { Alojamiento } from "../../models/entidades/Alojamiento.js";
-import { PESO_ARG } from "../../models/enums/Monedas.js";
-import { WIFI, ESTACIONAMIENTO } from "../../models/enums/Caracteristica.js";
+import {Moneda} from "../../models/entidades/enums/Moneda.js";
+import {Caracteristica} from "../../models/entidades/enums/Caracteristica.js";
 
 describe("Clase Alojamiento - Pruebas Básicas", () => {
   const datosBasicos = {
@@ -10,7 +9,7 @@ describe("Clase Alojamiento - Pruebas Básicas", () => {
     nombre: "Cabaña en el bosque",
     descripcion: "Acogedora cabaña con vista al bosque",
     precioPorNoche: 80,
-    moneda: PESO_ARG,
+    moneda: Moneda.PESO_ARG,
     horarioCheckIn: "10:00",
     horarioCheckOut: "14:00",
     direccion: {
@@ -18,7 +17,7 @@ describe("Clase Alojamiento - Pruebas Básicas", () => {
       pais: "Argentina",
     },
     cantHuespedesMax: 4,
-    caracteristicas: [WIFI, ESTACIONAMIENTO],
+    caracteristicas: [Caracteristica.WIFI, Caracteristica.ESTACIONAMIENTO],
     reservas: [],
     fotos: [],
   };
