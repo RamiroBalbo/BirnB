@@ -40,7 +40,6 @@ export class AlojamientoService {
     return {
       ...result,
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
-
     };
   }
 
@@ -170,15 +169,10 @@ export class AlojamientoService {
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
-  async findByUbicacion({ ciudadId, paisId }, page = 1, limit = 10) {
-    if (!ciudadId && !paisId) {
-      throw new AlojamientoQueryParamsInvalidException(
-        "Debe proporcionar ciudadId o paisId"
-      );
-    }
+  async findByUbicacion(ciudad, pais, page = 1, limit = 10) {
 
     const result = await this.alojamientoRepositorio.findByUbicacion(
-      { ciudadId, paisId },
+      ciudad, pais,
       parseInt(page),
       parseInt(limit)
     );
