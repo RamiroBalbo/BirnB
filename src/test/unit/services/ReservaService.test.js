@@ -97,6 +97,26 @@ describe('ReservaService - update method', () => {
             fechaFin: '2024-01-05',
         });
     })
+
+    it('Debería lanzar ReservaConflict si el número de huéspedes excede la capacidad de alojamiento', async () => {
+        const mockReserva = {
+            id: 1,
+            alojamiento: {
+                estasDisponibleEn: jest.fn().mockReturnValue(true),
+                puedenAlojarse: jest.fn().mockReturnValue(false),
+            },
+            rangoFechas: {fechaInicio: '2023-12-01', fechaFin: '2023-12-10'},
+        }
+
+        mockReservaRepository.findById.mockResolvedValue(mockReserva)
+
+        await expect(
+            reservaService.update(1, {cantHuespedes: 5})
+        ).rejects.toThrow(ReservaConflict)
+
+        expect(mockReserva.alojamiento.puedenAlojarse).toHaveBeenCalledWith(5)
+    })
+
 })
 
 describe('ReservaService - findAllByUserId method', () => {
@@ -112,12 +132,14 @@ describe('ReservaService - findAllByUserId method', () => {
 
     it('Debe devolver las reservas si se proporciona una identificación de usuario válida', async () => {
         const mockUserId = 1;
+        const paginacion = { page: 1, limit: 2 };
+
         const mockReservas = [
             {
                 id: 1,
                 alojamiento: {id: 10},
                 huespedReservador: {id: 1},
-                cantHuespedes: 2,
+                cantidadHuespedes: 2,
                 rangoFechas: {fechaInicio: '2024-01-01', fechaFin: '2024-01-05'},
                 precioPorNoche: 100
             },
@@ -125,23 +147,25 @@ describe('ReservaService - findAllByUserId method', () => {
                 id: 2,
                 alojamiento: {id: 11},
                 huespedReservador: {id: 1},
-                cantHuespedes: 3,
+                cantidadHuespedes: 3,
                 rangoFechas: {fechaInicio: '2024-02-01', fechaFin: '2024-02-05'},
                 precioPorNoche: 150
             },
-        ]
-        const paginacion = {page: 1, limit: 2}
-        mockReservaRepository.findAllByUserId.mockResolvedValue(mockReservas)
-        mockReservaRepository.countAll.mockResolvedValue(10)
-        const result = await reservaService.findAllByUserId(1, paginacion)
+        ];
 
-        expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, paginacion)
-        expect(result.page).toBe(1)
-        expect(result.limit).toBe(2)
-        expect(result.total).toBe(10)
-        expect(result.total_pages).toBe(5)
-        expect(result.data).toEqual(mockReservas.map(reserva => reservaService.toDTO(reserva)))
-    })
+        mockReservaRepository.findAllByUserId.mockResolvedValue(mockReservas);
+        mockReservaRepository.countAll.mockResolvedValue(10);
+
+        const result = await reservaService.findAllByUserId(mockUserId, paginacion);
+
+        expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, paginacion);
+        expect(result.page).toBe(1);
+        expect(result.limit).toBe(2);
+        expect(result.total).toBe(10);
+        expect(result.total_pages).toBe(5);
+        expect(result.data).toEqual(mockReservas.map(reserva => reservaService.toDTO(reserva)));
+    });
+
 
     it('Debe lanzar ReservaValidationError si se proporciona un ID de usuario no válido', async () => {
         const invalidUserId = null;
@@ -164,25 +188,6 @@ describe('ReservaService - findAllByUserId method', () => {
         await expect(reservaService.findAllByUserId(mockUserId, {page: 1, limit: 2}))
             .rejects.toThrow(ReservaNotFound)
         expect(mockReservaRepository.findAllByUserId).toHaveBeenCalledWith(mockUserId, {page: 1, limit: 2})
-    })
-
-    it('Debería lanzar ReservaConflict si el número de huéspedes excede la capacidad de alojamiento', async () => {
-        const mockReserva = {
-            id: 1,
-            alojamiento: {
-                estasDisponibleEn: jest.fn().mockReturnValue(true),
-                puedenAlojarse: jest.fn().mockReturnValue(false),
-            },
-            rangoFechas: {fechaInicio: '2023-12-01', fechaFin: '2023-12-10'},
-        }
-
-        mockReservaRepository.findById.mockResolvedValue(mockReserva)
-
-        await expect(
-            reservaService.update(1, {cantHuespedes: 5})
-        ).rejects.toThrow(ReservaConflict)
-
-        expect(mockReserva.alojamiento.puedenAlojarse).toHaveBeenCalledWith(5)
     })
 
 })

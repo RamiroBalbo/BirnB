@@ -2,7 +2,7 @@ import {AppError} from "./AppError.js";
 
 export class ReservaValidationError extends AppError {
     constructor(mensaje) {
-        super(`Solicitud de reserva inválida: ${mensaje}`, 400);
+        super(`Solicitud de reserva inválida: ${JSON.stringify(mensaje)}`, 400);
     }
 }
 
@@ -14,6 +14,6 @@ export class ReservaConflict extends AppError {
 
 export class ReservaNotFound extends AppError {
     constructor(reserva) {
-        super(`Reserva no encontrada: ${reserva}`, 404);
+        super(`Reserva no encontrada: ${JSON.stringify(reserva)}`, 404);
     }
 }
