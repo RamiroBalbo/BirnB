@@ -94,4 +94,8 @@ export class Alojamiento {
     puedenAlojarse(cantHuespedes) {
         return this.cantHuespedesMax >= cantHuespedes;
     }
+
+    agregarReserva(reserva) {
+        this.reservas.push(reserva);
+    }
 }

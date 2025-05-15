@@ -24,12 +24,13 @@ export class ReservaService {
       rangoFechas,
       precioNoche,
     } = reserva;
-    
 
-     if (!resultBody) {
-      throw new ReservaValidationError("Datos invalidos");
-     }
-    const alojamiento = await this.alojamientoRepository.findByName(idalojamiento);
+    if (!resultBody) {
+        throw new ReservaValidationError("Datos invalidos");
+    }
+
+    //TODO: Mati te cambie el findBtName por un findById
+    const alojamiento = await this.alojamientoRepository.findById(idalojamiento);
 
     if (!alojamiento) {
       throw new ReservaNotFound("Alojamiento no encontrado");
@@ -48,9 +49,9 @@ export class ReservaService {
     {
       throw new ReservaNotFound("No se encontro al usuario")
     }
+
     
-    
-    const Resera = new Reserva({
+    const nuevaReserva = new Reserva({
       huespedReservador,
       cantidadHuespedes,
       alojamiento,
@@ -58,11 +59,20 @@ export class ReservaService {
       precioNoche,
     });
 
-    const nuevaReserva = await this.reservaRepository.save(Resera);
+    alojamiento.agregarReserva(nuevaReserva)
 
-     const notificacion = factoryNotificacion.crearReserva(nuevaReserva)
-      
-      await this.notificacionRepository.save(notificacion)
+    const reservaActualizada = await this.reservaRepository.save(nuevaReserva);
+    if (!reservaActualizada) {
+        throw new ReservaConflict("No se pudo actualizar la reserva");
+    }
+
+    const notificacion = factoryNotificacion.crearReserva(nuevaReserva)
+
+    const notifiacionActualizada = await this.notificacionRepository.save(notificacion)
+
+    if (!notifiacionActualizada) {
+        throw new ReservaConflict("No se pudo actualizar la notificacion");
+    }
 
     return this.toDTO(reserva);
   }
@@ -193,7 +203,11 @@ export class ReservaService {
             }
         }
 
-        await this.reservaRepository.update(reserva);
+        const reservaActualizada = await this.reservaRepository.update(reserva);
+        if (!reservaActualizada) {
+            throw new ReservaConflict("No se pudo actualizar la reserva");
+        }
+
         return this.toDTO(reserva);
     }
 
