@@ -46,13 +46,9 @@ export class ReservaMongoRepository {
             { new: true, lean: true }             // devuelve el documento actualizado
         );
 
-        if (updated) {
-            return updated
-                .populate('huespedReservador')
-                .populate('alojamiento');
-        } else {
-            throw new Error("No se pudo actualizar reserva"); //TODO cambiar error
-        }
+        return updated
+            .populate('huespedReservador')
+            .populate('alojamiento');
     }
 
 }
