@@ -21,6 +21,14 @@ export default function registerNotificationRoutes(app, getController) {
         }
     })
 
+    app.post("/notificaciones", async (req, res, next) => {
+        try {
+            await getController(NotificacionController).crearNotificacion(req, res)
+        } catch (error) {
+            next(error)
+        }
+    })
+
     //Obtener las notificaciones LEIDAS de un usuario
     app.get("/notificaciones/:userId/leidas", async (req, res, next) => {
         try {

@@ -23,3 +23,9 @@ export class ConflictError extends AppError {
     super(message, 409);
   }
 } 
+
+export class AtributosNoValidosException extends AppError {
+  constructor(message = 'Atributos de creacion no validos') {
+    super(message.toString(), 400);
+  }
+}

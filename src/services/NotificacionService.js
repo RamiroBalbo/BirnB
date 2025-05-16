@@ -1,5 +1,5 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import { NotFoundError, CreationError} from "../exceptions/ErroresComunes.js" 
+import { NotFoundError, CreationError, AtributosNoValidosException} from "../exceptions/ErroresComunes.js" 
 
 export class NotificacionService {
     constructor(notificacionRepo) {
@@ -94,13 +94,35 @@ export class NotificacionService {
         }
     }
 
-    async create(mensaje, userId) {
+    async create(notificacionData) {
+        const errores = this.validarNotificacion(notificacionData)
+        if (errores.length > 0) {
+              throw new AtributosNoValidosException(errores);
+        }
+
+        const mensaje = notificacionData.mensaje
+        const userId = notificacionData.userId
+
         const nuevaNoti = new Notificacion(mensaje, userId)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
 
         if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
         
         return this.toDTO(notiGuardada)
+    }
+
+    validarNotificacion(notificacionData) {
+        const errores = []
+
+        if(!notificacionData.mensaje?.trim()) {
+            errores.push("El mensaje de la notificacion es obligatorio")
+        }
+
+        if(!notificacionData.usuario?.trim()) {
+            errores.push("El ID del usuario es obligatorio")
+        }
+
+        return errores
     }
 
     toDTO(notificacion) {

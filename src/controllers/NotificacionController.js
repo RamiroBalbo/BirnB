@@ -62,6 +62,13 @@ export class NotificacionController {
         return res.status(201).json(notisNoLeidasDelUsuario)
     }
 
+    crearNotificacion = async (req, res) => {
+        const data = req.body
+
+        const notificacion = await this.notiService.create(data.mensaje, data.usuario)
+        return res.status(201).json(notificacion)
+    }
+
     marcarNotificacionComoLeida = async (req, res) => {
         const userId = Number(req.params.userId)
         const notiId = Number(req.params.notiId)
