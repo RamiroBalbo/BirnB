@@ -2,17 +2,27 @@
 import {ReservaConflict, ReservaNotFound, ReservaValidationError} from '../../../exceptions/ReservaException.js';
 import {beforeEach, describe, expect, it, jest} from '@jest/globals';
 import {ReservaService} from "../../../services/ReservaService.js";
-
+import {factoryNotificacion} from "../../../models/entidades/factories/FactoryNotificacion.js";
 
 const mockReservaRepository = {
     findById: jest.fn(),
     update: jest.fn(),
     findAllByUserId: jest.fn(), // Añadido
-    countAllByUserId: jest.fn() // Añadido
+    countAllByUserId: jest.fn(), // Añadido
+    save: jest.fn(),
+    saveUpdate: jest.fn(),
 };
-const mockAlojamientoRepository = {};
-const mockUsuarioRepository = {};
+const mockAlojamientoRepository = {
+    findByName: jest.fn(),
+};
+const mockUsuarioRepository = {
+     findEmail: jest.fn(),
+};
+const mockNotificacionRepository = {
+    save: jest.fn(),    
+}
 
+  
 describe('ReservaService - update method', () => {
     let reservaService;
 
@@ -20,7 +30,9 @@ describe('ReservaService - update method', () => {
         reservaService = new ReservaService(
             mockReservaRepository,
             mockAlojamientoRepository,
-            mockUsuarioRepository
+            mockUsuarioRepository,
+            mockNotificacionRepository,
+            
         );
     });
 
@@ -116,7 +128,213 @@ describe('ReservaService - update method', () => {
 
         expect(mockReserva.alojamiento.puedenAlojarse).toHaveBeenCalledWith(5)
     })
+   it('Debería cambiar el estado de la reserva a CANCELADA y guardar notificación', async () => {
+  const fechaFutura = new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString();
 
+  const mockReserva = {
+    rangoFechas: { fechaInicio: fechaFutura },
+    estado: 'PENDIENTE',
+      _actualizarEstado: jest.fn(),
+  };
+
+  mockReservaRepository.findById.mockResolvedValue(mockReserva);
+  mockReservaRepository.saveUpdate = jest.fn().mockResolvedValue(mockReserva);
+  mockNotificacionRepository.save = jest.fn();
+
+ factoryNotificacion.cancelarReserva = jest.fn().mockReturnValue({ id: 'notif-123' });
+
+const cambioEstadoReserva = {
+  fecha: new Date(),
+  estado: 'CANCELADA',
+  motivo: '',
+  usuario: {
+    nombre: 'Juan Pérez',
+    email: 'juan@example.com',
+    tipo: 'HUESPED',  
+  },
+};
+
+  const result = await reservaService.post('id-valido', cambioEstadoReserva);
+
+ expect(factoryNotificacion.cancelarReserva).toHaveBeenCalledWith(mockReserva, '');
+  expect(mockNotificacionRepository.save).toHaveBeenCalled();
+  expect(mockReservaRepository.saveUpdate).toHaveBeenCalledWith(mockReserva);
+  expect(result).toBeDefined();
+});
+
+
+})
+
+
+describe("ReservaService - create method", () => {
+
+   let reservaService;
+
+    beforeEach(() => {
+        reservaService = new ReservaService(
+            mockReservaRepository,
+            mockAlojamientoRepository,
+            mockUsuarioRepository,
+            mockNotificacionRepository,
+            
+        );
+    });
+
+ 
+      it('debería crear la reserva correctamente si todos los datos son válidos', async () => {
+    const reservaValida = {
+      huespedReservador: { id: 1 },
+      alojamiento: { id: 2 },
+      cantidadHuespedes: 2,
+      rangoFechas: { fechaInicio: '2024-05-01', fechaFin: '2024-05-10' },
+      precioNoche: 100,
+    };
+
+    
+    mockAlojamientoRepository.findByName.mockResolvedValue({
+      estasDisponibleEn: jest.fn().mockReturnValue(true),
+      puedenAlojarse: jest.fn().mockReturnValue(true),
+    });
+
+   
+    mockUsuarioRepository.findEmail.mockResolvedValue({ id: 1, email: 'usuario@gmail.com' })
+
+    mockReservaRepository.save.mockImplementation(async (reserva) => reserva)
+
+    mockNotificacionRepository.save.mockResolvedValue(true);
+
+    const resultado = await reservaService.create(reservaValida);
+
+    expect(resultado).toBeDefined();
+    expect(mockReservaRepository.save).toHaveBeenCalled();
+    expect(mockNotificacionRepository.save).toHaveBeenCalled();
+    expect(mockUsuarioRepository.findEmail).toHaveBeenCalled();
+  });
+   
+    it('debería lanzar ReservaNotFound si el alojamiento no existe', async () => {
+    const reservaValida = {
+      huespedReservador: { id: 1 },
+      alojamiento: { id: 2 },
+      cantidadHuespedes: 2,
+      rangoFechas: { fechaInicio: '2024-05-01', fechaFin: '2024-05-10' },
+    };
+
+    mockAlojamientoRepository.findByName.mockResolvedValue(null);
+
+    await expect(reservaService.create(reservaValida))
+      .rejects
+      .toThrow(ReservaNotFound);
+  });
+   it('debería lanzar ReservaValidationError si la reserva es inválida', async () => {
+    const reservaInvalida = {
+      
+      huespedReservador: { id: 1 },
+      alojamiento: { id: 2 },
+      rangoFechas: { fechaInicio: '2024-05-01', fechaFin: '2024-05-10' },
+    };
+
+    await expect(reservaService.create(reservaInvalida))
+      .rejects
+      .toThrow(ReservaValidationError);
+  })
+  it('debería lanzar ReservaNotFound si el usuario reservador no existe', async () => {
+     const reservaValida = {
+      huespedReservador: { id: 1 },
+      alojamiento: { id: 2 },
+      cantidadHuespedes: 2,
+      rangoFechas: { fechaInicio: '2024-05-01', fechaFin: '2024-05-10' },
+      precioNoche: 100,
+    }
+
+ 
+  mockAlojamientoRepository.findByName.mockResolvedValue({
+    estasDisponibleEn: jest.fn().mockReturnValue(true),
+    puedenAlojarse: jest.fn().mockReturnValue(true),
+  })
+
+  
+  mockUsuarioRepository.findEmail.mockResolvedValue(null);
+
+  await expect(reservaService.create(reservaValida))
+    .rejects
+    .toThrow(ReservaNotFound);
+})
+/////
+ it('No debería lanzar ReservaValidationError si los datos son válidos según el esquema Zod', async () => {
+  const mockReserva = {
+    rangoFechas: { fechaInicio: new Date(Date.now() + 86400000).toISOString() },
+    estado: 'PENDIENTE',
+    _actualizarEstado: jest.fn(),
+  };
+
+  mockReservaRepository.findById.mockResolvedValue(mockReserva);
+
+  const cambioEstadoReserva = {
+    estado: 'CANCELADA',
+    motivo: 'No puedo viajar',
+    fecha: new Date(),
+    usuario: {
+      nombre: 'Juan Pérez',
+      email: 'juan@example.com',
+      tipo: 'HUESPED',
+    }
+  };
+
+  await expect(reservaService.post('id-valido', cambioEstadoReserva))
+    .resolves.not.toThrow();
+});
+
+  it('Debería lanzar ReservaConflict si la fecha actual es posterior a la fecha de inicio', async () => {
+    const fechaPasada = new Date(Date.now() - 86400000).toISOString(); // ayer
+
+    const mockReserva = {
+      rangoFechas: { fechaInicio: fechaPasada },
+      estado: 'PENDIENTE',
+      _actualizarEstado: jest.fn(),
+    };
+
+    mockReservaRepository.findById.mockResolvedValue(mockReserva);
+
+const cambioEstadoReserva = {
+  estado: 'CANCELADA',
+  motivo: 'No puedo viajar',
+  fecha: new Date(), // 
+  usuario: {
+    nombre: 'Juan Pérez',
+    email: 'juan@example.com',
+    tipo: 'HUESPED',
+  }
+};
+
+    await expect(reservaService.post('id-valido', cambioEstadoReserva))
+      .rejects.toThrow(ReservaConflict);
+  });
+
+  it('Debería lanzar ReservaConflict si el estado es igual al actual', async () => {
+    const fechaFutura = new Date(Date.now() + 86400000).toISOString();
+
+    const mockReserva = {
+      rangoFechas: { fechaInicio: fechaFutura },
+      estado: 'CANCELADA',
+      _actualizarEstado: jest.fn(),
+    };
+
+    mockReservaRepository.findById.mockResolvedValue(mockReserva);
+
+const cambioEstadoReserva = {
+  estado: 'CANCELADA',
+  motivo: 'No puedo viajar',
+  fecha: new Date(), // ⚠️ ¡si lo agregaste al esquema!
+  usuario: {
+    nombre: 'Juan Pérez',
+    email: 'juan@example.com',
+    tipo: 'HUESPED',
+  }
+};
+
+    await expect(reservaService.post('id-valido', cambioEstadoReserva))
+      .rejects.toThrow(ReservaConflict);
+  });
 })
 
 describe('ReservaService - findAllByUserId method', () => {
@@ -186,7 +404,7 @@ describe('ReservaService - findAllByUserId method', () => {
         const mockUserId = 2;
         const paginacion = { page: 1, limit: 2 };
         
-        // Configuramos el mock para devolver un array vacío
+       
         mockReservaRepository.findAllByUserId.mockResolvedValue(null);
         mockReservaRepository.countAllByUserId.mockResolvedValue(0)
 

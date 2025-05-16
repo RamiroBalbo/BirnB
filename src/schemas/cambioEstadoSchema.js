@@ -8,10 +8,11 @@ const validarCambioEstado = z.object({
     EstadoReserva.CANCELADA,
   ]),
   motivo: z.string().optional(),
+  fecha: z.coerce.date(), 
   usuario: z.object({
     nombre: z.string(),
     email: z.string().email(),
-    tipo: z.enum([TipoUsuario.HUESPED,TipoUsuario.ANFITRION]),
+    tipo: z.enum([TipoUsuario.HUESPED, TipoUsuario.ANFITRION]),
   }),
 });
 

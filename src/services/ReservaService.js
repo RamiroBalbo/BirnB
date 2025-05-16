@@ -7,6 +7,7 @@ import {ReservaConflict, ReservaValidationError , ReservaNotFound} from "../exce
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
 import{ EstadoReserva} from "../models/entidades/enums/EstadoReserva.js"
+import {RangoFechas} from "../models/entidades/RangoFechas.js"
 export class ReservaService {
     constructor(reservaRepo ,alojamientoRepository,usuarioRepository,notificacionRepository) {
       this.reservaRepository = reservaRepo
@@ -24,9 +25,12 @@ export class ReservaService {
       rangoFechas,
       precioNoche,
     } = reserva;
-    
+    const rango = new RangoFechas({
+      fechaInicio: rangoFechas.fechaInicio,
+      fechaFin: rangoFechas.fechaFin,
+    }); 
 
-     if (!resultBody) {
+     if (!resultBody.success) {
       throw new ReservaValidationError("Datos invalidos");
      }
     const alojamiento = await this.alojamientoRepository.findByName(idalojamiento);
@@ -35,10 +39,10 @@ export class ReservaService {
       throw new ReservaNotFound("Alojamiento no encontrado");
     }
    
-    if (!alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
+    if (!alojamiento.estasDisponibleEn(rango)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
-    if (!alojamiento.puedenAlojarse(reserva.cantidadHuespedes)) {
+    if (!alojamiento.puedenAlojarse(cantidadHuespedes)) {
       throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
@@ -50,21 +54,21 @@ export class ReservaService {
     }
     
     
-    const Resera = new Reserva({
+    const ReservaEntidad = new Reserva({
       huespedReservador,
       cantidadHuespedes,
       alojamiento,
-      rangoFechas,
+      rangoFechas : rango,
       precioNoche,
     });
 
-    const nuevaReserva = await this.reservaRepository.save(Resera);
+    const nuevaReserva = await this.reservaRepository.save(ReservaEntidad);
 
      const notificacion = factoryNotificacion.crearReserva(nuevaReserva)
       
       await this.notificacionRepository.save(notificacion)
 
-    return this.toDTO(reserva);
+    return this.toDTO(nuevaReserva);
   }
 
   async post(idReserva, cambioEstadoReserva) {
@@ -81,8 +85,8 @@ export class ReservaService {
 
     const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
 
-    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva.data);
-    if (!resultBody) {
+    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
+    if (!resultBody.success) {
       throw new ReservaValidationError("Datos invalidos");
     }
 

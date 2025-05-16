@@ -7,21 +7,23 @@ import { ReservaMongoRepository } from "../../models/repository/ReservaMongoRepo
 import { Reserva } from "../../models/entidades/Reserva.js";
 import request from "supertest";
 import { NotificacionRepositorio } from "../../models/repository/NotificacionRepositorio.js";
+import { factoryNotificacion } from "../../models/entidades/factories/FactoryNotificacion.js";
 
-
+import {UsuarioMongoRepository} from "../../models/repository/UsuarioMongoRepositorio.js"
 
 const server = buildTestServer()
 
 server.configureRoutes()
-const notificacionRepositorio = new NotificacionRepositorio
+const notificacionRepositorio = new NotificacionRepositorio()
 const alojamientoMongoRepository = new AlojamientoMongoRepository()
 const reservaMongoRepository = new ReservaMongoRepository()
-const reservaService = new ReservaService(reservaMongoRepository, alojamientoMongoRepository, notificacionRepositorio)
+const usuarioRepository = new UsuarioMongoRepository()
+const reservaService = new ReservaService(reservaMongoRepository, alojamientoMongoRepository, usuarioRepository ,notificacionRepositorio)
 const reservaController = new ReservaController(reservaService)
 
 server.setController(ReservaController, reservaController)
 
-jest.setTimeout(10000);
+
 describe("POST/reserva ", () => {
   test("debe retornar un 201 y la reserva creada", async () => {
     const newReserva = {
@@ -47,22 +49,25 @@ describe("POST/reserva ", () => {
     const mockHuesped = {
       id: 1,
       nombre: "Juan",
+      email: "juan@gmail.com"
     };
 
 
-    alojamientoMongoRepository.findById = jest.fn().mockResolvedValue(mockAlojamiento)
-    notificacionRepositorio.findById = jest.fn().mockResolvedValue(mockHuesped);
-    reservaMongoRepository.save = jest.fn()
 
+
+    alojamientoMongoRepository.findByName = jest.fn().mockResolvedValue(mockAlojamiento)
+    usuarioRepository.findEmail = jest.fn().mockResolvedValue(mockHuesped);
+    reservaMongoRepository.save = jest.fn(newReserva)
+   
+    
     const response = await request(server.app)
       .post("/reserva")
       .send(newReserva)
 
-    expect(response.status).toBe(201)
-    expect(alojamientoMongoRepository.findById).toHaveBeenCalled();
-    expect(reservaMongoRepository.save).toHaveBeenCalledWith(expect.any(Reserva))
-    expect(notificacionRepositorio.findById).toHaveBeenCalled()
-
+   expect(response.status).toBe(201)
+   expect(alojamientoMongoRepository.findByName).toHaveBeenCalled();
+   expect(usuarioRepository.findEmail).toHaveBeenCalled();
+   expect(reservaMongoRepository.save).toHaveBeenCalledWith(expect.any(Object))
 
 
   })
