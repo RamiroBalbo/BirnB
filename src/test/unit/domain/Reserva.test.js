@@ -43,6 +43,7 @@ describe('Reserva Class', () => {
 
         expect(reserva.estado).toBe(EstadoReserva.CONFIRMADA);
     })
+   
 
     test('Debería devolver true si los rangos se solapan', () => {
         const rangoReserva = new RangoFechas(
@@ -64,4 +65,24 @@ describe('Reserva Class', () => {
 
         expect(reserva.ocupaElRango(rangoChequeo)).toBe(true)
     })
+    test('Debería devolver false si los rangos no se solapan', () => {
+        const rangoReserva = new RangoFechas(
+            new Date('2025-05-10'),
+            new Date('2025-05-20')
+        )
+        const reserva = new Reserva({
+            huespedReservador: 'Alice',
+            cantHuespedes: 2,
+            alojamiento: {},
+            rangoFechas: rangoReserva,
+            precioPorNoche: 100,
+        })
+        const rangoChequeo = new RangoFechas(
+            new Date('2025-05-21'),
+            new Date('2025-05-25')
+        )   
+    
+    expect(reserva.ocupaElRango(rangoChequeo)).toBe(false)
+
+})
 })
