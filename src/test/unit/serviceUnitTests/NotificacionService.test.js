@@ -1,9 +1,8 @@
 // NotificacionService.test.js
 import { NotificacionService } from "../../../services/NotificacionService.js"
-import { NotFoundError, CreationError } from "../../../exceptions/ErroresComunes.js"
+import { NotFoundError, CreationError, AtributosNoValidosException } from "../../../exceptions/ErroresComunes.js"
 import { Notificacion } from "../../../models/entidades/Notificacion.js"
 import { jest } from '@jest/globals'
-
 
 const mockRepo = {
   findAllByFilter: jest.fn(),
@@ -88,20 +87,49 @@ describe("Testeo de la capa de Service - Notificacion", () => {
     expect(result.leida).toBe(true)
   })
 
-  test("create guarda y devuelve notificacion nueva", async () => {
-    const mensaje = "Nueva notificacion"
-    const guardada = new Notificacion(mensaje, userId)
-    mockRepo.save.mockResolvedValue(guardada)
+    test("create guarda y devuelve notificacion nueva", async () => {
+    const notificacionData = {
+      mensaje: "Nueva notificación",
+      userId: userId,
+      usuario: `${userId}`
+    }
 
-    const result = await service.create(mensaje, userId)
+    const mockGuardada = {
+      id: 123,
+      mensaje: "Nueva notificación",
+      usuario: userId,
+      fechaAlta: new Date(),
+      leida: false,
+      fechaLeida: null
+    }
+
+    mockRepo.save.mockResolvedValue(mockGuardada)
+
+    const result = await service.create(notificacionData)
 
     expect(mockRepo.save).toHaveBeenCalled()
-    expect(result.mensaje).toBe(mensaje)
+    expect(result.mensaje).toBe("Nueva notificación")
+  })
+
+
+  test("create lanza AtributosNoValidosException si datos inválidos", async () => {
+    const notificacionData = {
+      mensaje: "",
+      usuario: ""
+    }
+
+    await expect(service.create(notificacionData)).rejects.toThrow(AtributosNoValidosException)
   })
 
   test("create lanza CreationError si no se puede guardar", async () => {
+    const notificacionData = {
+      mensaje: "Fallo al guardar",
+      userId: userId,
+      usuario: `${userId}`
+    }
+
     mockRepo.save.mockResolvedValue(null)
 
-    await expect(service.create("Fallo", userId)).rejects.toThrow(CreationError)
+    await expect(service.create(notificacionData)).rejects.toThrow(CreationError)
   })
 })
