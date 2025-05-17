@@ -2,12 +2,15 @@ import { z } from "zod"
 
  const validarReserva = z.object({
   huespedReservador: z.object({
-    id: z.string().or(z.number()),
+    idhuespedReservador: z.string().or(z.number()),
   }),
   alojamiento: z.object({
-    id: z.string().or(z.number()),
+    idalojamiento: z.string().or(z.number()),
   }),
-  cantidadHuespedes: z.number().min(1, "Debe haber al menos un huésped"),
+  fechaAlta: z.string().refine(val => !isNaN(Date.parse(val)), {
+    message: "fechaAlta no es una fecha válida",
+  }),
+  cantHuespedes: z.number().min(1, "Debe haber al menos un huésped"),
   rangoFechas: z.object({
     fechaInicio: z.string().refine(val => !isNaN(Date.parse(val)), {
       message: "fechaInicio no es una fecha válida",
@@ -16,5 +19,7 @@ import { z } from "zod"
       message: "fechaFin no es una fecha válida",
     }),
   }),
+  estado: z.enum(["PENDIENTE", "CONFIRMADA", "CANCELADA"]),
+  precioPorNoche: z.number().min(0),
 });
 export default validarReserva
