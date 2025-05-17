@@ -1,22 +1,18 @@
 
-import { factoryNotificacion } from "./factories/FactoryNotificacion.js"
+
 import { EstadoReserva } from "./enums/EstadoReserva.js"
 
 export class Reserva {
-    constructor({ huespedReservador, cantHuespedes, alojamiento
-            , rangoFechas, precioPorNoche } ) {
-                
-        this.alojamiento           = alojamiento
-        this.cantHuespedes         = cantHuespedes
-        this.huespedReservador     = huespedReservador
-        this.precioPorNoche        = precioPorNoche
-        this.rangoFechas           = rangoFechas
-        this.estado                = EstadoReserva.PENDIENTE
-        this.fechaAlta             = new Date()
-        this.notifChecksEnviada    = false
-
-
-                                               
+    constructor({ huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche, estado, fechaAlta, _id }) {
+        this._id = _id
+        this.alojamiento = alojamiento
+        this.cantHuespedes = cantHuespedes
+        this.huespedReservador = huespedReservador
+        this.precioPorNoche = precioPorNoche
+        this.rangoFechas = rangoFechas
+        this.estado = estado ?? EstadoReserva.PENDIENTE
+        this.fechaAlta = fechaAlta ?? new Date()
+        this.notifChecksEnviada = false
     }
 
 

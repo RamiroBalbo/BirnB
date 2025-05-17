@@ -80,11 +80,17 @@ export class ReservaService {
     if (!idReserva) {
       throw new ReservaValidationError("id" + idReserva + "es invalida");
     }
-    const reserva = await this.reservaRepository.findById(idReserva);
+    
+    const reservaPlano = await this.reservaRepository.findById(idReserva);
+     
+     
+    if (!reservaPlano) {
+    throw new ReservaNotFound("Reserva no encontrada");
+  }
 
-    if (!reserva) {
-      throw new ReservaNotFound("Reserva no encontrada");
-    }
+  
+     const reserva = new Reserva(reservaPlano);
+
     const fechaActual = new Date();
     const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
 
