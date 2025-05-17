@@ -7,7 +7,7 @@ import {ReservaConflict, ReservaValidationError , ReservaNotFound} from "../exce
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
 import{ EstadoReserva} from "../models/entidades/enums/EstadoReserva.js"
-import {RangoFechas} from "../models/entidades/RangoFechas.js"
+import { Alojamiento } from "../models/entidades/Alojamiento.js";
 export class ReservaService {
     constructor(reservaRepo ,alojamientoRepository,usuarioRepository,notificacionRepository) {
       this.reservaRepository = reservaRepo
@@ -17,23 +17,26 @@ export class ReservaService {
     }
    
    async create(reserva) {
+   
+        const {
+    huespedReservador: { idhuespedReservador },
+    alojamiento: { idalojamiento },
+    cantHuespedes,
+    rangoFechas,
+    precioPorNoche,
+    fechaAlta,
+    estado
+  } = reserva;
+      const rango = {
+    fechaInicio: new Date(rangoFechas.fechaInicio),
+    fechaFin: new Date(rangoFechas.fechaFin),
+   };
     const resultBody = reservaSchema.safeParse(reserva);
-    const {
-      idalojamiento,
-      idhuespedReservador,
-      cantidadHuespedes,
-      rangoFechas,
-      precioNoche,
-    } = reserva;
-    const rango = new RangoFechas({
-      fechaInicio: rangoFechas.fechaInicio,
-      fechaFin: rangoFechas.fechaFin,
-    }); 
-
      if (!resultBody.success) {
       throw new ReservaValidationError("Datos invalidos");
      }
-    const alojamiento = await this.alojamientoRepository.findByName(idalojamiento);
+     const aloja = await this.alojamientoRepository.findByName(idalojamiento);
+    const alojamiento = new Alojamiento(aloja)
 
     if (!alojamiento) {
       throw new ReservaNotFound("Alojamiento no encontrado");
@@ -42,7 +45,7 @@ export class ReservaService {
     if (!alojamiento.estasDisponibleEn(rango)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
     }
-    if (!alojamiento.puedenAlojarse(cantidadHuespedes)) {
+    if (!alojamiento.puedenAlojarse(cantHuespedes)) {
       throw new ReservaConflict(
         "El alojamiento no admite esa cantidad de huéspedes"
       );
@@ -54,13 +57,15 @@ export class ReservaService {
     }
     
     
-    const ReservaEntidad = new Reserva({
-      huespedReservador,
-      cantidadHuespedes,
-      alojamiento,
-      rangoFechas : rango,
-      precioNoche,
-    });
+   const ReservaEntidad = new Reserva({
+  huespedReservador: huespedReservador._id,
+  cantHuespedes: cantHuespedes,
+  alojamiento: aloja._id, 
+  rangoFechas:rango,
+  estado,
+  fechaAlta: new Date(fechaAlta),
+  precioPorNoche
+});
 
     const nuevaReserva = await this.reservaRepository.save(ReservaEntidad);
 
