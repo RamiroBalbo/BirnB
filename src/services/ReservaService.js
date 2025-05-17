@@ -7,6 +7,7 @@ import {ReservaConflict, ReservaValidationError , ReservaNotFound} from "../exce
 import {paginacionSchema} from "../schemas/paginacionSchema.js";
 import validarCambioEstado from "../schemas/cambioEstadoSchema.js"
 import{ EstadoReserva} from "../models/entidades/enums/EstadoReserva.js"
+import {AlojamientoNotFoundException} from "../exceptions/AlojamientoException.js";
 export class ReservaService {
     constructor(reservaRepo ,alojamientoRepository,usuarioRepository,notificacionRepository) {
       this.reservaRepository = reservaRepo
@@ -187,8 +188,13 @@ export class ReservaService {
             throw new ReservaNotFound(id)
         }
 
+        const alojamiento = await this.alojamientoRepository.findById(reserva.alojamientoId);
+        if (!alojamiento) {
+            throw new AlojamientoNotFoundException("No se encontró el alojamiento con ID: " + reserva.alojamientoId + "")
+        }
+
         if (rangoFechas) {
-            if (!reserva.alojamiento.estasDisponibleEn(rangoFechas)) {
+            if (!alojamiento.estasDisponibleEn(rangoFechas)) {
                 throw new ReservaConflict("No está disponible en las fechas seleccionadas");
             } else {
                 reserva.rangoFechas = rangoFechas;
@@ -196,7 +202,7 @@ export class ReservaService {
         }
 
         if (cantHuespedes) {
-            if (!reserva.alojamiento.puedenAlojarse(cantHuespedes)) {
+            if (!alojamiento.puedenAlojarse(cantHuespedes)) {
                 throw new ReservaConflict("La cantidad de huéspedes excede la capacidad");
             } else {
                 reserva.cantHuespedes = cantHuespedes;
