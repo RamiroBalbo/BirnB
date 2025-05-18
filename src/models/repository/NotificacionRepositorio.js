@@ -6,15 +6,15 @@ export class NotificacionRepositorio {
     }
 
     async findAllByFilter(filter, pageNum, limitNum) {
-    const skip = (pageNum - 1) * limitNum
+        const skip = (pageNum - 1) * limitNum
 
-    return await this.model
-        .find(filter)
-        .skip(skip)
-        .limit(limitNum)
-        .populate('usuario')
-        .lean()
-}
+        return await this.model
+            .find(filter)
+            .skip(skip)
+            .limit(limitNum)
+            .populate('usuario')
+            .lean()
+    }
 
     async findById(id) {
         return await this.model
@@ -24,21 +24,21 @@ export class NotificacionRepositorio {
 
     async findByUser(userId, notiId) {
         return await this.model
-            .findOne({ usuario: userId, _id: notiId})
+            .findOne({ usuario: userId, _id: notiId })
             .populate('usuario')
-            .lean()        
+            .lean()
     }
-    
+
     async countAll() {
         return await this.model.countDocuments()
     }
 
-    async save(notificacion) { 
+    async save(notificacion) {
         const nuevo = new this.model(notificacion)
         await nuevo.save()
         return nuevo
-            .toObject()
             .populate('usuario')
+            .toObject()
     }
 
     async update(notificacionActualizada) {
@@ -48,8 +48,8 @@ export class NotificacionRepositorio {
                 notificacionActualizada,
                 { new: true, lean: true }
             )
-        
-        if(actualizada) {
+
+        if (actualizada) {
             return actualizada
                 .populate('usuario')
         } else {
