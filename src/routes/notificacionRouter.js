@@ -4,56 +4,32 @@ import { errorHandler } from '../middlewares/errorHandler.js'
 export default function registerNotificationRoutes(app, getController) {
     
     //Obtener una notificacion especifica de un usuario
-    app.get("/notificaciones/:notiId/:userId", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).findByUser(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.get("/notificaciones/:notiId/:userId", (req, res, next) => {
+        getController(NotificacionController).findByUser(req, res)
     })
 
     //Obtener todas las nofiticaciones de un usuario
-    app.get("/notificaciones/:userid", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).findAllByUser(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.get("/notificaciones/:userid", (req, res, next) => {
+        getController(NotificacionController).findAllByUser(req, res)
     })
 
-    app.post("/notificaciones", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).crearNotificacion(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.post("/notificaciones", (req, res, next) => {
+        getController(NotificacionController).crearNotificacion(req, res)
     })
 
     //Obtener las notificaciones LEIDAS de un usuario
-    app.get("/notificaciones/:userId/leidas", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).findLeidasByUser(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.get("/notificaciones/:userId/leidas", (req, res, next) => {
+        getController(NotificacionController).findLeidasByUser(req, res)
     })
 
     //Obtener las notificaciones NO LEIDAS de un usuario
-    app.get("/notificaciones/:userId/no-leidas", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).findNoLeidasByUser(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.get("/notificaciones/:userId/no-leidas", (req, res, next) => {
+        getController(NotificacionController).findNoLeidasByUser(req, res)
     })
 
     //Marcar una notificacion especifica como leida
-    app.patch("/notificaciones/:notiId/:userId/leer", async (req, res, next) => {
-        try {
-            await getController(NotificacionController).marcarNotificacionComoLeida(req, res)
-        } catch (error) {
-            next(error)
-        }
+    app.patch("/notificaciones/:notiId/:userId/leer", (req, res, next) => {
+        getController(NotificacionController).marcarNotificacionComoLeida(req, res)
     })
 
     app.use(errorHandler)

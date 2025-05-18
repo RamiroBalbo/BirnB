@@ -1,5 +1,9 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import { NotFoundError, CreationError, AtributosNoValidosException} from "../exceptions/ErroresComunes.js" 
+import { idSchema } from "../schemas/idSchema.js"
+import { NotFoundError, CreationError, AtributosNoValidosException, ConflictError} from "../exceptions/ErroresComunes.js" 
+import { NotificationAlreadyReadError, NotificationDoesNotBelongToUserError} from "../exceptions/NotificacionException.js"
+import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js"
+import { paginacionSchema } from "../schemas/paginacionSchema.js"
 
 export class NotificacionService {
     constructor(notificacionRepo) {
@@ -7,15 +11,24 @@ export class NotificacionService {
     }
 
     async findAllByUser(userId, page = 1, limit = 10) {
+        const resultUserId = idSchema.safeParse(userId)
+        if(!resultUserId.success) { throw new AtributosNoValidosException(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse({ page, limit })
+        if (!resultPage.success) { throw new AtributosNoValidosException(resultPage.error.issues) }
+
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId}, page, limit)
 
-        if(!notificaciones) throw new NotFoundError(`Notificaciones del usuario con ID ${userId} no encontradas`)
-        
+        if(notificaciones.some(n => !n.usuario)) { 
+            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+        }
+        if(!notificaciones) { 
+            throw new NotFoundError(`Notificaciones del usuario con ID ${userId} no encontradas`) 
+        }
+
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
-
         const data = notificaciones.map(n => this.toDTO(n))
-
         return {
             page: page,
             limit: limit,
@@ -26,15 +39,24 @@ export class NotificacionService {
     }
 
     async findLeidasByUser(userId, page = 1, limit = 10) {
+        const resultUserId = idSchema.safeParse(userId)
+        if(!resultUserId.success) { throw new AtributosNoValidosException(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse({ page, limit })
+        if (!resultPage.success) { throw new AtributosNoValidosException(resultPage.error.issues) }
+
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: true}, page, limit)
 
-        if(!notificaciones) throw new NotFoundError(`Notificaciones leidas del usuario con ID ${userId} no encontradas`)
+        if(notificaciones.some(n => !n.usuario)) {
+            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+        }
+        if(!notificaciones) {
+            throw new NotFoundError(`Notificaciones leidas del usuario con ID ${userId} no encontradas`)
+        }
 
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
-
         const data = notificaciones.map(n => this.toDTO(n))
-
         return {
             page: page,
             limit: limit,
@@ -45,15 +67,24 @@ export class NotificacionService {
     }
 
     async findNoLeidasByUser(userId, page = 1, limit = 10) {
+        const resultUserId = idSchema.safeParse(userId)
+        if(!resultUserId.success) { throw new AtributosNoValidosException(resultUserId.error.issues) }
+
+        const resultPage = paginacionSchema.safeParse({ page, limit })
+        if (!resultPage.success) { throw new AtributosNoValidosException(resultPage.error.issues) }
+
         let notificaciones = await this.notificacionRepo.findAllByFilter({usuario: userId, leida: false}, page, limit)
         
-        if(!notificaciones) throw new NotFoundError(`Notificaciones no leidas del usuario con ID ${userId} no encontradas`)
+        if(notificaciones.some(n => !n.usuario)) {
+            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+        }
+        if(!notificaciones) {
+            throw new NotFoundError(`Notificaciones no leidas del usuario con ID ${userId} no encontradas`)
+        }
 
         const total = this.notificacionRepo.countAll()
         const total_pages = Math.ceil(total / limit)
-
         const data = notificaciones.map(n => this.toDTO(n))
-
         return {
             page: page,
             limit: limit,
@@ -63,35 +94,63 @@ export class NotificacionService {
         }
     }
 
-    async findById(id) {
-        const notificacion = await this.notificacionRepo.findById(id)
+    async findById(notiId) {
+        const resultNotiId = idSchema.safeParse(notiId)
+        if(!resultNotiId.success) { throw new AtributosNoValidosException(resultNotiId.error.issues) }
 
-        if(!notificacion) throw new NotFoundError(`Notificacion de ID ${id} no encontrada`)
+        const notificacion = await this.notificacionRepo.findById(notiId)
+
+        if(!notificacion) {
+            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+        }
 
         return notificacion ? this.toDTO(notificacion) : null 
     }
 
     async findByUser(userId, notiId) {
+        const resultNotiId = idSchema.safeParse(notiId)
+        if(!resultNotiId.success) { throw new AtributosNoValidosException(resultNotiId.error.issues) }
+
+        const resultUserId = idSchema.safeParse(userId)
+        if(!resultUserId.success) { throw new AtributosNoValidosException(resultUserId.error.issues)}
+
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
-        if(!notificacion) throw new NotFoundError
-                            (`Notificacion de ID ${notiId} del usuario con ID ${userId} no encontrada`)
+        if(!notificacion.usuario) {
+            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+        }
+        if(!notificacion) {
+            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+        }
 
         return notificacion ? this.toDTO(notificacion) : null
     }
 
     async marcarNotificacionComoLeida(userId, notiId) {
+        const resultNotiId = idSchema.safeParse(notiId)
+        if(!resultNotiId.success) { throw new AtributosNoValidosException(resultNotiId.error.issues) }
+
+        const resultUserId = idSchema.safeParse(userId)
+        if(!resultUserId.success) { throw new AtributosNoValidosException(resultUserId.error.issues)}
+
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
-        if (notificacion) {
-            const instanciaDeNotificacion = new Notificacion(notificacion)
-            const notiLeida = instanciaDeNotificacion.marcarComoLeida()
+        if(!notificacion.usuario) {
+            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+        }
+        if(!notificacion) {
+            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+        }
+        
+        const instanciaDeNotificacion = new Notificacion(notificacion)
+        const notiLeida = instanciaDeNotificacion.marcarComoLeida()
+            
+        const notiActualizada = await this.notificacionRepo.update(notiLeida)
+        if(!notiActualizada) {
+            throw new ConflictError(`No se pudo actualizar la notificacion con ID ${notiId} `)
+        }
 
-            return await this.notificacionRepo.update(notiLeida)
-        }
-        else {
-            throw new NotFoundError(`Notificacion de ID ${notiId} del usuario con ID ${userId} no encontrada`)
-        }
+        return this.toDTO(notiActualizada)
     }
 
     async create(notificacionData) {
@@ -100,10 +159,7 @@ export class NotificacionService {
               throw new AtributosNoValidosException(errores);
         }
 
-        const mensaje = notificacionData.mensaje
-        const userId = notificacionData.userId
-
-        const nuevaNoti = new Notificacion(mensaje, userId)
+        const nuevaNoti = new Notificacion(notificacionData.mensaje, notificacionData.userId)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
 
         if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
