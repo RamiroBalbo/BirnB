@@ -9,13 +9,13 @@ export class ReservaMongoRepository {
 
     async findById(id) {
         return await this.model
-        .findOne({ _id: id })
-        .populate('huespedReservador')
-        // .populate('alojamiento') lo saco porque rompo el encapsulamiento y prefiero hacer un findById de alojamiento
-        .lean();
+            .findOne({ _id: id })
+            .populate('huespedReservador')
+            // .populate('alojamiento') lo saco porque rompo el encapsulamiento y prefiero hacer un findById de alojamiento
+            .lean();
     }
 
-    async findAllByUserId(userId, {pageNum = 1, limitNum = 10}) {
+    async findAllByUserId(userId, { pageNum = 1, limitNum = 10 }) {
         const skip = (pageNum - 1) * limitNum;
         return await this.model
             .find({ huespedReservador: userId })
@@ -33,10 +33,8 @@ export class ReservaMongoRepository {
     async save(reserva) {
         const nuevo = new this.model(reserva);
         await nuevo.save();
-        return nuevo
-            .toObject()
-            .populate('huespedReservador')
-            .populate('alojamiento');
+        const poblado = await nuevo.populate('huespedReservador').populate('alojamiento');
+        return poblado.toObject();
     }
 
     async saveUpdate(reservaActualizada) {
