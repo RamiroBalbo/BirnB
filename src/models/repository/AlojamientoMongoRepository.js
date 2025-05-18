@@ -36,10 +36,11 @@ export class AlojamientoMongoRepository {
   }
 
   async findById(id) {
-    return await this.model
-      .findById(id)
+    return this.model
+      .findOne({ _id: id })
       .populate("anfitrion")
       .populate("reservas")
+      .lean();
   }
 
   async save(alojamiento) {
