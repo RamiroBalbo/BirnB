@@ -35,7 +35,7 @@ describe('ReservaService - update method', () => {
             cantHuespedes: 2,
         };
 
-        mockReservaRepository.findById.mockResolvedValue(mockReserva)
+        mockReservaRepository.findById.mockResolvedValue(mockReserva); // falta ;
 
         const updatedReserva = {
             ...mockReserva,
@@ -43,7 +43,7 @@ describe('ReservaService - update method', () => {
             cantHuespedes: 4,
         };
 
-        mockReservaRepository.update.mockResolvedValue(updatedReserva)
+        mockReservaRepository.update.mockResolvedValue(updatedReserva); // falta ;
 
         const result = await reservaService.update(1, {
             rangoFechas: updatedReserva.rangoFechas,
