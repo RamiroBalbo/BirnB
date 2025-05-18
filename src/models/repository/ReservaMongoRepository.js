@@ -44,9 +44,7 @@ export class ReservaMongoRepository {
             { new: true, lean: true }             // devuelve el documento actualizado
         );
 
-        return updated
-            .populate('huespedReservador')
-            .populate('alojamiento');
+        return updated.populate('huespedReservador').populate('alojamiento');
     }
 
 }
