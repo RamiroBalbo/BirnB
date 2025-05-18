@@ -35,6 +35,13 @@ export class AlojamientoMongoRepository {
       .lean();
   }
 
+  async findById(id) {
+    return await this.model
+      .findById(id)
+      .populate("anfitrion")
+      .populate("reservas")
+  }
+
   async save(alojamiento) {
     const nuevo = new this.model(alojamiento);
     await nuevo.save();
