@@ -188,7 +188,7 @@ export class ReservaService {
             throw new ReservaNotFound(id)
         }
 
-        const alojamiento = await this.alojamientoRepository.findById(reserva.alojamientoId);
+        const alojamiento = await this.alojamientoRepository.findById(reserva.alojamiento.id);
         if (!alojamiento) {
             throw new AlojamientoNotFoundException("No se encontró el alojamiento con ID: " + reserva.alojamientoId + "")
         }
