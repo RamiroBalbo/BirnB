@@ -27,12 +27,14 @@ export class NotificacionController {
     }
 
     findAllByUser = async (req, res) => {
-        const userId = Number(req.params.userId)
+        //const userId = Number(req.params.userId)
+        const userId = req.params.userId
+
         const { page, limit } = req.query
 
-        if (typeof userId !== "number") {
-            return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
-        }
+        // if (typeof userId !== "number") {
+        //     return res.status(400).json({ error: "Los parametros userId y notiId son requeridos" })
+        // }
 
         const notificaciones = await this.notiService.findAllByUser(userId, page, limit)
         res.status(200).json(notificaciones)
