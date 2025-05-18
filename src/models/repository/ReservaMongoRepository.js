@@ -27,7 +27,7 @@ export class ReservaMongoRepository {
     }
 
     async countAllByUserId(userId) {
-        return await this.model.countDocuments();
+        return await this.model.countDocuments({ huespedReservador: userId });
     }
 
     async save(reserva) {
