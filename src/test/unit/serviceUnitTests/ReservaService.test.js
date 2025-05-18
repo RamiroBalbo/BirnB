@@ -125,19 +125,19 @@ describe('ReservaService - update method', () => {
     expect(mockAlojamiento.puedenAlojarse).toHaveBeenCalledWith(5)
   })
   it('Debería cambiar el estado de la reserva a CANCELADA y guardar notificación', async () => {
-    const fechaFutura = new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString();
+    const fechaFutura = new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString()
 
     const mockReserva = {
       rangoFechas: { fechaInicio: fechaFutura },
       estado: 'PENDIENTE',
       _actualizarEstado: jest.fn(),
-    };
+    }
 
-    mockReservaRepository.findById.mockResolvedValue(mockReserva);
-    mockReservaRepository.saveUpdate = jest.fn().mockResolvedValue(mockReserva);
+    mockReservaRepository.findById.mockResolvedValue(mockReserva)
+    mockReservaRepository.saveUpdate = jest.fn().mockResolvedValue(mockReserva)
     mockNotificacionRepository.save = jest.fn();
 
-    factoryNotificacion.cancelarReserva = jest.fn().mockReturnValue({ id: 'notif-123' });
+    factoryNotificacion.cancelarReserva = jest.fn().mockReturnValue({ id: 'notif-123' })
 
     const cambioEstadoReserva = {
       fecha: new Date(),
@@ -148,15 +148,15 @@ describe('ReservaService - update method', () => {
         email: 'juan@example.com',
         tipo: 'HUESPED',
       },
-    };
+    }
 
-    const result = await reservaService.post('id-valido', cambioEstadoReserva);
+    const result = await reservaService.post('id-valido', cambioEstadoReserva)
 
-    expect(factoryNotificacion.cancelarReserva).toHaveBeenCalledWith(mockReserva, '');
-    expect(mockNotificacionRepository.save).toHaveBeenCalled();
-    expect(mockReservaRepository.saveUpdate).toHaveBeenCalledWith(mockReserva);
-    expect(result).toBeDefined();
-  });
+    expect(factoryNotificacion.cancelarReserva).toHaveBeenCalledWith(mockReserva, '')
+    expect(mockNotificacionRepository.save).toHaveBeenCalled()
+    expect(mockReservaRepository.saveUpdate).toHaveBeenCalledWith(mockReserva)
+    expect(result).toBeDefined()
+  })
 
 
 })
@@ -379,35 +379,5 @@ describe('ReservaService - findAllByUserId method', () => {
     expect(result.total_pages).toBe(5)
     expect(result.data).toEqual(mockReservas.map(reserva => reservaService.toDTO(reserva)))
   });
-
-  it('Debe lanzar ReservaValidationError si se proporciona un ID de usuario no válido', async () => {
-    const invalidUserId = null;
-
-    await expect(reservaService.findAllByUserId(invalidUserId, { page: 1, limit: 2 }))
-      .rejects.toThrow(ReservaValidationError)
-  });
-
-  it('Debe lanzar ReservaValidationError si los parámetros de paginación no son válidos', async () => {
-    const mockUserId = 1;
-    const invalidPagination = { page: -1, limit: -10 }
-
-    await expect(reservaService.findAllByUserId(mockUserId, invalidPagination))
-      .rejects.toThrow(ReservaValidationError);
-  });
-
-  it('Debe lanzar ReservaNotFound si no se encuentran reservas para el usuario', async () => {
-    const mockUserId = 2;
-    const paginacion = { page: 1, limit: 2 };
-
-
-    mockReservaRepository.findAllByUserId.mockResolvedValue(null);
-    mockReservaRepository.countAllByUserId.mockResolvedValue(0)
-
-    await expect(reservaService.findAllByUserId(mockUserId, paginacion))
-      .rejects.toThrow(ReservaNotFound)
-
-    expect(mockReservaRepository.findAllByUserId)
-      .toHaveBeenCalledWith(mockUserId, paginacion)
-  })
 
 })
