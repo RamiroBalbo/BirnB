@@ -20,7 +20,11 @@ export class ReservaService {
   }
 
   async create(reserva) {
+     const resultBody = reservaSchema.safeParse(reserva);
 
+    if (!resultBody.success) {
+      throw new ReservaValidationError("Datos invalidos");
+    }
     const {
       huespedReservador: { idhuespedReservador },
       alojamiento: { idalojamiento },
@@ -34,18 +38,13 @@ export class ReservaService {
       fechaInicio: new Date(rangoFechas.fechaInicio),
       fechaFin: new Date(rangoFechas.fechaFin),
     };
-    const resultBody = reservaSchema.safeParse(reserva);
-
-    if (!resultBody.success) {
-      throw new ReservaValidationError("Datos invalidos");
-    }
+  
     const aloja = await this.alojamientoRepository.findByName(idalojamiento);
-    const alojamiento = new Alojamiento(aloja)
 
-
-    if (!alojamiento) {
+     if (!aloja) {
       throw new ReservaNotFound("Alojamiento no encontrado");
     }
+    const alojamiento = new Alojamiento(aloja)
 
     if (!alojamiento.estasDisponibleEn(rango)) {
       throw new ReservaConflict("No esta disponible en las fechas seleccionadas");
@@ -60,9 +59,6 @@ export class ReservaService {
       throw new ReservaNotFound("No se encontro al usuario")
     }
 
-
-
-
     const ReservaEntidad = new Reserva({
       huespedReservador: huespedReservador._id,
       cantHuespedes: cantHuespedes,
@@ -73,11 +69,11 @@ export class ReservaService {
       precioPorNoche
     });
 
-    const nuevaReserva = await this.reservaRepository.save(ReservaEntidad);
+   
 
-    const reservaActualizada = await this.reservaRepository.save(nuevaReserva);
-    if (!reservaActualizada) {
-      throw new ReservaConflict("No se pudo actualizar la reserva");
+    const nuevaReserva = await this.reservaRepository.save(ReservaEntidad);
+    if (!nuevaReserva) {
+      throw new ReservaConflict("No se pudo crear la reserva");
     }
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva)
@@ -149,6 +145,9 @@ export class ReservaService {
     }
 
     const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
+      if (!reservaActualizada) {
+      throw new ReservaConflict("No se pudo actualizar la reserva");
+    }
     return this.toDTO(reservaActualizada);
   }
 
