@@ -2,8 +2,6 @@ import { ReservaController } from "../controllers/ReservaController.js";
 import express from "express";
 
 export default function registerReservaRoutes(app, getController) {
-    const router = express.Router();
-
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
     app.post("/reserva", (req, res, next) =>
         getController(ReservaController).create(req, res, next)
