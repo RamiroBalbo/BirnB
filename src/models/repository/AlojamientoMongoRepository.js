@@ -48,6 +48,7 @@ export class AlojamientoMongoRepository {
     await nuevo.save();
     return nuevo.toObject().populate("anfitrion").populate("reservas");
   }
+
   async findByRangoPrecio(min, max, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
     const totalItems = await this.model.countDocuments({
@@ -73,6 +74,7 @@ export class AlojamientoMongoRepository {
       items,
     };
   }
+
   async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
     const totalItems = await this.model.countDocuments({
@@ -98,10 +100,9 @@ export class AlojamientoMongoRepository {
       items,
     };
   }
+
   async findByCaracteristicas(caracteristicas, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
-
-    // Convertir a array si es un string único
     const caracteristicasArray = Array.isArray(caracteristicas)
       ? caracteristicas
       : [caracteristicas];
@@ -129,6 +130,7 @@ export class AlojamientoMongoRepository {
       items,
     };
   }
+
   async findByUbicacion(ciudad, pais, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
 
@@ -162,6 +164,30 @@ export class AlojamientoMongoRepository {
       items,
     };
   }
+
+  async findByMultipleFilters(filters, page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    
+    const totalItems = await this.model.countDocuments(filters);
+    const totalPages = Math.ceil(totalItems / limit);
+
+    const items = await this.model
+      .find(filters)
+      .skip(skip)
+      .limit(limit)
+      .populate("anfitrion")
+      .populate("reservas")
+      .lean();
+
+    return {
+      page: parseInt(page),
+      limit: parseInt(limit),
+      totalItems,
+      totalPages,
+      items,
+    };
+  }
+
   async create(alojamiento) {
     const nuevo = new this.model(alojamiento);
     await nuevo.save();
