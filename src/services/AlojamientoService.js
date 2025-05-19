@@ -240,10 +240,11 @@ export class AlojamientoService {
       nombre: alojamiento.nombre?.trim() || "",
       descripcion: alojamiento.descripcion?.trim() || "",
       precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
+
       moneda: MONEDAS.includes(alojamiento.moneda?.toUpperCase())
         ? alojamiento.moneda.toUpperCase()
-        : "ARS", // Valor por defecto
-
+        : "PESO_ARG", // Valor por defecto
+      cantHuespedesMax: alojamiento.cantHuespedesMax || 1,
       // Dirección con protección contra null/undefined
       direccion: {
         calle: alojamiento.direccion?.calle?.trim() || "",
