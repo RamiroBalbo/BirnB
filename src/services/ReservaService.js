@@ -1,7 +1,7 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
 import { CambioEstadoReserva } from "../models/entidades/CambioEstadoReserva.js"
 import reservaSchema from "../schemas/reservaSchema.js";
-import { idSchema } from "../schemas/idSchema.js";
+import { uuidSchema } from "../schemas/uuidSchema.js";
 import { factoryNotificacion } from "../models/entidades/factories/FactoryNotificacion.js"
 import { ReservaConflict, ReservaValidationError, ReservaNotFound } from "../exceptions/ReservaException.js";
 import { paginacionSchema } from "../schemas/paginacionSchema.js";
@@ -163,7 +163,7 @@ export class ReservaService {
   }
 
   async findAllByUserId(userId, { page = 1, limit = 10 }) {
-    const resultUserId = idSchema.safeParse(userId);
+    const resultUserId = uuidSchema.safeParse(userId);
     if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
     const resultPage = paginacionSchema.safeParse({ page, limit })
@@ -193,7 +193,7 @@ export class ReservaService {
   }
 
   async update(id, { rangoFechas, cantHuespedes }) {
-    const resultUserId = idSchema.safeParse(id);
+    const resultUserId = uuidSchema.safeParse(id);
     if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
     if (!rangoFechas && !cantHuespedes) {

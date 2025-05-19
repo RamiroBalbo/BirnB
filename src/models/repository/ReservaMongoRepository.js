@@ -31,10 +31,14 @@ export class ReservaMongoRepository {
     }
 
     async save(reserva) {
+
         const nuevo = new this.model(reserva);
         await nuevo.save();
-        const poblado = await nuevo.populate('huespedReservador').populate('alojamiento');
-        return poblado.toObject();
+
+        await nuevo.populate('huespedReservador');
+        await nuevo.populate('alojamiento');
+
+        return nuevo.toObject();
     }
 
     async saveUpdate(reservaActualizada) {
