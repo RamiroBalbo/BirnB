@@ -1,7 +1,7 @@
 import { Reserva } from "./../models/entidades/Reserva.js";
 import { CambioEstadoReserva } from "../models/entidades/CambioEstadoReserva.js"
 import reservaSchema from "../schemas/reservaSchema.js";
-import { uuidSchema } from "../schemas/uuidSchema.js";
+import { idSchema } from "../schemas/idSchema.js";
 import { factoryNotificacion } from "../models/entidades/factories/FactoryNotificacion.js"
 import { ReservaConflict, ReservaValidationError, ReservaNotFound } from "../exceptions/ReservaException.js";
 import { paginacionSchema } from "../schemas/paginacionSchema.js";
@@ -92,7 +92,7 @@ export class ReservaService {
       throw new ReservaValidationError("id" + idReserva + "es invalida");
     }
 
-    const resultUserId = uuidSchema.safeParse(idReserva);
+    const resultUserId = idSchema.safeParse(idReserva);
     if (!resultUserId.success) {
       throw new ReservaValidationError(resultUserId.error.issues);
     }
@@ -168,9 +168,11 @@ export class ReservaService {
   }
 
   async findAllByUserId(userId, { page = 1, limit = 10 }) {
-    const resultUserId = uuidSchema.safeParse(userId);
+    const resultUserId = idSchema.safeParse(userId);
     if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
+    page = Number(page)
+    limit = Number(limit)
     const resultPage = paginacionSchema.safeParse({ page, limit })
     if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
 
@@ -198,7 +200,7 @@ export class ReservaService {
   }
 
   async update(id, { rangoFechas, cantHuespedes }) {
-    const resultUserId = uuidSchema.safeParse(id);
+    const resultUserId = idSchema.safeParse(id);
     if (!resultUserId.success) { throw new ReservaValidationError(resultUserId.error.issues) }
 
     if (!rangoFechas && !cantHuespedes) {
@@ -215,7 +217,8 @@ export class ReservaService {
       throw new ReservaNotFound(id)
     }
 
-    const alojamiento = await this.alojamientoRepository.findById(reserva.alojamiento);
+    let alojamiento = await this.alojamientoRepository.findById(reserva.alojamiento);
+    alojamiento = new Alojamiento(alojamiento)
     if (!alojamiento) {
       throw new AlojamientoNotFoundException("No se encontró el alojamiento con ID: " + reserva.alojamientoId + "")
     }
@@ -236,12 +239,12 @@ export class ReservaService {
       }
     }
 
-    const reservaActualizada = await this.reservaRepository.update(reserva);
+    const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
     if (!reservaActualizada) {
       throw new ReservaConflict("No se pudo actualizar la reserva");
     }
 
-    return this.toDTO(reserva);
+    return this.toDTO(reservaActualizada);
   }
 
 

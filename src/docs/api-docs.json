@@ -170,7 +170,7 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "string", "format": "uuid" },
+            "schema": { "type": "string", "format": "string" },
             "example": "60f7a2b8e1d2f7001c8e4a2b"
           }
         ],
@@ -215,8 +215,8 @@
             "name": "userId",
             "in": "path",
             "required": true,
-            "schema": { "type": "string", "format": "uuid" },
-            "example": "a1b2c3d4-e5f6-7890-abcd-1234567890ab"
+            "schema": { "type": "string", "format": "string" },
+            "example": "6825163ab73f306d6b13fcaa"
           },
           {
             "name": "page",
@@ -228,7 +228,7 @@
             "name": "limit",
             "in": "query",
             "schema": { "type": "integer", "default": 10 },
-            "example": 5
+            "example": 10
           }
         ],
         "responses": {
@@ -274,8 +274,8 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "string", "format": "uuid" },
-            "example": "60f7a2b8e1d2f7001c8e4a2b"
+            "schema": { "type": "string", "format": "string" },
+            "example": "682635694948c57e12de46bf"
           }
         ],
         "requestBody": {
@@ -288,7 +288,7 @@
                   "fechaInicio": "2025-06-02T14:00:00.000Z",
                   "fechaFin":   "2025-06-06T11:00:00.000Z"
                 },
-                "cantHuespedes": 3
+                "cantHuespedes": 1
               }
             }
           }
