@@ -364,7 +364,7 @@
             "name": "notiId",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
@@ -492,7 +492,7 @@
             "name": "notiId",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
