@@ -1,9 +1,8 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
-import mongoose, { Schema, model } from "mongoose"
+import mongoose from "mongoose"
 import { NotFoundError, CreationError, AtributosNoValidosException, ConflictError} from "../exceptions/ErroresComunes.js" 
 import { NotificationAlreadyReadError, NotificationDoesNotBelongToUserError} from "../exceptions/NotificacionException.js"
 import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js"
-import { paginacionSchema } from "../schemas/paginacionSchema.js"
 
 export class NotificacionService {
     constructor(notificacionRepo) {
@@ -24,7 +23,7 @@ export class NotificacionService {
             throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
         }
 
-        const total = await this.notificacionRepo.countAll() // <-- IMPORTANTE: Debería ser countAllByFilter(filtro) .
+        const total = await this.notificacionRepo.countAllByFilter(filtro) // <-- IMPORTANTE: Debería ser countAllByFilter(filtro) .
         const total_pages = Math.ceil(total / limit)
         const data = notificaciones.map(n => this.toDTO(n))
 
@@ -78,7 +77,7 @@ export class NotificacionService {
     }
 
     async marcarNotificacionComoLeida(userId, notiId) {
-        validarObjectId(userId, "userId")
+        validarObjectId(userId, "usuario")
         validarObjectId(notiId, "notiId")
 
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
@@ -87,7 +86,7 @@ export class NotificacionService {
             throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
         }
 
-        if (notificacion.usuario !== userId) {
+        if (notificacion.usuario.toString() !== userId) {
             throw new NotificationDoesNotBelongToUserError()
         }
 
@@ -113,7 +112,7 @@ export class NotificacionService {
               throw new AtributosNoValidosException(errores);
         }
 
-        const nuevaNoti = new Notificacion(notificacionData.mensaje, notificacionData.userId)
+        const nuevaNoti = new Notificacion(notificacionData.mensaje, notificacionData.usuario)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
 
         if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
@@ -129,7 +128,7 @@ export class NotificacionService {
         }
 
         try {
-            validarObjectId(notificacionData.usuario, "userId")
+            validarObjectId(notificacionData.usuario, "usuario")
         } catch (error) {
             errores.push(error.message)
         }

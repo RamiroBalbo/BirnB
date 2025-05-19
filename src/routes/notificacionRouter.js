@@ -1,5 +1,4 @@
 import { NotificacionController } from '../controllers/NotificacionController.js'
-import { errorHandler } from '../middlewares/errorHandler.js'
 
 export default function registerNotificationRoutes(app, getController) {
     
