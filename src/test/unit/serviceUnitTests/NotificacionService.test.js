@@ -20,7 +20,7 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
   beforeEach(() => {
     mockRepo = {
       findAllByFilter: jest.fn(),
-      countAll: jest.fn(),
+      countAllByFilter: jest.fn(),
       findById: jest.fn(),
       findByUser: jest.fn(),
       update: jest.fn(),
@@ -33,7 +33,7 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
   describe("findByUserWithFiltro", () => {
     test("devuelve notificaciones paginadas correctamente", async () => {
       mockRepo.findAllByFilter.mockResolvedValue([mockNotificacion])
-      mockRepo.countAll.mockResolvedValue(1)
+      mockRepo.countAllByFilter.mockResolvedValue(1)
 
       const result = await service.findByUserWithFiltro("507f1f77bcf86cd799433456")
 
