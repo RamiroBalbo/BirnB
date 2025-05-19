@@ -58,7 +58,7 @@ export class NotificacionController {
         const data = req.body
 
         try {
-            const notificacion = await this.notiService.create(data.mensaje, data.usuario)
+            const notificacion = await this.notiService.create(data)
             return res.status(201).json(notificacion)
         } catch (error) {
             next(error)
