@@ -92,6 +92,11 @@ export class ReservaService {
       throw new ReservaValidationError("id" + idReserva + "es invalida");
     }
 
+    const resultUserId = uuidSchema.safeParse(idReserva);
+    if (!resultUserId.success) {
+      throw new ReservaValidationError(resultUserId.error.issues);
+    }
+
     const reservaPlano = await this.reservaRepository.findById(idReserva);
 
 
