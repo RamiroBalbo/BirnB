@@ -1,10 +1,7 @@
-// routes/health.js
-import { Router } from 'express'
-const router = Router()
-
-router.get('/', (req, res) => {
-  res.json(1)
-})
-
-
-export default router;
+export default function registerHealthRoutes(app, _getController) {
+    app.get('/health', (req, res) => {
+      res.status(200).json({
+        "Estado": "OK"
+      })
+  })
+}
