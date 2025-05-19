@@ -12,6 +12,7 @@ export class AlojamientoService {
   constructor(alojamientoRepositorio) {
     this.alojamientoRepositorio = alojamientoRepositorio;
   }
+
   async create(alojamientoData) {
     const errores = this.validarAlojamiento(alojamientoData);
     if (errores.length > 0) {
@@ -31,6 +32,7 @@ export class AlojamientoService {
     );
     return this.toDTO(alojamientoCreado);
   }
+
   async findAll(page = 1, limit = 10) {
     const result = await this.alojamientoRepositorio.findAll(
       parseInt(page),
@@ -52,8 +54,8 @@ export class AlojamientoService {
     }
     return this.toDTO(alojamiento);
   }
+
   async findByRangoPrecio(min, max, page = 1, limit = 10) {
-    // Validar parámetros
     if (isNaN(min) || isNaN(max)) {
       throw new AlojamientoQueryParamsInvalidException(
         "Los valores de precio deben ser números"
@@ -90,8 +92,8 @@ export class AlojamientoService {
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
+
   async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
-    // Validar parámetros
     if (isNaN(cantidad)) {
       throw new AlojamientoQueryParamsInvalidException(
         "La cantidad de huéspedes debe ser un número"
@@ -150,6 +152,7 @@ export class AlojamientoService {
           )}`
       );
     }
+
     const result = await this.alojamientoRepositorio.findByCaracteristicas(
       [...new Set(caracteristicasArray)],
       page,
@@ -169,21 +172,54 @@ export class AlojamientoService {
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
+
   async findByUbicacion(ciudad, pais, page = 1, limit = 10) {
 
-    const result = await this.alojamientoRepositorio.findByUbicacion(
-      ciudad, pais,
+  const result = await this.alojamientoRepositorio.findByUbicacion(
+    ciudad, 
+    pais,
+    parseInt(page),
+    parseInt(limit)
+  );
+
+  if (result.items.length === 0) {
+    throw new AlojamientoNotFoundException("No se encontraron alojamientos");
+  }
+
+  return {
+    ...result,
+    items: result.items.map(this.toDTO),
+  };
+}
+
+  async findByMultipleFilters(filters, page = 1, limit = 10) {
+    if (isNaN(page) || isNaN(limit)) {
+      throw new AlojamientoQueryParamsInvalidException(
+        "Los parámetros de paginación deben ser números"
+      );
+    }
+    
+    if (page < 1 || limit < 1) {
+      throw new AlojamientoQueryParamsInvalidException(
+        "Los parámetros de paginación deben ser positivos"
+      );
+    }
+    
+    const result = await this.alojamientoRepositorio.findByMultipleFilters(
+      filters,
       parseInt(page),
       parseInt(limit)
     );
-
+    
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException("No se encontraron alojamientos");
+      throw new AlojamientoNotFoundException(
+        "No se encontraron alojamientos con los filtros especificados"
+      );
     }
-
+    
     return {
       ...result,
-      items: result.items.map(this.toDTO),
+      items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
 
@@ -240,12 +276,10 @@ export class AlojamientoService {
       nombre: alojamiento.nombre?.trim() || "",
       descripcion: alojamiento.descripcion?.trim() || "",
       precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
-
       moneda: MONEDAS.includes(alojamiento.moneda?.toUpperCase())
         ? alojamiento.moneda.toUpperCase()
-        : "PESO_ARG", // Valor por defecto
+        : "PESO_ARG",
       cantHuespedesMax: alojamiento.cantHuespedesMax || 1,
-      // Dirección con protección contra null/undefined
       direccion: {
         calle: alojamiento.direccion?.calle?.trim() || "",
         ciudad: {
@@ -267,13 +301,9 @@ export class AlojamientoService {
           long: parseFloat(alojamiento.direccion?.long) || 0,
         },
       },
-
-      // Características normalizadas
       caracteristicas: (alojamiento.caracteristicas || [])
         .map((c) => c?.trim().toUpperCase())
         .filter((c) => c && Object.values(CARACTERISTICAS_VALIDAS).includes(c)),
-
-      // Fotos con valores por defecto
       fotos: (alojamiento.fotos || []).map((foto) => ({
         url: foto?.url?.trim() || "",
         descripcion: foto?.descripcion?.trim() || "",
