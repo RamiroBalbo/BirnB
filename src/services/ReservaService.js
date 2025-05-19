@@ -177,10 +177,6 @@ export class ReservaService {
     if (!resultPage.success) { throw new ReservaValidationError(resultPage.error.issues) }
 
     let reservas = await this.reservaRepository.findAllByUserId(userId, { page, limit })
-    if (reservas.some(reserva => !reserva.huespedReservador)) {
-      throw new UsuarioNotFoundException("No se encontró el usuario con ID: " + userId);
-    }
-
     if (!reservas) {
       throw new ReservaNotFound("No se encontraron reservas para el usuario con ID: " + userId + "")
     }
