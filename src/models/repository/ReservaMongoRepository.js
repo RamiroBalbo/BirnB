@@ -42,13 +42,20 @@ export class ReservaMongoRepository {
     }
 
     async saveUpdate(reservaActualizada) {
-        const updated = await this.model.findOneAndUpdate(
-            { _id: reservaActualizada._id },        // criterio de búsqueda
-            reservaActualizada,                   // nuevos valores
-            { new: true, lean: true }             // devuelve el documento actualizado
-        );
+        const updated = await this.model
+            .findOneAndUpdate(
+                { _id: reservaActualizada._id },
+                reservaActualizada,
+                { new: true } // devolvé el nuevo documento
+            )
+            .populate('huespedReservador')
+            .populate('alojamiento'); // populate en la query directamente
 
-        return updated.populate('huespedReservador').populate('alojamiento');
+        if (!updated) {
+            throw new Error("No se pudo actualizar reserva");
+        }
+
+        return updated;
     }
 
 }
