@@ -16,6 +16,7 @@
       "get": {
         "tags": ["Alojamiento"],
         "summary": "Obtener alojamientos con filtros opcionales",
+        "description": "Devuelve una lista paginada de alojamientos que incluye las caracteristicas que indique el usuario.",
         "parameters": [
           {
             "name": "page",
@@ -30,25 +31,25 @@
           {
             "name": "min",
             "in": "query",
-            "description": "Precio mínimo para filtrar",
+            "description": "Precio mínimo por noche",
             "schema": { "type": "number" }
           },
           {
             "name": "max",
             "in": "query",
-            "description": "Precio máximo para filtrar",
+            "description": "Precio máximo por noche",
             "schema": { "type": "number" }
           },
           {
             "name": "cantidad",
             "in": "query",
-            "description": "Cantidad mínima de huéspedes",
+            "description": "Cantidad mínima de huéspedes que debe soportar el alojamiento",
             "schema": { "type": "integer" }
           },
           {
             "name": "caracteristicas",
             "in": "query",
-            "description": "Características del alojamiento (separadas por comas)",
+            "description": "Características requeridas (separadas por comas) [WIFI, PISCINA, ESTACIONAMIENTO, MASCOTAS_PERMITIDAS]",
             "schema": { "type": "string" }
           },
           {
@@ -66,7 +67,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Lista de alojamientos",
+            "description": "Lista de alojamientos paginada",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/AlojamientosPaginados" }
@@ -456,7 +457,12 @@
               }
             }
           },
-          "cantHuespedesMax": { "type": "integer" },
+          "cantHuespedesMax": { 
+            "type": "integer",
+            "description": "Cantidad máxima de huéspedes permitidos",
+            "minimum": 1,
+            "example": 4
+          },
           "caracteristicas": {
             "type": "array",
             "items": { "type": "string" }
@@ -601,4 +607,3 @@
     { "name": "Notificacion", "description": "Operaciones relacionadas con notificaciones" }
   ]
 }
-

@@ -14,7 +14,7 @@ export default function registerReservaRoutes(app, getController) {
 
     // Consulta del historial de reservas de un usuario.
     app.get("/reserva/historial/:userId", (req, res, next) => {
-        getController(ReservaController).findAllByUser(req, res, next);
+        getController(ReservaController).findAllByUserId(req, res, next);
     })
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
