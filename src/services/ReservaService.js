@@ -214,10 +214,10 @@ export class ReservaService {
     }
 
     let alojamiento = await this.alojamientoRepository.findById(reserva.alojamiento);
-    alojamiento = new Alojamiento(alojamiento)
     if (!alojamiento) {
       throw new AlojamientoNotFoundException("No se encontró el alojamiento con ID: " + reserva.alojamientoId + "")
     }
+    alojamiento = new Alojamiento(alojamiento)
 
     if (rangoFechas) {
       if (!alojamiento.estasDisponibleEn(rangoFechas)) {
