@@ -34,11 +34,10 @@ export class NotificacionRepositorio {
     }
 
     async save(notificacion) {
-        const nuevo = new this.model(notificacion)
-        await nuevo.save()
-        return nuevo
-            .populate('usuario')
-            .toObject()
+        const nuevo = new this.model(notificacion);
+        await nuevo.save();
+        await nuevo.populate('usuario');
+        return nuevo.toObject();
     }
 
     async update(notificacionActualizada) {
