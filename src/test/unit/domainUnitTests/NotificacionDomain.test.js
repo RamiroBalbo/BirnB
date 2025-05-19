@@ -3,7 +3,7 @@ import {Notificacion} from '../../../models/entidades/Notificacion.js'
 import {describe, test, expect} from '@jest/globals'
 
 
-describe('Testeo de la capa de Dominio - Notificacion', () => {
+describe('Testeo de la capa de DOMINIO - Notificacion', () => {
     test('deberia crear una instancia de Notificacion correctamente', () => {
         const mensaje = 'Test message'
         const usuario = {nombre: "UsuarioPrueba", email: "usuarioPrueba@gmail.com", tipo: 'HUESPED'}
