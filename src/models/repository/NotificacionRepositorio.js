@@ -33,6 +33,10 @@ export class NotificacionRepositorio {
         return await this.model.countDocuments()
     }
 
+    async countAllByFilter(filtro) {
+        return await this.model.countDocuments(filtro)
+    }
+
     async save(notificacion) {
         const nuevo = new this.model(notificacion);
         await nuevo.save();
