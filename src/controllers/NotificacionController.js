@@ -37,7 +37,7 @@ export class NotificacionController {
 
         try {
             const notisLeidasDelUsuario = await this.notiService.findLeidasByUser(req.params.userId, page, limit)
-            return res.status(201).json(notisLeidasDelUsuario)
+            return res.status(200).json(notisLeidasDelUsuario)
         } catch (error) {
             next(error)
         }
@@ -48,7 +48,7 @@ export class NotificacionController {
 
         try {
             const notisNoLeidasDelUsuario = await this.notiService.findNoLeidasByUser(req.params.userId, page, limit)
-            return res.status(201).json(notisNoLeidasDelUsuario)
+            return res.status(200).json(notisNoLeidasDelUsuario)
         } catch (error) {
             next(error)
         }
