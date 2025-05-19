@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "API de Alojamientos",
+    "title": "API de BIRBNB",
     "version": "1.0.0",
-    "description": "API para gestionar alojamientos turísticos y sus reservas"
+    "description": "API para gestionar alojamientos turísticos, sus reservas y notificaciones."
   },
   "servers": [
     {
@@ -12,10 +12,10 @@
     }
   ],
   "paths": {
-    "/alojamiento": {
+    "/alojamientos": {
       "get": {
         "tags": ["Alojamiento"],
-        "summary": "Obtener todos los alojamientos",
+        "summary": "Obtener alojamientos con filtros opcionales",
         "parameters": [
           {
             "name": "page",
@@ -26,6 +26,42 @@
             "name": "limit",
             "in": "query",
             "schema": { "type": "integer", "default": 10 }
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "description": "Precio mínimo para filtrar",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "description": "Precio máximo para filtrar",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "cantidad",
+            "in": "query",
+            "description": "Cantidad mínima de huéspedes",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "caracteristicas",
+            "in": "query",
+            "description": "Características del alojamiento (separadas por comas)",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "ciudad",
+            "in": "query",
+            "description": "Nombre de la ciudad para filtrar",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pais",
+            "in": "query",
+            "description": "Nombre del país para filtrar",
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -36,6 +72,12 @@
                 "schema": { "$ref": "#/components/schemas/AlojamientosPaginados" }
               }
             }
+          },
+          "404": {
+            "description": "No se encontraron alojamientos con los filtros aplicados"
+          },
+          "400": {
+            "description": "Parámetros de búsqueda no válidos"
           }
         }
       },
@@ -58,6 +100,12 @@
                 "schema": { "$ref": "#/components/schemas/Alojamiento" }
               }
             }
+          },
+          "400": {
+            "description": "Datos del alojamiento no válidos"
+          },
+          "409": {
+            "description": "Ya existe un alojamiento con ese nombre"
           }
         }
       }
@@ -172,6 +220,196 @@
           }
         }
       }
+    },
+    "/notificaciones": {
+      "post": {
+        "summary": "Crear una nueva notificación",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificacionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Notificación creada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notificacion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificaciones/{notiId}/{userId}": {
+      "get": {
+        "summary": "Obtener una notificación específica de un usuario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notiId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notificación encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notificacion"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Notificación no encontrada"
+          }
+        }
+      }
+    },
+    "/notificaciones/{userid}": {
+      "get": {
+        "summary": "Obtener todas las notificaciones de un usuario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de notificaciones",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notificacion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificaciones/{userId}/leidas": {
+      "get": {
+        "summary": "Obtener notificaciones leídas de un usuario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de notificaciones leídas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notificacion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificaciones/{userId}/no-leidas": {
+      "get": {
+        "summary": "Obtener notificaciones no leídas de un usuario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de notificaciones no leídas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notificacion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificaciones/{notiId}/{userId}/leer": {
+      "patch": {
+        "summary": "Marcar notificación como leída",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notiId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notificación marcada como leída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notificacion"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -204,14 +442,34 @@
           "direccion": {
             "type": "object",
             "properties": {
-              "ciudad": { "type": "string" },
-              "pais": { "type": "string" }
+              "ciudad": { 
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "pais": {
+                    "type": "object",
+                    "properties": {
+                      "nombre": { "type": "string" }
+                    }
+                  }
+                }
+              }
             }
           },
           "cantHuespedesMax": { "type": "integer" },
           "caracteristicas": {
             "type": "array",
             "items": { "type": "string" }
+          },
+          "fotos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": { "type": "string" },
+                "descripcion": { "type": "string" }
+              }
+            }
           }
         }
       },
@@ -288,11 +546,59 @@
             }
           }
         }
+      },
+      "Notificacion": {
+        "type": "object",
+        "properties": {
+          "notificacionId": { "type": "string" },
+          "mensaje": { "type": "string" },
+          "usuario": { "type": "string" },
+          "fechaAlta": { "type": "string", "format": "date" },
+          "leida": { "type": "boolean" },
+          "fechaLeida": { "type": "string", "format": "date" }
+        }
+      },
+      "NotificacionesPaginadas": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "total": { "type": "integer" },
+          "total_pages": { "type": "integer" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Notificacion" }
+          }
+        },
+        "required": [
+          "id",
+          "mensaje",
+          "usuario",
+          "fechaAlta",
+          "leida"
+        ]
+      },
+      "NotificacionInput": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mensaje",
+          "userId"
+        ]
       }
     }
   },
   "tags": [
     { "name": "Alojamiento", "description": "Operaciones relacionadas con alojamientos" },
-    { "name": "Reserva", "description": "Operaciones relacionadas con reservas" }
+    { "name": "Reserva", "description": "Operaciones relacionadas con reservas" },
+    { "name": "Notificacion", "description": "Operaciones relacionadas con notificaciones" }
   ]
 }
+

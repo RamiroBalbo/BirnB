@@ -3,7 +3,7 @@ export class NotificacionController {
         this.notiService = notiService
     }
 
-    findById = async (req, res) => {
+    findById = async (req, res, next) => {
         try {
             const notificacion = await this.notiService.findById(req.params.notiId)
             res.status(200).json(notificacion)
@@ -12,7 +12,7 @@ export class NotificacionController {
         }
     }
 
-    findByUser = async (req, res) => {
+    findByUser = async (req, res, next) => {
         try {
             const notificacion = await this.notiService.findByUser(req.params.userId, req.params.notiId)
             res.status(200).json(notificacion)
@@ -21,7 +21,7 @@ export class NotificacionController {
         }
     }
 
-    findAllByUser = async (req, res) => {
+    findAllByUser = async (req, res, next) => {
         const { page, limit } = req.query
 
         try {
@@ -32,7 +32,7 @@ export class NotificacionController {
         }
     }
 
-    findLeidasByUser  = async (req, res) => {
+    findLeidasByUser  = async (req, res, next) => {
         const { page, limit } = req.query
 
         try {
@@ -43,7 +43,7 @@ export class NotificacionController {
         }
     }
 
-    findNoLeidasByUser = async (req, res) => {
+    findNoLeidasByUser = async (req, res, next) => {
         const { page, limit } = req.query
 
         try {
@@ -54,7 +54,7 @@ export class NotificacionController {
         }
     }
 
-    crearNotificacion = async (req, res) => {
+    crearNotificacion = async (req, res, next) => {
         const data = req.body
 
         try {
@@ -65,7 +65,7 @@ export class NotificacionController {
         }
     }
 
-    marcarNotificacionComoLeida = async (req, res) => {
+    marcarNotificacionComoLeida = async (req, res, next) => {
         try {
             const notificacionMarcada = await this.notiService.marcarNotificacionComoLeida(req.params.userId, req.params.notiId)
             return res.status(200).json(notificacionMarcada)

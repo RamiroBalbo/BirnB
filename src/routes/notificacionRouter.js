@@ -31,6 +31,4 @@ export default function registerNotificationRoutes(app, getController) {
     app.patch("/notificaciones/:notiId/:userId/leer", (req, res, next) => {
         getController(NotificacionController).marcarNotificacionComoLeida(req, res)
     })
-
-    app.use(errorHandler)
 }
