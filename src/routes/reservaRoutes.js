@@ -13,15 +13,13 @@ export default function registerReservaRoutes(app, getController) {
     // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    router.get("/reserva/historial/:userId", (req, res, next) => {
+    app.get("/reserva/historial/:userId", (req, res, next) => {
         getController(ReservaController).findAllByUser(req, res, next);
     })
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    router.put("/reserva/:id", (req, res, next) => {
+    app.put("/reserva/:id", (req, res, next) => {
         getController(ReservaController).update(req, res, next);
     })
-
-    return router
 }
