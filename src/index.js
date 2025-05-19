@@ -1,4 +1,6 @@
 import dotenv from "dotenv";
+import swaggerUi from "swagger-ui-express";
+import apiDocs from './docs/api-docs.json' assert { type: 'json' };
 dotenv.config();
 
 import express from "express";
@@ -20,6 +22,7 @@ import { UsuarioController } from "./controllers/UsuarioController.js";
 const app = express();
 const port = process.env.PORT || 3000;
 const server = new Server(app, port);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(apiDocs));
 
 MongoDBConnection.connect();
 
