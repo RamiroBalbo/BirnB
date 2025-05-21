@@ -19,7 +19,7 @@ export default function registerReservaRoutes(app, getController) {
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    app.put("/reserva/:id", (req, res, next) => {
+    app.patch("/reserva/:id", (req, res, next) => {
         getController(ReservaController).update(req, res, next);
     })
 }
