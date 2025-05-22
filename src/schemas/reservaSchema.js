@@ -7,17 +7,15 @@ import { z } from "zod"
   alojamiento: z.object({
     idalojamiento: z.string().or(z.number()),
   }),
-  fechaAlta: z.string().refine(val => !isNaN(Date.parse(val)), {
-    message: "fechaAlta no es una fecha válida",
-  }),
   cantHuespedes: z.number().min(1, "Debe haber al menos un huésped"),
-  rangoFechas: z.object({
-    fechaInicio: z.string().refine(val => !isNaN(Date.parse(val)), {
-      message: "fechaInicio no es una fecha válida",
-    }),
-    fechaFin: z.string().refine(val => !isNaN(Date.parse(val)), {
-      message: "fechaFin no es una fecha válida",
-    }),
+    rangoFechas: z.object({
+  fechaInicio:  z.preprocess(
+  val => typeof val === "string" && /^\d{4}-\d{2}-\d{2}$/.test(val) && !isNaN(Date.parse(val)) ? new Date(val) : val,
+  z.date({ invalid_type_error: "La Fecha no es válida" })),
+
+  fechaFin:  z.preprocess(
+  val => typeof val === "string" && /^\d{4}-\d{2}-\d{2}$/.test(val) && !isNaN(Date.parse(val)) ? new Date(val) : val,
+  z.date({ invalid_type_error: "La Fecha no es válida" }))
   }),
   estado: z.enum(["PENDIENTE", "CONFIRMADA", "CANCELADA"]),
   precioPorNoche: z.number().min(0),
