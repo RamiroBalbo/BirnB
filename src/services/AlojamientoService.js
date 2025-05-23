@@ -1,11 +1,9 @@
 import { Alojamiento } from "../models/entidades/Alojamiento.js";
 import {
-  AlojamientoAlreadyExistsException,
-  AlojamientoNotFoundException,
   AlojamientoQueryParamsInvalidException,
 } from "../exceptions/AlojamientoException.js";
 import { CARACTERISTICAS_VALIDAS } from "../models/entidades/enums/Caracteristica.js";
-import { AlojamientoAtributosNoValidosException } from "../exceptions/AlojamientoException.js";
+import {ValidationException, NotFoundException, AlreadyExistsException} from "../exceptions/ErroresComunes.js"
 import { MONEDAS } from "../models/entidades/enums/Moneda.js";
 
 export class AlojamientoService {
@@ -16,13 +14,13 @@ export class AlojamientoService {
   async create(alojamientoData) {
     const errores = this.validarAlojamiento(alojamientoData);
     if (errores.length > 0) {
-      throw new AlojamientoAtributosNoValidosException(errores);
+      throw new ValidationException(errores);
     }
     const existe = await this.alojamientoRepositorio.findByName(
       alojamientoData.nombre
     );
     if (existe) {
-      throw new AlojamientoAlreadyExistsException(
+      throw new AlreadyExistsException(
         `Ya existe un alojamiento con el nombre ${alojamientoData.nombre}`
       );
     }
@@ -48,7 +46,7 @@ export class AlojamientoService {
   async findByName(name) {
     const alojamiento = await this.alojamientoRepositorio.findByName(name);
     if (!alojamiento) {
-      throw new AlojamientoNotFoundException(
+      throw new NotFoundException(
         `Alojamiento con id ${name} no encontrado`
       );
     }
@@ -82,7 +80,7 @@ export class AlojamientoService {
     );
 
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException(
+      throw new NotFoundException(
         "No se encontraron alojamientos en el rango de precio especificado"
       );
     }
@@ -113,7 +111,7 @@ export class AlojamientoService {
     );
 
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException(
+      throw new NotFoundException(
         "No se encontraron alojamientos con esa capacidad"
       );
     }
@@ -160,7 +158,7 @@ export class AlojamientoService {
     );
 
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException(
+      throw new NotFoundException(
         `No se encontraron alojamientos con las características: ${caracteristicasArray.join(
           ", "
         )}`
@@ -183,7 +181,7 @@ export class AlojamientoService {
   );
 
   if (result.items.length === 0) {
-    throw new AlojamientoNotFoundException("No se encontraron alojamientos");
+    throw new NotFoundException("No se encontraron alojamientos");
   }
 
   return {
@@ -212,7 +210,7 @@ export class AlojamientoService {
     );
     
     if (result.items.length === 0) {
-      throw new AlojamientoNotFoundException(
+      throw new NotFoundException(
         "No se encontraron alojamientos con los filtros especificados"
       );
     }

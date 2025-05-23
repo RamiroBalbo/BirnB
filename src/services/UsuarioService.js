@@ -1,7 +1,5 @@
 import { Usuario } from "../models/entidades/Usuario.js";
-import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js";
-import { UsuarioAlreadyExistsException } from "../exceptions/UsuarioExceptions.js";
-import { UsuarioAtributosNoValidosException } from "../exceptions/UsuarioExceptions.js";
+import { AlreadyExistsException, ValidationException, NotFoundException } from "../exceptions/ErroresComunes.js";
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -12,7 +10,7 @@ export class UsuarioService {
 
     const existe = await this.usuarioRepositorio.findEmail(usuarioData.email);
     if (existe) {
-        throw new UsuarioAlreadyExistsException(`Ya existe un usuario con el mail ${usuarioData.email}`);
+        throw new AlreadyExistsException(`Ya existe un usuario con el mail ${usuarioData.email}`);
     }
     const usuario = new Usuario(usuarioData);
     const usuarioCreado = await this.usuarioRepositorio.create(usuario);
@@ -34,7 +32,7 @@ export class UsuarioService {
   async delete(id) {
     const deleted = await this.usuarioRepositorio.delete(id);
     if (!deleted) {
-      throw new UsuarioNotFoundException(`Usuario con id ${id} no encontrado`);
+      throw new NotFoundException(`Usuario con id ${id} no encontrado`);
     }
     return deleted;
   }
@@ -50,7 +48,7 @@ export class UsuarioService {
 
   validarUsuario(usuarioData) {
     if(!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
-      throw new UsuarioAtributosNoValidosException("El email es obligatorio!! ")
+      throw new  ValidationException("Mail incompleto o incorrecto")
     }
   }
 }
