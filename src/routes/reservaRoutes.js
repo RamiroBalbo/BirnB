@@ -7,7 +7,7 @@ export default function registerReservaRoutes(app, getController) {
     )
 
     // Cancelación de una reserva antes de su fecha de inicio.
-    app.post("/reserva/:id/cancel", (req, res, next) =>
+    app.post("/reserva/:id/cancelacion", (req, res, next) =>
         getController(ReservaController).cancel(req, res, next)
     )
     // Es un post porque hay que instanciar una reserva
