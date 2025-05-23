@@ -1,8 +1,7 @@
 import { Notificacion } from "../models/entidades/Notificacion.js"
 import mongoose from "mongoose"
-import { NotFoundError, CreationError, AtributosNoValidosException, ConflictError} from "../exceptions/ErroresComunes.js" 
-import { NotificationAlreadyReadError, NotificationDoesNotBelongToUserError} from "../exceptions/NotificacionException.js"
-import { UsuarioNotFoundException } from "../exceptions/UsuarioExceptions.js"
+import { NotFoundException, CreationException, ValidationException, ConflictException, DoesNotBelongToUserException} 
+from "../exceptions/ErroresComunes.js" 
 
 export class NotificacionService {
     constructor(notificacionRepo) {
@@ -16,14 +15,14 @@ export class NotificacionService {
         const notificaciones = await this.notificacionRepo.findAllByFilter(filtro, page, limit)
 
         if(!notificaciones) {
-            throw new NotFoundError(`No se encontraron notificaciones con el filtro proporcionado`)
+            throw new NotFoundException(`No se encontraron notificaciones con el filtro proporcionado`)
         }
 
         if(notificaciones.some(n => !n.usuario)) {
-            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+            throw new NotFoundException(`No se encontro el usuario con ID ${userId}`)
         }
 
-        const total = await this.notificacionRepo.countAllByFilter(filtro) // <-- IMPORTANTE: Debería ser countAllByFilter(filtro) .
+        const total = await this.notificacionRepo.countAllByFilter(filtro) 
         const total_pages = Math.ceil(total / limit)
         const data = notificaciones.map(n => this.toDTO(n))
 
@@ -54,7 +53,7 @@ export class NotificacionService {
         const notificacion = await this.notificacionRepo.findById(notiId)
 
         if (!notificacion) {
-            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+            throw new NotFoundException(`Notificacion de ID ${notiId} no encontrada`)
         }
 
         return this.toDTO(notificacion)
@@ -67,10 +66,10 @@ export class NotificacionService {
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
         if(!notificacion) {
-            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+            throw new NotFoundException(`Notificacion de ID ${notiId} no encontrada`)
         }
         if(!notificacion.usuario) {
-            throw new UsuarioNotFoundException(`No se encontro el usuario con ID ${userId}`)
+            throw new NotFoundException(`No se encontro el usuario con ID ${userId}`)
         }
 
         return this.toDTO(notificacion)
@@ -83,15 +82,16 @@ export class NotificacionService {
         const notificacion = await this.notificacionRepo.findByUser(userId, notiId)
 
         if (!notificacion) {
-            throw new NotFoundError(`Notificacion de ID ${notiId} no encontrada`)
+            throw new NotFoundException(`Notificacion de ID ${notiId} no encontrada`)
         }
 
         if (notificacion.usuario.toString() !== userId) {
-            throw new NotificationDoesNotBelongToUserError()
+            throw new DoesNotBelongToUserException(`
+                Notificacion de ID ${notiId} no pertenece al usuario de ID ${userId}`)
         }
 
         if (notificacion.leida) {
-            throw new NotificationAlreadyReadError()
+            throw new ConflictException(`La Notificacion con ID ${notiId} ya fue marcada como leida`)
         }
 
         const instanciaDeNotificacion = new Notificacion(notificacion)
@@ -99,7 +99,7 @@ export class NotificacionService {
 
         const notiActualizada = await this.notificacionRepo.update(instanciaDeNotificacion)
         if (!notiActualizada) {
-            throw new ConflictError(`No se pudo actualizar la notificacion con ID ${notiId}`)
+            throw new ConflictException(`No se pudo actualizar la notificacion con ID ${notiId}`)
         }
 
         return this.toDTO(notiActualizada)
@@ -109,13 +109,13 @@ export class NotificacionService {
     async create(notificacionData) {
         const errores = this.validarNotificacion(notificacionData)
         if (errores.length > 0) {
-              throw new AtributosNoValidosException(errores);
+              throw new ValidationException(errores);
         }
 
         const nuevaNoti = new Notificacion(notificacionData.mensaje, notificacionData.usuario)
         const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
 
-        if(!notiGuardada) throw new CreationError(`No se ha podido crear la notificacion`)
+        if(!notiGuardada) throw new CreationException(`No se ha podido crear la notificacion`)
         
         return this.toDTO(notiGuardada)
     }
@@ -150,6 +150,6 @@ export class NotificacionService {
 
 function validarObjectId(id, nombreCampo) {
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    throw new AtributosNoValidosException(`El ID de ${nombreCampo} no es válido`)
+    throw new ValidationException(`El ID de ${nombreCampo} no es válido`)
   }
 }

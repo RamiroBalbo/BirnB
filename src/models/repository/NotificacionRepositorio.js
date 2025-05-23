@@ -1,5 +1,4 @@
 import { NotificacionModel } from "../dbModels/NotificacionModel.js"
-
 export class NotificacionRepositorio {
     constructor() {
         this.model = NotificacionModel
@@ -52,12 +51,9 @@ export class NotificacionRepositorio {
                 { new: true, lean: true }
             )
 
-        if (actualizada) {
             return actualizada
                 .populate('usuario')
-        } else {
-            throw new Error("No se pudo actualizar notificacion")
-        }
+                .lean()
     }
 
 }
