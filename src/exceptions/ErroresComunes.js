@@ -17,6 +17,11 @@ export class DoesNotBelongToUserException extends AppError {
     super(message, 403)
   }
 }
+export class AlreadyReadError extends AppError{
+   constructor(notiId) {
+        super(`Notification with ID ${notiId} has already been read`, )
+    }
+}
 
 export class CreationException extends AppError {
   constructor(message = 'El recurso no se ha podido crear') {

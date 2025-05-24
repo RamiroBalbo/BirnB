@@ -1,8 +1,6 @@
 import { NotificacionService } from "../../../services/NotificacionService.js"
-import { NotFoundError, AtributosNoValidosException, CreationError, ConflictError } from "../../../exceptions/ErroresComunes.js"
-import { NotificationAlreadyReadError, NotificationDoesNotBelongToUserError } from "../../../exceptions/NotificacionException.js"
-import { UsuarioNotFoundException } from "../../../exceptions/UsuarioExceptions.js"
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { NotFoundException, ValidationException , CreationException , ConflictException ,DoesNotBelongToUserException } from "../../../exceptions/ErroresComunes.js"
+import { beforeEach, describe, expect, it, jest ,test } from '@jest/globals';
 
 
 describe("Testeo de la capa de SERVICE - Notificacion", () => {
@@ -44,12 +42,12 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
     })
 
     test("lanza error si el userId es inválido", async () => {
-      await expect(service.findByUserWithFiltro("")).rejects.toThrow(AtributosNoValidosException)
+      await expect(service.findByUserWithFiltro("")).rejects.toThrow(ValidationException)
     })
 
     test("lanza error si alguna notificación no tiene usuario", async () => {
       mockRepo.findAllByFilter.mockResolvedValue([{ ...mockNotificacion, usuario: null }])
-      await expect(service.findByUserWithFiltro("507f1f77bcf86cd799433456")).rejects.toThrow(UsuarioNotFoundException)
+      await expect(service.findByUserWithFiltro("507f1f77bcf86cd799433456")).rejects.toThrow(NotFoundException)
     })
   })
 
@@ -62,11 +60,11 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
 
     test("lanza error si no se encuentra la notificación", async () => {
       mockRepo.findById.mockResolvedValue(null)
-      await expect(service.findById("507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundError)
+      await expect(service.findById("507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundException)
     })
 
     test("lanza error si el id es inválido", async () => {
-      await expect(service.findById("")).rejects.toThrow(AtributosNoValidosException)
+      await expect(service.findById("")).rejects.toThrow(ValidationException)
     })
   })
 
@@ -84,19 +82,19 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
       const noti = { ...mockNotificacion, leida: true }
       mockRepo.findByUser.mockResolvedValue(noti)
 
-      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotificationAlreadyReadError)
+      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(ConflictException)
     })
 
     test("lanza error si no pertenece al usuario", async () => {
       const noti = { ...mockNotificacion, usuario: "otroUser" }
       mockRepo.findByUser.mockResolvedValue(noti)
 
-      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotificationDoesNotBelongToUserError)
+      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(DoesNotBelongToUserException)
     })
 
     test("lanza error si no se encuentra", async () => {
       mockRepo.findByUser.mockResolvedValue(null)
-      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundError)
+      await expect(service.marcarNotificacionComoLeida("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundException)
     })
   })
 
@@ -110,12 +108,12 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
     })
 
     test("lanza error si faltan datos", async () => {
-      await expect(service.create({ mensaje: "", usuario: "" })).rejects.toThrow(AtributosNoValidosException)
+      await expect(service.create({ mensaje: "", usuario: "" })).rejects.toThrow(ValidationException)
     })
 
     test("lanza error si no se puede guardar", async () => {
       mockRepo.save.mockResolvedValue(null)
-      await expect(service.create({ mensaje: "Hola", usuario: "507f1f77bcf86cd799433456" })).rejects.toThrow(CreationError)
+      await expect(service.create({ mensaje: "Hola", usuario: "507f1f77bcf86cd799433456" })).rejects.toThrow(CreationException)
     })
   })
 
@@ -128,12 +126,12 @@ describe("Testeo de la capa de SERVICE - Notificacion", () => {
 
     test("lanza error si la notificación no existe", async () => {
       mockRepo.findByUser.mockResolvedValue(null)
-      await expect(service.findByUser("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundError)
+      await expect(service.findByUser("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundException)
     })
 
     test("lanza error si el usuario no está en la notificación", async () => {
       mockRepo.findByUser.mockResolvedValue({ ...mockNotificacion, usuario: null })
-      await expect(service.findByUser("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(UsuarioNotFoundException)
+      await expect(service.findByUser("507f1f77bcf86cd799433456", "507f1f77bcf86cd799439011")).rejects.toThrow(NotFoundException)
     })
   })
 })
