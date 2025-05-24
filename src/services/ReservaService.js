@@ -111,17 +111,14 @@ export class ReservaService {
       throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
     }
 
-    const reservaPlano = await this.reservaRepository.findById(idReserva);
+    const reserva = await this.reservaRepository.findById(idReserva);
 
-    if (!reservaPlano) {
+    if (!reserva) {
       throw new NotFoundException(
         `Reserva no encontrada: ${JSON.stringify(reserva)}`
       );
     }
-
-    //TODO no se debe instanciar una reserva
-    const reserva = new Reserva(reservaPlano);
-
+    
     const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
 
     const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);

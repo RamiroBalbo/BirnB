@@ -39,47 +39,52 @@ describe('ReservaService - update method', () => {
   });
 
   it('Debería cambiar el estado de la reserva a CANCELADA y guardar notificación', async () => {
-    const fechaFutura = new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString()
+  const fechaFutura = new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString()
 
-    const mockReserva = {
-      rangoFechas: { fechaInicio: fechaFutura },
-      estado: 'PENDIENTE',
-      _actualizarEstado: jest.fn(),
-        huespedReservador: {
-        nombre: 'Juan Pérez',
-        email: 'juan@example.com',
-        tipo: 'HUESPED',
-      },
-    }
-  
+  const mockReserva = {
+    rangoFechas: { fechaInicio: fechaFutura },
+    estado: 'PENDIENTE',
+    _actualizarEstado: function (nuevoEstado) {
+      this.estado = nuevoEstado
+    },
+    huespedReservador: {
+      nombre: 'Juan Pérez',
+      email: 'juan@example.com',
+      tipo: 'HUESPED',
+    },
+  }
 
-    mockReservaRepository.findById.mockResolvedValue(mockReserva)
-    mockReservaRepository.saveUpdate = jest.fn().mockResolvedValue(mockReserva)
-    mockNotificacionRepository.save = jest.fn();
+  // Mockear como spy para que no pierda la implementación
+  jest.spyOn(mockReserva, '_actualizarEstado');
 
-    factoryNotificacion.cancelarReserva = jest.fn().mockReturnValue({ id: 'notif-123' })
+  mockReservaRepository.findById.mockResolvedValue(mockReserva)
+  mockReservaRepository.saveUpdate = jest.fn().mockResolvedValue(mockReserva)
+  mockNotificacionRepository.save = jest.fn()
 
-    const cambioEstadoReserva = {
-      fecha: new Date(),
-      estado: 'CANCELADA',
-      motivo: '',
-      usuario: {
-        nombre: 'Juan Pérez',
-        email: 'juan@example.com',
-        tipo: 'HUESPED',
-      },
-    }
+  factoryNotificacion.cancelarReserva = jest.fn().mockReturnValue({ id: 'notif-123' })
 
-    const result = await reservaService.post('id-valido', cambioEstadoReserva)
-    
+  const cambioEstadoReserva = {
+    fecha: new Date(),
+    estado: 'CANCELADA',
+    motivo: '',
+    usuario: {
+      nombre: 'Juan Pérez',
+      email: 'juan@example.com',
+      tipo: 'HUESPED',
+    },
+  }
+
+  const result = await reservaService.post('id-valido', cambioEstadoReserva)
+
   expect(factoryNotificacion.cancelarReserva).toHaveBeenCalled()
-    expect(mockNotificacionRepository.save).toHaveBeenCalled()
-   expect(mockReservaRepository.saveUpdate).toHaveBeenCalledWith(
-  expect.objectContaining({
-    estado: 'CANCELADA'
-  }))
- expect(result).toBeDefined()
-  })
+  expect(mockNotificacionRepository.save).toHaveBeenCalled()
+  expect(mockReservaRepository.saveUpdate).toHaveBeenCalledWith(
+    expect.objectContaining({
+      estado: 'CANCELADA'
+    })
+  )
+  expect(result).toBeDefined()
+})
 
 
 })
