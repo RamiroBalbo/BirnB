@@ -9,7 +9,7 @@ import { EstadoReserva } from "../models/entidades/enums/EstadoReserva.js";
 import { Alojamiento } from "../models/entidades/Alojamiento.js";
 import { sePuedeCancelar } from "../utils/sePuedeCancelar.js";
 import { parseZodIssues} from "../utils/parseZodIssues.js"
-import {NotFoundException , ConflictException, ValidationException} from "../exceptions/ErroresComunes.js"
+import {NotFoundException , ConflictException, ValidationException, CreationException} from "../exceptions/ErroresComunes.js"
 
 export class ReservaService {
   constructor(
@@ -71,7 +71,7 @@ export class ReservaService {
     );
     if (!huespedReservador) {
       throw new NotFoundException(
-        `el Email ${idhuespedReservador} no se encuentra registrado`
+        `El Email ${idhuespedReservador} no se encuentra registrado`
       );
     }
 
@@ -87,7 +87,7 @@ export class ReservaService {
 
     const nuevaReserva = await this.reservaRepository.save(ReservaEntidad);
     if (!nuevaReserva) {
-      throw new ConflictException("No se pudo crear la reserva"); 
+      throw new CreationException("No se pudo crear la reserva"); 
     }
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva);

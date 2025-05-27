@@ -1,5 +1,0 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-
-exports[`Testeo de la capa de DOMINIO - Notificacion deberia tirar un error al querer leer una notificacion que ya fue marcada como leida previamente 1`] = `"Notification with ID undefined has already been read"`;
-
-exports[`Testeo de la capa de Dominio - Notificacion deberia tirar un error al querer leer una notificacion que ya fue marcada como leida previamente 1`] = `"Notification with ID undefined has already been read"`;
