@@ -31,9 +31,10 @@ describe('Testeo de la capa de DOMINIO - Notificacion', () => {
         const mensaje = 'Test message'
         const usuario = {nombre: "UsuarioPrueba", email: "usuarioPrueba@gmail.com", tipo: 'HUESPED'}
         const notificacion = new Notificacion(mensaje, usuario)
+        notificacion.id = 5
 
         notificacion.marcarComoLeida()
 
-        expect(() => notificacion.marcarComoLeida()).toThrowErrorMatchingSnapshot()
+        expect(() => notificacion.marcarComoLeida()).toThrow(`La Notificacion con ID 5 ya fue marcada como leida`)
     })
 })

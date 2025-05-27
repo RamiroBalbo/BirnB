@@ -43,4 +43,8 @@ export class UsuarioMongoRepository {
         return usuario;
     }
 
+    async findById(id) {
+        const usuario = await this.model.findById(id).lean()
+        return usuario
+    }
 }

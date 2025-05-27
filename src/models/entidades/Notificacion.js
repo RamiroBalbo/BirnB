@@ -19,7 +19,7 @@ export class Notificacion {
 
     marcarComoLeida() {
         if(this.leida) {
-            throw new ConflictException(`La Notificacion con ID ${id} ya fue marcada como leida`)
+            throw new ConflictException(`La Notificacion con ID ${this.id} ya fue marcada como leida`)
         }
 
         this.leida = true
