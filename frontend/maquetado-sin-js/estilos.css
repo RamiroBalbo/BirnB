@@ -165,6 +165,33 @@ body {
   background-color: red;
 }
 
+.alohamiento-container-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+}
+
+.carousel-container {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background-color: var(--gris-oscuro);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+
 .cards {
   display: flex;
   flex-wrap: wrap;
@@ -208,3 +235,4 @@ body {
   object-fit: cover;
   border-radius: 12px;
 }
+
