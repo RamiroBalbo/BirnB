@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: var(--gris);
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--rojo);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.header__logo img {
+  height: 32px;
+}
+
+
+.header__user a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: var(--gris-oscuro);
+  font-weight: 500;
+}
