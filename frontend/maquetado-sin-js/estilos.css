@@ -19,6 +19,21 @@ body {
     margin: 0;
 }
 
+section {
+  padding: 0 50px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -165,7 +180,7 @@ body {
   background-color: red;
 }
 
-.alohamiento-container-header {
+.alojamiento-container-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -236,3 +251,24 @@ body {
   border-radius: 12px;
 }
 
+footer {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  background-color: lightblue;
+  color: var(--blanco);
+  gap: 200px;
+}
+
+.footer-content div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--gris-oscuro);
+  color: var(--blanco);
+}
