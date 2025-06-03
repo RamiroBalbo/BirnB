@@ -1,9 +1,10 @@
 import './header.css'
+import logo from '../assets/logo.png'
 
 export const Header = () => (
     <header className="header">
       <a href="/" className="header__logo">
-        <img src="https://www.airbnb.com.ar/favicon.ico" alt="Logo de Birbnb" />
+        <img src= {logo} alt="Logo de Birbnb" />
         <span>Birbnb</span>
       </a>
       <aside className="header__user">
