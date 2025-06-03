@@ -3,9 +3,10 @@
     --blanco: #f4f4f4;
     --gris: #ffffff5b;
     --gris-oscuro: #333;
-    --border-color: 3px solid #EBEBEB;
+    --border-color: 10px solid #EBEBEB;
     --primary-background-color: #FFFFFF;
     --secondary-background-color: #F7F7F7;
+    --button-background-color: #EBEBEB;
 
     --gradiente: linear-gradient(90deg, #833ab4 0%,#fd1d1d 50%,#fcb045 100%);
     --sombra: 0 1px 2px 0 #0000001a;
@@ -74,7 +75,7 @@ a {
 
 
 .hero {
-  color: var(--gris);
+  background-color: var(--secondary-background-color);
   text-align: center;
   padding: 80px 20px;
 }
@@ -156,8 +157,7 @@ a {
 
 /* Hero background y contenido */
 .hero {
-  background: url('https://source.unsplash.com/1600x600/?travel') center/cover no-repeat;
-  color: var(--blanco);
+  color: var(--secondary-background-color);
   text-align: center;
   padding: 80px 20px;
 }
@@ -178,6 +178,12 @@ a {
 .hero p {
   margin-bottom: 20px;
   font-size: 1em;
+}
+
+.alojamiento-containers {
+  background-color: var(--primary-background-color);
+  padding-bottom: 20px;
+  padding-top: 20px;
 }
 
 .alojamiento-container-header {
@@ -202,6 +208,8 @@ a {
   width: 25px;
   height: 25px;
   cursor: pointer;
+  background-color: var(--button-background-color);
+  border: var(--border-color);
   border-radius: 50%;
 }
 
@@ -215,7 +223,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 300px;
+  width: 250px;
+  height: 250px;
   border-radius: 12px;
 }
 
@@ -233,7 +242,7 @@ a {
 
 .card-content p {
   font-size: 0.9em;
-  color: var(--gris);
+  color: gray;
 }
 
 .alojamiento-img {
