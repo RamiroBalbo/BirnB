@@ -116,11 +116,13 @@ width: 120px;
 .titulo-reserva {
   font-size: 1.5rem; 
   font-weight: 600; 
+  display: flex;
   color: #2c3e50; 
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid #ccc; 
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  justify-content: space-between;
 }
 
 .user-menu {
@@ -208,7 +210,38 @@ width: 120px;
 
 
 
+.boton {
+  padding: 10px 20px;
+  border-radius: 999px;          
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  background-color:#ececec; 
+  color: black;
+  border: 2px solid gray;       
+}
+.leidos {
 
+  border-color: white;
+}
+
+.leidos:hover {
+  border-color: black;
+
+}
+
+.no-leidos {
+border-color: white;
+}
+
+.no-leidos:hover {
+   border-color: black;
+ 
+}
+
+.botones-noti {
+  display: flex;
+  gap: 10px;
+}
 
 
 
