@@ -131,16 +131,16 @@ export class AlojamientoController {
         filters.caracteristicas = { $all: caracteristicasArray };
       }
       
-      if (ciudad || pais) {
-        filters.$or = [];
-        if (ciudad) {
-          filters.$or.push({ "direccion.ciudad.nombre": ciudad });
-        }
-        if (pais) {
-          filters.$or.push({ "direccion.ciudad.pais.nombre": pais });
-        }
+      if (ciudad && pais) {
+        filters.$and = [];
+          filters.$and.push({ "direccion.ciudad.nombre": ciudad });
+          filters.$and.push({ "direccion.ciudad.pais.nombre": pais });
+      } else if (ciudad) {
+        filters["direccion.ciudad.nombre"] = ciudad;
+      } else if (pais) {
+        filters["direccion.ciudad.pais.nombre"] = pais;
       }
-      
+    
       const result = await this.alojamientoService.findByMultipleFilters(
         filters,
         parseInt(page),

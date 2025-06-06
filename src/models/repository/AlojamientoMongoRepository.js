@@ -135,7 +135,7 @@ export class AlojamientoMongoRepository {
     const skip = (page - 1) * limit;
 
     const totalItems = await this.model.countDocuments({
-      $or: [
+      $and: [
         { "direccion.ciudad.nombre": ciudad },
         { "direccion.ciudad.pais.nombre": pais },
       ],
@@ -145,7 +145,7 @@ export class AlojamientoMongoRepository {
 
     const items = await this.model
       .find({
-        $or: [
+        $and: [
           { "direccion.ciudad.nombre": ciudad },
           { "direccion.ciudad.pais.nombre": pais },
         ],
