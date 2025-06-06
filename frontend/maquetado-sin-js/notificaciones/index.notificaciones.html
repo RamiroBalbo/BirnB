@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notificaciones</title>
+    <link rel="stylesheet" href="notificaciones.css" />
+  </head>
+  <body>
+    <div class="nav-container">
+    <nav>
+      <a href="../index.html">
+      <button> 
+        <img class="logo" src="../logo-provisorio.png" alt="Logo de Birbnb" />
+      </button>
+    </a>
+      <div class="user-menu">
+  <button id="toggle-menu">
+    <span class="user-icon">M</span>
+  </button>
+  <div id="dropdown" class="dropdown hidden">
+    <ul>
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="#index.notificaciones.html">Notificaciones</a></li>
+      <li><a href="../index.historial-de-reservas.html">Mis reservas</a></li>
+      <li><a href="#">Perfil</a></li>
+      <hr>
+      <li><a href="#">Cerrar sesión</a></li>
+    </ul>
+  </div>
+</div>
+    </nav>
+    </div>
+    <div class="conteiner">
+      <div class="contenedor-historial-reserva">
+        <div class="titulo-reserva">
+            <span>Mis Notificaciones</span>
+            <div class = "botones-noti">
+                 <button class="boton leidos">Leidas</button>
+           <button class="boton no-leidos">No leidas</button>
+            </div>
+        
+        
+        </div>
+
+        <div class="reserva-card">
+          <div class="reserva-header">
+            <span class="reserva-fecha">2023-01-13</span>
+          </div>
+          <div class="reserva-body">
+            <p><strong>Notificacion:</strong>683e566d7173fcfd091f8555</p>
+            <ul class="reserva-lista">
+              <li><strong>Mensaje:</strong> ❌ Reserva cancelada por el huésped</li>
+              <li><strong>Huesped:</strong> Valentin Cabanas</li>
+              <li><strong>Estado:</strong> No leída</li>
+            </ul>
+            <div class="reserva-footer">
+              <button class="reserva-boton">Marcar como leída</button>
+            </div>
+          </div>
+        </div>
+        <div class="reserva-card">
+          <div class="reserva-header">
+            <span class="reserva-fecha">2023-01-13</span>
+          </div>
+          <div class="reserva-body">
+            <p><strong>Notificacion:</strong>683e566d7173fcfd091f8555</p>
+            <ul class="reserva-lista">
+              <li><strong>Mensaje:</strong> ❌ Reserva cancelada por el huésped</li>
+              <li><strong>Huesped:</strong> Valentin Cabanas</li>
+              <li><strong>Estado:</strong> No leída</li>
+            </ul>
+            <div class="reserva-footer">
+              <button class="reserva-boton">Marcar como leída</button>
+            </div>
+          </div>
+        </div>
+        <div class="reserva-card">
+          <div class="reserva-header">
+            <span class="reserva-fecha">2024-01-12</span>
+          </div>
+          <div class="reserva-body">
+            <p><strong>Notificacion:</strong>683e566d7173fcfd091f8555</p>
+            <ul class="reserva-lista">
+              <li><strong>Mensaje:</strong> ❌ Reserva cancelada por el huésped</li>
+              <li><strong>Huesped:</strong> Valentin Cabanas</li>
+              <li><strong>Estado:</strong> No leída</li>
+            </ul>
+            <div class="reserva-footer">
+              <button class="reserva-boton">Marcar como leída</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+  const toggleBtn = document.getElementById('toggle-menu');
+  const dropdown = document.getElementById('dropdown');
+
+  toggleBtn.addEventListener('click', () => {
+    dropdown.classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (!toggleBtn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
+</html>
