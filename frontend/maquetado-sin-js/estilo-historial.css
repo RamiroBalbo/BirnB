@@ -140,9 +140,6 @@ width: 120px;
   align-items: center;
   gap: 8px;
   cursor: pointer;
- 
- 
-
 }
 
 .user-icon {
@@ -246,3 +243,12 @@ opcional si quiero el historial reserva  con iconos mas grandes
   font-size: 1rem;
 }
 
+#toggle-menu {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
