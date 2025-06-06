@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import { ValidationException } from "../exceptions/ErroresComunes"
+import { ValidationException } from "../exceptions/ErroresComunes.js"
 
 export function validarObjectId(id, nombreCampo) {
   if (!mongoose.Types.ObjectId.isValid(id)) {
