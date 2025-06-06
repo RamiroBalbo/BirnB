@@ -12,16 +12,18 @@
 nav{
   display: flex;
   border: 2px solid #e2e8f0; 
-  padding: 5px;
+  height: 68px;
   background-color: #ececec;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   justify-content: space-between;
-  align-items: center;
   
 
 }
+.nav-container{
+  height: 60px;
 
+}
 .nav-reserva-lista {
   display: flex;
   justify-content: space-between;
@@ -91,41 +93,156 @@ nav{
 }
 
 .reserva-boton:hover {
-  background-color: #2b6cb0;
+  background-color: #3182ce;
 }
 .logo{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    
-    width: 50px;
-    height: 50px;
+    width: 120px;
+    height: 60px;
     background-color: #eeeeee;
-    padding-left: 0px;
-    padding-top: 0px;
-    padding-right: 0px;
-    padding-bottom: 0px;
-    margin-left: 30px;
+     margin-top:5px;
 
     
 }
 .boton-usuario{
 width: 120px;
     height: 100px;
-   margin-right: 30px;
+ 
     padding-left: 0px;
     padding-top: 0px;
     padding-right: 0px;
     padding-bottom: 0px;
 }
 .titulo-reserva {
-  font-size: 1.5rem; /* Tamaño más grande */
-  font-weight: 600; /* Letra seminegrita */
-  color: #2c3e50; /* Color más oscuro y elegante */
+  font-size: 1.5rem; 
+  font-weight: 600; 
+  color: #2c3e50; 
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #ccc; /* Línea sutil debajo */
+  border-bottom: 2px solid #ccc; 
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 60px;
+}
 
+#toggle-menu {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+ 
+ 
+
+}
+
+.user-icon {
+  background:#3182ce;
+  color: white;
+  border-radius: 50%;
+   width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.menu-icon {
+  font-size: 18px;
+}
+
+.dropdown {
+  position: absolute;
+  right: 40px;
+  top: 60px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+  width: 250px;
+  z-index: 100;
+  padding: 12px 0;
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown li {
+  padding: 10px 20px;
+}
+
+.dropdown a {
+  text-decoration: none;
+  color: #333;
+  display: block;
+}
+
+.dropdown a:hover {
+  background-color: #f7f7f7;
+}
+
+.dropdown hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+
+.hidden {
+  display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+opcional si quiero el historial reserva  con iconos mas grandes
+*/
+
+.titulo-reserva {
+  font-size: 2rem;
+}
+.reserva-card {
+  font-size: 1.1rem;
+  padding: 20px;
+}
+
+.reserva-body {
+  padding: 24px;
+}
+
+.reserva-footer {
+  margin-top: 24px;
+}
+
+.reserva-boton {
+  padding: 10px 20px;
+  font-size: 1rem;
+}
 
