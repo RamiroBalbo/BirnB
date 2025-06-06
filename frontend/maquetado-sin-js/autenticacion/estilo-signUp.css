@@ -1,3 +1,23 @@
+:root {
+    --rojo: #FF385C;
+    --blanco: #f4f4f4;
+    --gris: #ffffff5b;
+    --gris-oscuro: #333;
+    --border-color: 3px solid #EBEBEB;
+    --primary-background-color: #FFFFFF;
+    --secondary-background-color: #F7F7F7;
+    --button-background-color: #EBEBEB;
+    --gradienteBanner: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+
+    --gradiente: linear-gradient(90deg, #833ab4 0%,#fd1d1d 50%,#fcb045 100%);
+    --sombra: 0 1px 2px 0 #0000001a;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -7,6 +27,34 @@ body {
   align-items: center;
   height: 100vh;
   margin: 0;
+}
+
+.header {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000; 
+}
+
+.header_logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none; 
+  color: var(--gradienteBanner);
+  background: linear-gradient(90deg, #003973 0%, #005f99 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.header_logo img {
+  height: 42px;
+  width: 42px;
 }
 
 .container {
