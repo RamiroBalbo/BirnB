@@ -1,0 +1,133 @@
+
+.conteiner {
+  width: 1200px;
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: var(--borde-grueso);
+  height: 68px;
+  background-color: #ececec;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.nav-reserva-lista {
+  display: flex;
+  gap: 1rem;
+}
+
+.logo {
+  width: 120px;
+  height: 60px;
+  background-color: #eeeeee;
+}
+
+.boton-usuario {
+  width: 120px;
+  height: 100px;
+}
+
+.titulo-reserva {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 120px 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #ccc;
+}
+
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 60px;
+}
+
+#toggle-menu {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.user-icon {
+  background: var(--azul);
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.dropdown {
+  position: absolute;
+  right: 40px;
+  top: 60px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 250px;
+  z-index: 100;
+  padding: 12px 0;
+}
+
+.dropdown li {
+  padding: 10px 20px;
+}
+
+.dropdown a:hover {
+  background-color: var(--background-secundario);
+}
+
+.dropdown hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+.hidden {
+  display: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: var(--background-secundario);
+  border-bottom: var(--borde-grueso);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--azul);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.header__logo img {
+  height: 32px;
+}
+
+.header__user a {
+  margin-left: 1rem;
+  color: var(--gris-oscuro);
+  font-weight: 500;
+}
