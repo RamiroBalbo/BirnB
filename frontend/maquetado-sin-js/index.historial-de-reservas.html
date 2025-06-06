@@ -7,13 +7,26 @@
     <link rel="stylesheet" href="estilo-historial.css" />
   </head>
   <body>
+    <div class="nav-container">
     <nav>
-    
-      <img class="logo" src="https://www.airbnb.com.ar/favicon.ico" alt="Logo de la reserva" />
-
-      <button class="boton-usuario">aca podriamos poner un boton del usuario que tenga un menu desplegable que tenga mis reservas, notificaciones , cerra sesion , por ejemplo</button>
+      <img class="logo" src="logo-provisorio.png" alt="Logo" />
+      <div class="user-menu">
+  <button id="toggle-menu">
+    <span class="user-icon">M</span>
+  </button>
+  <div id="dropdown" class="dropdown hidden">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="#">Notificaciones</a></li>
+      <li><a href="index.historial-de-reservas.html">Mis reservas</a></li>
+      <li><a href="#">Perfil</a></li>
+      <hr>
+      <li><a href="#">Cerrar sesión</a></li>
+    </ul>
+  </div>
+</div>
     </nav>
-
+    </div>
     <div class="conteiner">
       <div class="contenedor-historial-reserva">
         <div class="titulo-reserva">
@@ -42,4 +55,17 @@
       </div>
     </div>
   </body>
+  <script>
+  const toggleBtn = document.getElementById('toggle-menu');
+  const dropdown = document.getElementById('dropdown');
+
+  toggleBtn.addEventListener('click', () => {
+    dropdown.classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (!toggleBtn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
 </html>
