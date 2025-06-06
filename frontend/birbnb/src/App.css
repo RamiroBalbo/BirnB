@@ -1,121 +1,41 @@
 :root {
-    --rojo: #FF385C;
-    --blanco: #f4f4f4;
-    --gris: #ffffff5b;
-    --gris-oscuro: #333;
+  --azul: #3182ce;
+  --blanco: #f4f4f4;
+  --gris: #ffffff5b;
+  --gris-oscuro: #333;
+  --bordes: 1px solid #e2e8f0;
+  --borde-grueso: 2px solid #e2e8f0;
+  --background-principal: #ffffff;
+  --background-secundario: #f7f7f7;
+  --background-boton: #ebebeb;
+  --gradiente: linear-gradient(90deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+  --sombra: 0 1px 2px 0 #0000001a;
+  --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-    --gradiente: linear-gradient(90deg, #833ab4 0%,#fd1d1d 50%,#fcb045 100%);
-    --sombra: 0 1px 2px 0 #0000001a;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Circular', 'Helvetica Neue', sans-serif;
-    margin: 0;
+  font-family: var(--fuente-principal);
+  background-color: var(--background-principal);
 }
 
-.hero {
-  color: var(--gris);
-  text-align: center;
-  padding: 80px 20px;
-}
-
-.hero-content {
-  background-color: rgba(0, 0, 0, 0.4);
-  border-radius: 10px;
-  padding: 30px;
-  display: inline-block;
-}
-
-
-.hero h1 {
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  margin-bottom: 20px;
-  font-size: 1em;
-}
-
-.search-bar {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ddd;
-  border-radius: 40px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  padding: 5px 10px;
-  background-color: white;
-  max-width: 800px;
-  margin: 20px auto;
-  overflow: hidden;
-}
-
-.search-section {
-  flex: 1;
-  border: none;
-  padding: 10px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.search-section .label {
-  font-size: 0.7em;
-  color: black;
-  font-weight: bold;
-}
-
-.search-section .placeholder {
-  font-size: 0.9em;
-  color: var(--gris-oscuro);
-}
-
-.divider {
-  width: 1px;
-  height: 30px;
-  background-color: var(--gris-oscuro);
-}
-
-.search-button {
-  background-color: var(--rojo);
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+a {
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
-  flex-shrink: 0;
-  margin-left: 10px;
 }
 
-.search-button svg {
-  fill: var(--blanco);
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Hero background y contenido */
-.hero {
-  background: url('https://source.unsplash.com/1600x600/?travel') center/cover no-repeat;
-  color: var(--blanco);
-  text-align: center;
-  padding: 80px 20px;
-}
-
-.hero-content {
-  background-color: var(--gris-oscuro);
-  border-radius: 10px;
-  padding: 30px;
-  display: inline-block;
-  max-width: 90%;
-}
-
-.hero h1 {
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  margin-bottom: 20px;
-  font-size: 1em;
+section {
+  padding: 0 50px;
 }
