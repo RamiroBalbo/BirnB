@@ -33,7 +33,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
     };
 
     fetchAlojamientos();
-  }, []);
+  }, [ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit]);
 
   if (loading) return <div>Cargando alojamientos...</div>;
   if (error) return <div>Error: {error}</div>;
