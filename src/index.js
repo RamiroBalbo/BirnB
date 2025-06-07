@@ -1,7 +1,9 @@
+
 import dotenv from "dotenv";
 import swaggerUi from "swagger-ui-express";
 import apiDocs from './docs/api-docs.json' with { type: 'json' };
 dotenv.config();
+
 
 import express from "express";
 import { Server } from "./server/server.js";
@@ -18,38 +20,54 @@ import { NotificacionController } from "./controllers/NotificacionController.js"
 import { UsuarioMongoRepository } from "./models/repository/UsuarioMongoRepositorio.js"
 import { UsuarioService } from "./services/UsuarioService.js"
 import { UsuarioController } from "./controllers/UsuarioController.js";
+import cors from "cors";
+
 
 const app = express();
 const port = process.env.PORT || 3000;
 const server = new Server(app, port);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(apiDocs));
+app.use(cors({
+   origin: '*', // Permite todas las solicitudes de origen cruzado
+   methods: '*', // Métodos permitidos
+   allowedHeaders: '*' // Encabezados permitidos
+})); // Si usas Express
+
 
 MongoDBConnection.connect();
 
+
 // Configuración de dependencias
+
 
 const alojamientoRepository = new AlojamientoMongoRepository();
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
+
 
 const notificacionRepositorio = new NotificacionRepositorio();
 const notificacionService = new NotificacionService(notificacionRepositorio);
 const notificacionController = new NotificacionController(notificacionService);
 
 
+
+
 const usuarioRepository = new UsuarioMongoRepository();
 const usuarioService = new UsuarioService(usuarioRepository);
 const usuarioController = new UsuarioController(usuarioService)
 
+
 const reservaMongoRepository = new ReservaMongoRepository();
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,usuarioRepository,notificacionRepositorio);
 const reservaController = new ReservaController(reservaService);
+
 
 // Registro de controladores en el servidor
 server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
 server.setController(UsuarioController, usuarioController);
+
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();

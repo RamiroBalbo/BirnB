@@ -1,21 +1,21 @@
-
-
-const AlojamientoCard = () => (
-    <div className="alojamiento-card">
-        <div className="alojamiento-img">
-            <img
-                src="https://a0.muscache.com/im/pictures/miso/Hosting-1196608995731661674/original/180e2358-2883-4f81-940c-11f941200e68.jpeg?im_w=1200"
-                alt=""
-            />
-        </div>
-        <div className="card-content">
-            <h4>Propiedad del Momo</h4>
-            <p>
-                <span className="Precio">100</span>{" "}
-                <span className="Moneda">USD</span> Precio por noche
-            </p>
-        </div>
+const AlojamientoCard = ({
+  nombre,
+  precioPorNoche,
+  cantHuespedesMax,
+  fotos,
+}) => (
+  <div className="alojamiento-card">
+    <div className="card-content">
+      <h4>{nombre}</h4>
+      <img
+        src={fotos}
+        alt={'Imagen de ' + nombre}
+        className="alojamiento-image"
+      />
+      <p>Precio por noche: ${precioPorNoche}</p>
+      <p>Huéspedes máximos: {cantHuespedesMax}</p>
     </div>
-)
+  </div>
+);
 
-export default AlojamientoCard
+export default AlojamientoCard;
