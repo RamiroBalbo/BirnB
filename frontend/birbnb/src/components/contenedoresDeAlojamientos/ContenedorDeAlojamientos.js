@@ -2,6 +2,8 @@ import AlojamientoCard from './AlojamientoCard';
 import ContenedorHeader from './ContenedorHeader';
 import React, { useEffect, useState } from 'react';
 import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
+import stylesheet from './ContenedorDeAlojamientos.css';
+import { set } from 'mongoose';
 
 const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit }) => {
   const [alojamientos, setAlojamientos] = useState([]);
@@ -11,7 +13,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
   useEffect(() => {
     const fetchAlojamientos = async () => {
       try {
-        setLoading(true);
+        await new Promise((resolve) => {setTimeout(resolve, 3000)});
         const filters = {
           pais: pais,
           ciudad: ciudad,
@@ -35,16 +37,28 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
     fetchAlojamientos();
   }, [ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit]);
 
-  if (loading) return <div>Cargando alojamientos...</div>;
   if (error) return <div>Error: {error}</div>;
 
   return (
     <>
       <ContenedorHeader ciudad={ciudad} pais={pais} />
       <div className="cards">
-        {alojamientos.map((alojamiento) => (
-          <AlojamientoCard key={alojamiento._id} {...alojamiento} />
-        ))}
+        {loading ? (
+          // Skeleton simple
+          [1, 2, 3, 4].map((item) => (
+            <div key={item} className="alojamiento-card skeleton">
+              <div className="alojamiento-img skeleton-img"></div>
+              <div className="card-content">
+                <div className="skeleton-text"></div>
+                <div className="skeleton-text"></div>
+              </div>
+            </div>
+          ))
+        ) : (
+          alojamientos.map((alojamiento) => (
+            <AlojamientoCard key={alojamiento._id} {...alojamiento} />
+          ))
+        )}
       </div>
     </>
   );
