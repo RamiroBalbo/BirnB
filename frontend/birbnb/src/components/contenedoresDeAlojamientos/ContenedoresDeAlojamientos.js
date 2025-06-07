@@ -1,12 +1,11 @@
-import ContenedorDeAlojamientos from "./ContenedorDeAlojamientos"
-import "./ContenedoresDeAlojamientos.css"
+import ContenedorDeAlojamientos from './ContenedorDeAlojamientos';
+import './ContenedoresDeAlojamientos.css';
 
 const ContenedoresDeAlojamientos = () => (
-    <section className="alojamiento-containers">
-        <ContenedorDeAlojamientos/>
+  <section className="alojamiento-containers">
+    <ContenedorDeAlojamientos ciudad="Buenos Aires" pais="Argentina" />
+    <ContenedorDeAlojamientos ciudad="MDQ" pais="Bolivia" />
+  </section>
+);
 
-        <ContenedorDeAlojamientos/>
-    </section>
-)
-
-export default ContenedoresDeAlojamientos
+export default ContenedoresDeAlojamientos;
