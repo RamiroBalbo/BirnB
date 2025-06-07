@@ -37,16 +37,6 @@
   gap: 20px;
   padding-bottom: 20px;
 }
-
-.alojamiento-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 250px;
-  height: 250px;
-  border-radius: 12px;
-}
-
 .card-content {
   display: flex;
   flex-direction: column;

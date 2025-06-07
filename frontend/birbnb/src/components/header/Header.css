@@ -127,3 +127,12 @@ nav {
 .hidden {
   display: none;
 }
+.barra {
+  border: 2px solid  black;
+  margin: 10px;
+}
+.dropdown hr {
+    margin: 8px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
