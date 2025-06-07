@@ -16,7 +16,7 @@ img {
 }
 
 main {
-    background-color: black;
+    background-color: darkgray;
     padding: 0 200px;
 }
 
@@ -54,4 +54,56 @@ main {
 .imgs-secundarias div {
     background-color: #fcb045;
     overflow: hidden;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.detalles {
+    background-color: #00c6ff;
+    width: 70%;
+}
+
+.reservar {
+    /* ancho fijo, ajusta a tu diseño */
+    width: 300px;
+
+    /* el truco: en lugar de `fixed`, usamos `sticky` */
+    position: sticky;
+    top: 100px;      /* distancia desde el top del viewport antes de “pegarse” */
+    align-self: flex-start; /* para que no estire en alto */
+
+    /* estilos extra */
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-field label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.search-field input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-field input:focus {
+    outline: none;
+    border-color: var(--azul);
 }
