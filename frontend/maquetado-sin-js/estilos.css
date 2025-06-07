@@ -4,13 +4,16 @@
   --gris: #ffffff5b;
   --gris-oscuro: #333;
   --bordes: 1px solid #e2e8f0;
-  --borde-grueso: 2px solid #e2e8f0;
-  --background-principal: #ffffff;
-  --background-secundario: #f7f7f7;
+  --border-color: 3px solid #EBEBEB;
+  --primary-background-color: #FFFFFF;
+  --secondary-background-color: #F7F7F7;
   --background-boton: #ebebeb;
+
   --gradiente: linear-gradient(90deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+  --gradienteBanner: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+
   --sombra: 0 1px 2px 0 #0000001a;
-  --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --fuente-principal: 'Circular', 'Helvetica Neue', sans-serif;
 }
 
 * {
@@ -21,12 +24,18 @@
 
 body {
   font-family: var(--fuente-principal);
-  background-color: var(--background-principal);
+  margin-top: 0;
+  background-color: var(--primary-background-color);
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
   cursor: pointer;
 }
 
@@ -40,19 +49,17 @@ section {
   padding: 0 50px;
 }
 
-.conteiner {
-  width: 1200px;
-  margin: auto;
-}
 
 nav {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border: var(--borde-grueso);
-  height: 68px;
-  background-color: #ececec;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+  padding: 0;
+  background-color: #f1f1f1;
+  border-bottom: var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10; 
 }
 
 .nav-reserva-lista {
@@ -60,10 +67,23 @@ nav {
   gap: 1rem;
 }
 
-.logo {
-  width: 120px;
-  height: 60px;
-  background-color: #eeeeee;
+.nav_logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none; 
+  color: var(--gradienteBanner);
+  background: linear-gradient(90deg, #003973 0%, #005f99 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0;
+}
+
+.nav_logo img {
+  height: 55px;
+  width: 55px;
 }
 
 .boton-usuario {
@@ -87,6 +107,7 @@ nav {
   justify-content: center;
   width: 120px;
   height: 60px;
+  margin-left: auto;
 }
 
 #toggle-menu {
@@ -129,7 +150,7 @@ nav {
 }
 
 .dropdown a:hover {
-  background-color: var(--background-secundario);
+  background-color: var(--secondary-background-color);
 }
 
 .dropdown hr {
@@ -142,40 +163,9 @@ nav {
   display: none;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  background-color: var(--background-secundario);
-  border-bottom: var(--borde-grueso);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.header__logo {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--azul);
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.header__logo img {
-  height: 32px;
-}
-
-.header__user a {
-  margin-left: 1rem;
-  color: var(--gris-oscuro);
-  font-weight: 500;
-}
-
 .hero {
-  background-color: var(--background-secundario);
-  color: var(--background-secundario);
+  background-color: var(--secondary-background-color);
+  color: var(--secondary-background-color);
   text-align: center;
   padding: 80px 20px;
 }
@@ -311,7 +301,7 @@ nav {
 /* ALOJAMIENTOS */
 
 .alojamiento-containers {
-  background-color: var(--background-principal);
+  background-color: var(--primary-background-color);
   padding: 20px 0;
   margin-left: 20px;
 }
@@ -383,15 +373,18 @@ nav {
 }
 
 footer {
-  background-color: var(--background-secundario);
+  background-color: #f1f1f1;
+  margin-top: 0;
 }
 
 .footer-content {
   display: flex;
+  justify-content: start;
+  align-items: start;
   gap: 200px;
-  padding: 20px 0;
-  border-bottom: var(--bordes);
-  margin-left: 20px;
+  padding-top: 60px;
+  padding-bottom: 20px;
+  border-bottom: var(--border-color);
 }
 
 .footer-content div {
@@ -400,11 +393,35 @@ footer {
   gap: 10px;
 }
 
+.footer-content h4 {
+  display: block;
+  margin-block-start: 1.33em;
+  margin-block-end: 1.33em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+}
+
+.content-links {
+  font-size: 15px;
+  color: grey;
+}
+
 .footer-contact {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
-  padding: 20px 0;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.footer-contact div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   gap: 25px;
+  font-size: 15px;
 }
 
 .reserva-card {
