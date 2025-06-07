@@ -1,0 +1,26 @@
+
+.alojamiento-card.skeleton {
+  background: #fff;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 150px;
+  background: #f0f0f0;
+  border-radius: 12px;
+}
+
+.skeleton-text {
+  height: 12px;
+  background: #f0f0f0;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.skeleton-text:first-child {
+  width: 80%;
+}
+
+.skeleton-text:last-child {
+  width: 60%;
+}
