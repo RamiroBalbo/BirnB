@@ -1,76 +1,9 @@
-import { Header } from "../components/header/Header";
+import SearchBar from '../../components/searchBar/SearchBar'
 
 export const HomePage = () => (
     <>
-        <Header></Header>
         <main>
-            <section className="hero-search">
-                <form className="compact-search-bar">
-                    <div className="search-grid">
-                        <div className="search-field">
-                            <label>DESTINO</label>
-                            <input type="text" placeholder="¿A dónde vas?" />
-                        </div>
-
-                        <div className="search-field">
-                            <label>FECHAS</label>
-                            <input type="text" placeholder="dd/mm/aaaa – dd/mm/aaaa" />
-                        </div>
-
-                        <div className="search-field">
-                            <label>HUÉSPEDES</label>
-                            <input type="number" placeholder="¿Cuántos?" min="1" />
-                        </div>
-
-                        <div className="search-field">
-                            <label>PRECIO</label>
-                            <div className="price-input">
-                                <input type="number" placeholder="Mín" min="0" />
-                                <span>–</span>
-                                <input type="number" placeholder="Máx" min="0" />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="features-grid">
-                        <div className="feature-checkbox">
-                            <input type="checkbox" id="wifi" />
-                            <label htmlFor="wifi">Wi-Fi</label>
-                        </div>
-                        <div className="feature-checkbox">
-                            <input type="checkbox" id="pool" />
-                            <label htmlFor="pool">Piscina</label>
-                        </div>
-                        <div className="feature-checkbox">
-                            <input type="checkbox" id="pets" />
-                            <label htmlFor="pets">Mascotas</label>
-                        </div>
-                        <div className="feature-checkbox">
-                            <input type="checkbox" id="parking" />
-                            <label htmlFor="parking">Estacionamiento</label>
-                        </div>
-                    </div>
-
-                    <button type="submit" className="search-btn">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 32 32"
-                            aria-hidden="true"
-                            style={{
-                                display: "block",
-                                height: "16px",
-                                width: "16px",
-                                stroke: "currentcolor",
-                                strokeWidth: 4,
-                            }}
-                        >
-                            <path fill="none" d="M13 24a11 11 0 1 0 0-22 11 11 0 0 0 0 22zm8-3 9 9"></path>
-                        </svg>
-                        Buscar
-                    </button>
-                </form>
-            </section>
-
+            <SearchBar></SearchBar>
             <section className="alojamiento-containers">
                 <div>
                     <div className="alojamiento-container-header">
