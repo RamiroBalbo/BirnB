@@ -1,0 +1,94 @@
+.reserva-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.reserva-header {
+  background-color: #f8f9fa;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.reserva-body {
+  padding: 16px;
+}
+
+.reserva-body p {
+  margin: 0 0 10px;
+}
+
+.reserva-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reserva-lista li {
+  margin-bottom: 6px;
+}
+
+.reserva-footer {
+  margin-top: 16px;
+  text-align: right;
+}
+
+.reserva-boton {
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.reserva-boton:hover {
+  background-color: #3182ce;
+}
+
+
+
+
+
+
+
+.titulo-reserva {
+  font-size: 2rem;
+}
+.reserva-card {
+  font-size: 1.1rem;
+  padding: 20px;
+}
+
+.reserva-body {
+  padding: 24px;
+}
+
+.reserva-footer {
+  margin-top: 24px;
+}
+
+.reserva-boton {
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
+#toggle-menu {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
