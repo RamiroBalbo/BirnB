@@ -3,7 +3,7 @@ import ContenedorHeader from './ContenedorHeader';
 import React, { useEffect, useState } from 'react';
 import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
 
-const ContenedorDeAlojamientos = ({ ciudad, pais }) => {
+const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit }) => {
   const [alojamientos, setAlojamientos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,12 +15,12 @@ const ContenedorDeAlojamientos = ({ ciudad, pais }) => {
         const filters = {
           pais: pais,
           ciudad: ciudad,
-          min: 0,
-          max: 100000,
-          cantidad: 1,
-          caracteristicas: [],
-          page: 1,
-          limit: 4,
+          min: precioMin || 0,
+          max: precioMax || 1000000,
+          cantidad: cantidad || 1,
+          caracteristicas: caracteristicas || [],
+          page: page || 1,
+          limit: limit || 4
         };
 
         const response = await getAlojamientosByMultipleFilters(filters);
