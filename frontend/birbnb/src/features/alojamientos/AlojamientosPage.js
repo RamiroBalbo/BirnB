@@ -46,6 +46,7 @@ const AlojamientoPage = () => {
             <p>Huéspedes máximos: {alojamiento.cantHuespedesMax}</p>
             <p>Descripción: {alojamiento.descripcion}</p>
         </div>
+        
     );
 };
 
