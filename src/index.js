@@ -20,6 +20,8 @@ import { NotificacionController } from "./controllers/NotificacionController.js"
 import { UsuarioMongoRepository } from "./models/repository/UsuarioMongoRepositorio.js"
 import { UsuarioService } from "./services/UsuarioService.js"
 import { UsuarioController } from "./controllers/UsuarioController.js";
+import { LugarService } from "./services/LugaresService.js";
+import { LugaresController } from "./controllers/LugaresController.js";
 import cors from "cors";
 
 
@@ -43,6 +45,9 @@ MongoDBConnection.connect();
 const alojamientoRepository = new AlojamientoMongoRepository();
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
+const lugaresService = new LugarService(alojamientoRepository);
+const lugaresController = new LugaresController(lugaresService);
+
 
 
 const notificacionRepositorio = new NotificacionRepositorio();
@@ -67,6 +72,7 @@ server.setController(AlojamientoController, alojamientoController);
 server.setController(ReservaController, reservaController);
 server.setController(NotificacionController, notificacionController);
 server.setController(UsuarioController, usuarioController);
+server.setController(LugaresController, lugaresController);
 
 
 // Configuración de rutas y lanzamiento
