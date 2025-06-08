@@ -1,4 +1,4 @@
-import ContenedorDeAlojamientos from './ContenedorDeAlojamientos';
+import ContenedorDeAlojamientos from './ContenedorDeAlojamientos.js';
 import './ContenedoresDeAlojamientos.css';
 
 const ContenedoresDeAlojamientos = () => (
