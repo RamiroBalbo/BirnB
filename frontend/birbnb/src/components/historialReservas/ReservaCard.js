@@ -1,5 +1,6 @@
-import "./card.css"
-export const Card = () =>{
+import "./ReservaCard.css"
+
+const ReservaCard = () =>{
     return (
     <div className="reserva-card">
         <div className="reserva-header">
@@ -22,3 +23,6 @@ export const Card = () =>{
       </div>)
 
 }
+
+
+export default ReservaCard
