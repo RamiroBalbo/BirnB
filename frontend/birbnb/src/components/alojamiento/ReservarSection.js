@@ -1,4 +1,5 @@
 import SearchField from "../searchBar/generic/SearchField"
+import './ReservarSection.css'
 
 const ReservarSection = () => (
     <section class="reservar">

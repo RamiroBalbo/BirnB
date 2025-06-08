@@ -1,3 +1,5 @@
+import './AlojamientoGaleria.css'
+
 const AlojamientoGaleria = () => (
     <section class="galeria">
         <div class="img-principal">
