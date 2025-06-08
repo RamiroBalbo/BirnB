@@ -6,6 +6,12 @@ export class NotFoundException extends AppError {
   }
 }
 
+export class QueryParamsException extends AppError {
+  constructor(message = 'QueryParams Invalidos') {
+    super(message, 400);
+  }
+}
+
 export class ValidationException extends AppError {
   constructor(message = 'Datos de validación inválidos') {
     super(message.toString(), 400);
