@@ -2,8 +2,8 @@ import './App.css';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import { HomePage } from './features/home/HomePage';
 import Layout from './features/layout/Layout'
-import { HistorialReserva } from "../../birbnb/src/reserva/historialReserva"
 import NotificacionsPage from './features/notifications/NotificationsPage';
+import HistorialReservasPage from './features/historialReservas/HistorialReservasPage';
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
         <Route path="/" element={<Layout />} >
           <Route index element={<HomePage />} />
           <Route path="/notificaciones" element={<NotificacionsPage />} ></Route>
-          <Route path="/reserva-historial" element={< HistorialReserva />} > </Route>
+          <Route path="/reserva-historial" element={< HistorialReservasPage />} > </Route>
         </Route>
       </Routes>
     </BrowserRouter>
