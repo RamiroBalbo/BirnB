@@ -13,6 +13,16 @@ export class AlojamientoController {
     }
   }
 
+  async findById(req, res, next) {
+    try {
+      const result = await this.alojamientoService.findById(req.params.id);
+      res.status(200).json(result);
+    }
+    catch (error) {
+      next(error)
+    }
+  }
+
   async create(req, res, next) {
     try {
       const alojamiento = await this.alojamientoService.create(req.body);

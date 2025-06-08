@@ -12,7 +12,7 @@ export const Header = () => (
                     src="logo-provisorio.png"
                     alt="Logo de Birbnb"
                 />
-                <span class="logo-text">Birbnb</span>
+                <span className="logo-text">Birbnb</span>
             </Link>
             <UserMenu></UserMenu>
         </nav>

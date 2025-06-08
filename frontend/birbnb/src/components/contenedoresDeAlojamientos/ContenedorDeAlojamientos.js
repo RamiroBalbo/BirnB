@@ -2,7 +2,7 @@ import AlojamientoCard from './AlojamientoCard';
 import ContenedorHeader from './ContenedorHeader';
 import React, { useEffect, useState } from 'react';
 import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
-import stylesheet from './ContenedorDeAlojamientos.css';
+import './ContenedorDeAlojamientos.css';
 import { set } from 'mongoose';
 
 const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit }) => {
@@ -56,7 +56,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
           ))
         ) : (
           alojamientos.map((alojamiento) => (
-            <AlojamientoCard key={alojamiento._id} {...alojamiento} />
+            <AlojamientoCard key={alojamiento.id} {...alojamiento} />
           ))
         )}
       </div>
