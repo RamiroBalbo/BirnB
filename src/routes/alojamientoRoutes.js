@@ -5,6 +5,10 @@ export default function registerAlojamientoRoutes(app, getController) {
         getController(AlojamientoController).create(req, res, next)
     );
 
+    app.get("/alojamientos/:id", (req, res, next) =>
+        getController(AlojamientoController).findById(req, res, next)
+    );
+
     // Endpoint para búsqueda con múltiples filtros
     app.get("/alojamientos", (req, res, next) => {
         // Si hay múltiples parámetros de filtro, usa el nuevo método

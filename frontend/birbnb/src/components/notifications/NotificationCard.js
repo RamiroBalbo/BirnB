@@ -1,5 +1,5 @@
-import './cardNoti.css';
-export const CardNoti = () => {
+import './NotificationCard.css';
+const NotificationCard = () => {
   return (
     <div className="reserva-card">
       <div className="reserva-header">
@@ -27,3 +27,5 @@ export const CardNoti = () => {
     </div>
   );
 };
+
+export default NotificationCard

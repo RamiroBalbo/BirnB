@@ -1,0 +1,42 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.conteiner{
+    width: 1200px;
+    height: 1200px;
+    margin:auto;
+ 
+}
+
+.titulo-reserva{
+    margin-top: 120px;
+}
+
+.titulo-reserva {
+  font-size: 1.5rem; 
+  font-weight: 600; 
+  color: #2c3e50; 
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #ccc; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -113,13 +113,19 @@ nav {
 .dropdown li {
   padding: 10px 20px;
 }
+ul li:nth-child(4) {
+  padding-top:0px; 
+}
+.dropdown a {
+  display: block; 
+}
 
 .dropdown a:hover {
   background-color: var(--background-secundario);
 }
 
 .dropdown hr {
-  margin: 8px 0;
+  margin: 8px ;
   border: none;
   border-top: 1px solid #eee;
 }
