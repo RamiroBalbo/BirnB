@@ -49,6 +49,15 @@ section {
   padding: 0 50px;
 }
 
+header {
+  padding: 0;
+  background-color: #f1f1f1;
+  border-bottom: var(--border-color);
+  border-bottom: 3px;
+  position: sticky;
+  top: 0;
+  z-index: 10; 
+}
 
 nav {
   display: flex;
@@ -84,11 +93,6 @@ nav {
 .nav_logo img {
   height: 55px;
   width: 55px;
-}
-
-.boton-usuario {
-  width: 120px;
-  height: 100px;
 }
 
 .titulo-reserva {
