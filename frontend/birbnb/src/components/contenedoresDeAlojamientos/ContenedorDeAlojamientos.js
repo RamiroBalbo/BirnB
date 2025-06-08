@@ -56,7 +56,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
           ))
         ) : (
           alojamientos.map((alojamiento) => (
-            <AlojamientoCard key={alojamiento._id} {...alojamiento} />
+            <AlojamientoCard key={alojamiento.id} {...alojamiento} />
           ))
         )}
       </div>

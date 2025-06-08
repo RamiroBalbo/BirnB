@@ -2,13 +2,13 @@ import './AlojamientoCard.css';
 import { Link } from 'react-router-dom';
 
 const AlojamientoCard = ({
-  _id,
+  id,
   nombre,
   precioPorNoche,
   cantHuespedesMax,
   fotos = [] // Valor por defecto para evitar errores
 }) => (
-  <Link to={`/alojamiento/${_id}`} className="alojamiento-card-link">
+  <Link to={`/alojamiento/${id}`} className="alojamiento-card-link">
     <div className="alojamiento-card">
       <div className="card-content">
         <h4>{nombre}</h4>
