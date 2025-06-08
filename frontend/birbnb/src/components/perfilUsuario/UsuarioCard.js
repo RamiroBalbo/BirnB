@@ -1,6 +1,6 @@
 import "./UsuarioCard.css"
 
-const CardUsuario = () => {
+const CardUsuario = ({className=""}) => {
   
   const usuario = {
     nombre: 'nombre apellido',
@@ -10,7 +10,7 @@ const CardUsuario = () => {
   };
 
   return (
-    <div className="perfil-card">
+    <div className={`perfil-card ${className}`}>
       <img className="perfil-imagen" src={usuario.imagen} alt="Foto de perfil" />
       <div className="perfil-info">
         <p><strong>Nombre:</strong> {usuario.nombre}</p>
