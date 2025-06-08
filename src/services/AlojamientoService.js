@@ -31,6 +31,16 @@ export class AlojamientoService {
     return this.toDTO(alojamientoCreado);
   }
 
+  async findById(alojamientoId) {
+    const alojamiento = await this.alojamientoRepositorio.findById(alojamientoId);
+    if (!alojamiento) {
+      throw new NotFoundException(
+        `Alojamiento con id ${alojamientoId} no encontrado`
+      );
+    }
+    return this.toDTO(alojamiento);
+  }
+
   async findAll(page = 1, limit = 10) {
     const result = await this.alojamientoRepositorio.findAll(
       parseInt(page),
@@ -47,7 +57,7 @@ export class AlojamientoService {
     const alojamiento = await this.alojamientoRepositorio.findByName(name);
     if (!alojamiento) {
       throw new NotFoundException(
-        `Alojamiento con id ${name} no encontrado`
+        `Alojamiento con nombre: ${name} no encontrado`
       );
     }
     return this.toDTO(alojamiento);
