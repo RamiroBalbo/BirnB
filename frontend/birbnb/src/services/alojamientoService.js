@@ -19,7 +19,7 @@ export const getAlojamientosByMultipleFilters = async (filters) => {
 
 export const getAlojamientoById = async (id) => {
   try {
-    const response = await axios.get(`https://${BACKEND_URL}/alojamientos/${id}`);
+    const response = await axios.get(`http://${BACKEND_URL}/alojamientos/${id}`);
     return response.data;
   } catch (error) {
     throw new Error('Error al obtener el alojamiento');
