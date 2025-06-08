@@ -2,6 +2,9 @@ import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { getAlojamientoById } from '../../services/alojamientoService'; // Ajusta la ruta según tu proyecto
 import './AlojamientoPage.css';
+import AlojamientoGaleria from "../../components/alojamiento/AlojamientoGaleria";
+import AlojamientoInfo from "../../components/alojamiento/AlojamientoInfo";
+import ReservarSection from "../../components/alojamiento/ReservarSection";
 
 const AlojamientoPage = () => {
     const { id } = useParams();
@@ -30,24 +33,14 @@ const AlojamientoPage = () => {
     if (!alojamiento) return <p>No se encontró el alojamiento.</p>;
 
     return (
-        <div className="alojamiento-page">
-            <h1>{alojamiento.nombre}</h1>
-            <div className="imagenes-container">
-                {alojamiento.fotos.map((foto, index) => (
-                    <img
-                        key={index}
-                        src={foto.path}
-                        alt={foto.descripcion}
-                        className="imagen-alojamiento"
-                    />
-                ))}
+        <main>
+            <AlojamientoGaleria></AlojamientoGaleria>
+            <div class="container">
+                <AlojamientoInfo></AlojamientoInfo>
+                <ReservarSection></ReservarSection>
             </div>
-            <p>Precio por noche: ${alojamiento.precioPorNoche}</p>
-            <p>Huéspedes máximos: {alojamiento.cantHuespedesMax}</p>
-            <p>Descripción: {alojamiento.descripcion}</p>
-        </div>
-        
-    );
-};
+        </main>
+    )
+}
 
 export default AlojamientoPage;

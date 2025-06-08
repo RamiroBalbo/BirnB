@@ -1,0 +1,33 @@
+.galeria {
+    display: flex;
+    gap: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3 / 1;
+}
+
+.img-principal {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.img-principal img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.imgs-secundarias {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.imgs-secundarias div {
+    background-color: #fcb045;
+    overflow: hidden;
+}

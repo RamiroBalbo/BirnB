@@ -362,13 +362,6 @@ main {
     transform: scale(1.05);
 }
 
-@media (min-width: 768px) {
-    .reservar button {
-        padding: 16px 48px;
-    }
-}
-
-
 footer {
   background-color: #f1f1f1;
   margin-top: 0;
@@ -423,4 +416,10 @@ footer {
   justify-content: space-between;
   gap: 25px;
   font-size: 15px;
+}
+
+@media (min-width: 768px) {
+    .reservar button {
+        padding: 16px 48px;
+    }
 }
