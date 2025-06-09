@@ -3,7 +3,7 @@ import {
   AlojamientoQueryParamsInvalidException,
 } from "../exceptions/AlojamientoException.js";
 import { CARACTERISTICAS_VALIDAS } from "../models/entidades/enums/Caracteristica.js";
-import {ValidationException, NotFoundException, AlreadyExistsException} from "../exceptions/ErroresComunes.js"
+import { ValidationException, NotFoundException, AlreadyExistsException } from "../exceptions/ErroresComunes.js"
 import { MONEDAS } from "../models/entidades/enums/Moneda.js";
 
 export class AlojamientoService {
@@ -69,25 +69,25 @@ export class AlojamientoService {
         "Los parámetros de paginación deben ser números"
       );
     }
-    
+
     if (page < 1 || limit < 1) {
       throw new AlojamientoQueryParamsInvalidException(
         "Los parámetros de paginación deben ser positivos"
       );
     }
-    
+
     const result = await this.alojamientoRepositorio.findByMultipleFilters(
       filters,
       parseInt(page),
       parseInt(limit)
     );
-    
+
     if (result.items.length === 0) {
       throw new NotFoundException(
         "No se encontraron alojamientos con los filtros especificados"
       );
     }
-    
+
     return {
       ...result,
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
@@ -117,7 +117,7 @@ export class AlojamientoService {
     } else if (!MONEDAS.includes(alojamientoData.moneda)) {
       errores.push(
         `Moneda no válida: ${alojamientoData.moneda}. ` +
-          `Valores permitidos: ${MONEDAS.join(", ")}`
+        `Valores permitidos: ${MONEDAS.join(", ")}`
       );
     }
 
@@ -140,51 +140,50 @@ export class AlojamientoService {
   }
 
   toDTO(alojamiento) {
-  if (!alojamiento) return null;
+    if (!alojamiento) return null;
 
-  return {
-    id: alojamiento._id?.toString() || alojamiento.id,
-    nombre: alojamiento.nombre?.trim() || "",
-    anfitrion:{
-      //TODO: quizas agregar foto
-      nombre: alojamiento.anfitrion.nombre?.trim() || "",
-      email: alojamiento.anfitrion.email?.trim() || "",
-      tipo: alojamiento.anfitrion.tipo?.trim() || "",
-    },
-    descripcion: alojamiento.descripcion?.trim() || "",
-    precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
-    moneda: MONEDAS.includes(alojamiento.moneda?.toUpperCase())
-      ? alojamiento.moneda.toUpperCase()
-      : "PESO_ARG",
-    cantHuespedesMax: alojamiento.cantHuespedesMax || 1,
-    direccion: {
-      calle: alojamiento.direccion?.calle?.trim() || "",
-      ciudad: {
-        id:
-          alojamiento.direccion?.ciudad?._id?.toString() ||
-          alojamiento.direccion?.ciudad?.id ||
-          null,
-        nombre: alojamiento.direccion?.ciudad?.nombre?.trim() || "",
-        pais: {
+    return {
+      id: alojamiento._id?.toString() || alojamiento.id,
+      nombre: alojamiento.nombre?.trim() || "",
+      anfitrion: {
+        nombre: alojamiento.anfitrion?.nombre?.trim() || "",
+        email: alojamiento.anfitrion?.email?.trim() || "",
+        tipo: alojamiento.anfitrion?.tipo?.trim() || "",
+      },
+      descripcion: alojamiento.descripcion?.trim() || "",
+      precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
+      moneda: MONEDAS.includes(alojamiento.moneda?.toUpperCase())
+        ? alojamiento.moneda.toUpperCase()
+        : "PESO_ARG",
+      cantHuespedesMax: alojamiento.cantHuespedesMax || 1,
+      direccion: {
+        calle: alojamiento.direccion?.calle?.trim() || "",
+        ciudad: {
           id:
-            alojamiento.direccion?.ciudad?.pais?._id?.toString() ||
-            alojamiento.direccion?.ciudad?.pais?.id ||
+            alojamiento.direccion?.ciudad?._id?.toString() ||
+            alojamiento.direccion?.ciudad?.id ||
             null,
-          nombre: alojamiento.direccion?.ciudad?.pais?.nombre?.trim() || "",
+          nombre: alojamiento.direccion?.ciudad?.nombre?.trim() || "",
+          pais: {
+            id:
+              alojamiento.direccion?.ciudad?.pais?._id?.toString() ||
+              alojamiento.direccion?.ciudad?.pais?.id ||
+              null,
+            nombre: alojamiento.direccion?.ciudad?.pais?.nombre?.trim() || "",
+          },
+        },
+        coordenadas: {
+          lat: parseFloat(alojamiento.direccion?.lat) || 0,
+          long: parseFloat(alojamiento.direccion?.long) || 0,
         },
       },
-      coordenadas: {
-        lat: parseFloat(alojamiento.direccion?.lat) || 0,
-        long: parseFloat(alojamiento.direccion?.long) || 0,
-      },
-    },
-    caracteristicas: (alojamiento.caracteristicas || [])
-      .map((c) => c?.trim().toUpperCase())
-      .filter((c) => c && Object.values(CARACTERISTICAS_VALIDAS).includes(c)),
-    fotos: (alojamiento.fotos || []).map((foto) => ({
-      path: foto?.path?.trim() || "",  // Cambiado de 'url' a 'path'
-      descripcion: foto?.descripcion?.trim() || "",
-    })),
-  };
-}
+      caracteristicas: (alojamiento.caracteristicas || [])
+        .map((c) => c?.trim().toUpperCase())
+        .filter((c) => c && Object.values(CARACTERISTICAS_VALIDAS).includes(c)),
+      fotos: (alojamiento.fotos || []).map((foto) => ({
+        path: foto?.path?.trim() || "",  // Cambiado de 'url' a 'path'
+        descripcion: foto?.descripcion?.trim() || "",
+      })),
+    };
+  }
 }
