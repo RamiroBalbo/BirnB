@@ -13,16 +13,19 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
   useEffect(() => {
     const fetchAlojamientos = async () => {
       try {
-        await new Promise((resolve) => {setTimeout(resolve, 3000)});
+        await new Promise((resolve) => { setTimeout(resolve, 1000) });
+        const normalizeNumber = (val, defaultValue) =>
+          val === undefined || val === null || val === '' ? defaultValue : Number(val);
+
         const filters = {
-          pais: pais,
-          ciudad: ciudad,
-          min: precioMin || 0,
-          max: precioMax || 1000000,
-          cantidad: cantidad || 1,
-          caracteristicas: caracteristicas || [],
-          page: page || 1,
-          limit: limit || 4
+          pais: pais || undefined,
+          ciudad: ciudad || undefined,
+          min: normalizeNumber(precioMin, 0),
+          max: normalizeNumber(precioMax, 1000000),
+          cantidad: normalizeNumber(cantidad, 1),
+          caracteristicas: caracteristicas && caracteristicas.length > 0 ? caracteristicas : undefined,
+          page: normalizeNumber(page, 1),
+          limit: normalizeNumber(limit, 4),
         };
 
         const response = await getAlojamientosByMultipleFilters(filters);
