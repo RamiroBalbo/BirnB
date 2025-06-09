@@ -58,3 +58,52 @@
   background-color: #3182ce;
 }
 
+@media (max-width: 1024px) {
+  .reserva-card {
+    max-width: 90%;
+    padding: 16px;
+    font-size: 1rem;
+  }
+
+  .reserva-body {
+    padding: 20px;
+  }
+
+  .reserva-header {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+
+  .reserva-boton {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 512px) {
+  .reserva-card {
+    max-width: 95%;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .reserva-body {
+    padding: 16px;
+  }
+
+  .reserva-header {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .reserva-boton {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .reserva-footer {
+    text-align: center;
+  }
+}
