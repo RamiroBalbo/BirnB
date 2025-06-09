@@ -1,5 +1,5 @@
 .reservar {
-    width: 25%;
+    width: 30%;
     position: sticky;
     top: 100px;
     align-self: flex-start;
@@ -92,4 +92,23 @@
 .reservar button:hover {
     box-shadow: rgba(255, 255, 255, .2) 0 3px 15px inset, rgba(0, 0, 0, .1) 0 3px 5px, rgba(0, 0, 0, .1) 0 10px 13px;
     transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+    .reservar {
+        width: 40%;
+        top: 80px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 512px) {
+    .reservar {
+        width: 100%;
+        position: static;
+        margin-top: 16px;
+        padding: 16px 12px;
+    }
 }

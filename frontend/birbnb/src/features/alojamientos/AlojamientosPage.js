@@ -5,6 +5,7 @@ import './AlojamientoPage.css';
 import AlojamientoGaleria from "../../components/alojamiento/AlojamientoGaleria";
 import AlojamientoInfo from "../../components/alojamiento/AlojamientoInfo";
 import ReservarSection from "../../components/alojamiento/ReservarSection";
+import { Skeleton } from '@mui/material';
 
 const AlojamientoPage = () => {
     const { id } = useParams();
@@ -28,18 +29,30 @@ const AlojamientoPage = () => {
         fetchAlojamiento();
     }, [id]);
 
-    if (loading) return <p>Cargando...</p>;
-    if (error) return <p>{error}</p>;
-    if (!alojamiento) return <p>No se encontró el alojamiento.</p>;
-
     return (
-        <main>
-            <AlojamientoGaleria fotos={alojamiento.fotos} ></AlojamientoGaleria>
-            <div className="container">
-                <AlojamientoInfo alojamiento={alojamiento}></AlojamientoInfo>
-                <ReservarSection></ReservarSection>
+      <main>
+        {loading ? (
+          <>
+            <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '300px' }}>
+              <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Cargando...</span>
+              </div>
             </div>
-        </main>
+          </>
+        ) : error ? (
+          <p>{error}</p>
+        ) : !alojamiento ? (
+          <p>No se encontró el alojamiento.</p>
+        ) : (
+          <>
+            <AlojamientoGaleria fotos={alojamiento.fotos} />
+            <div className="container">
+              <AlojamientoInfo alojamiento={alojamiento} />
+              <ReservarSection />
+            </div>
+          </>
+        )}
+      </main>
     )
 }
 
