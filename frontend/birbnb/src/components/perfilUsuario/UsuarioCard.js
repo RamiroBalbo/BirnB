@@ -1,21 +1,14 @@
 import "./UsuarioCard.css"
 
-const CardUsuario = ({className=""}) => {
-  
-  const usuario = {
-    nombre: 'nombre apellido',
-    email: 'random@example.com',
-    tipo: 'Huesped',
-    imagen: "https://www.w3schools.com/howto/img_avatar.png"
-  };
+const CardUsuario = ({imagen, nombre, email, rol, className=""}) => {
 
   return (
     <div className={`perfil-card ${className}`}>
-      <img className="perfil-imagen" src={usuario.imagen} alt="Foto de perfil" />
+      <img className="perfil-imagen" src={imagen} alt="Foto de perfil" />
       <div className="perfil-info">
-        <p><strong>Nombre:</strong> {usuario.nombre}</p>
-        <p><strong>Email:</strong> {usuario.email}</p>
-        <p><strong>Tipo de usuario:</strong> {usuario.tipo}</p>
+        <p><strong>Nombre:</strong> {nombre}</p>
+        <p><strong>Email:</strong> {email}</p>
+        <p><strong>Tipo de usuario:</strong> {rol}</p>
       </div>
     </div>
   );
