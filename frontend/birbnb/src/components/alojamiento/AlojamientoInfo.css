@@ -13,7 +13,7 @@ h2 {
 }
 
 p {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
     line-height: 1.6;
     color: #333;
 }
@@ -30,6 +30,34 @@ p {
 .descripcion {
     padding: 16px 0;
 }
+
+.descripcion-texto {
+    color: #6b6b6b;
+    line-height: 1.6;
+    max-height: none;
+    overflow: visible;
+    position: relative;
+}
+
+.btn-ver-mas {
+    background: transparent;
+    border: none;
+    color: #6b6b6b;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+    font-size: 14px;
+    text-align: left;
+    transition: color 0.3s ease;
+}
+
+.btn-ver-mas:hover {
+    color: #444;
+    text-decoration: underline;
+}
+
+
+
 
 .container-categorias {
     padding: 16px 0;
@@ -52,5 +80,7 @@ p {
 
 /* Responsive para celulares */
 @media (max-width: 512px) {
-    width: 100%;
+    .detalles {
+        width: 100%;
+    }
 }
