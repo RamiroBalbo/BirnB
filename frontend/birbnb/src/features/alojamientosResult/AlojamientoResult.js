@@ -25,29 +25,28 @@ export const AlojamientoResult = () => {
 
   return (
     <div className="alojamiento-result-container">
-      <div className="alojamientos-header">
-        <h2 className="resultados-titulo">
-          {ciudad ? `Alojamientos en ${ciudad}` : 'Todos nuestros alojamientos'}
-          {pais && <span className="pais-subtitulo">, {pais}</span>}
-        </h2>
-        <p className="pagina-indicador">Página {currentPage}</p>
-      </div>
-      
       <div className="alojamientos-wrapper">
         <ContenedorDeAlojamientos ciudad={ciudad} pais={pais} page={currentPage} />
       </div>
 
-      <div className="paginacion-controls">
-        <button 
-          className={`paginacion-btn prev-btn ${currentPage === 1 ? 'disabled' : ''}`} 
-          onClick={handlePrevPage}
-          disabled={currentPage === 1}
-        >
-          &larr; Anterior
-        </button>
-        <button className="paginacion-btn next-btn" onClick={handleNextPage}>
-          Siguiente &rarr;
-        </button>
+      <div className="paginacion-container">
+        <div className="paginacion-controls">
+          <button 
+            className={`paginacion-btn prev-btn ${currentPage === 1 ? 'disabled' : ''}`} 
+            onClick={handlePrevPage}
+            disabled={currentPage === 1}
+          >
+            &larr; Anterior
+          </button>
+          
+          <div className="pagina-indicador">
+            Página {currentPage}
+          </div>
+          
+          <button className="paginacion-btn next-btn" onClick={handleNextPage}>
+            Siguiente &rarr;
+          </button>
+        </div>
       </div>
     </div>
   );
