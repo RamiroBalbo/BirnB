@@ -20,7 +20,10 @@ footer {
   gap: 10px;
 }
 
-
+.content-links {
+  font-size: 15px;
+  color: grey;
+}
 
 .footer-contact {
   display: flex;
