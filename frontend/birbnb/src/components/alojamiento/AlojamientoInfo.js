@@ -18,26 +18,16 @@ const AlojamientoInfo = ({alojamiento}) => (
       <h2>Descripción</h2>
       <p>{alojamiento.descripcion}</p>
     </div>
-    <div className="container-categorias">
-      <h2>¿Qué ofrece este lugar?</h2>
-      <div className="categorias">
-        <div>
-          <p>Vista a la bahia</p>
-        </div>
-        <div>
-          <p>Vistas de la ciudad y el horizonte</p>
-        </div>
-        <div>
-          <p>Wifi</p>
-        </div>
-        <div>
-          <p>Cocina</p>
-        </div>
-        <div>
-          <p>Aire acondicionado central</p>
-        </div>
+      <div className="container-caracteristicas">
+          <h2>¿Qué ofrece este lugar?</h2>
+          <div className="caracteristicas">
+              {alojamiento.caracteristicas.map((categoria, index) => (
+                  <div key={index}>
+                      <p>{categoria}</p>
+                  </div>
+              ))}
+          </div>
       </div>
-    </div>
   </section>
 );
 
