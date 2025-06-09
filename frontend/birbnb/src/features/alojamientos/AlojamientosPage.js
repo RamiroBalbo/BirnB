@@ -34,9 +34,9 @@ const AlojamientoPage = () => {
 
     return (
         <main>
-            <AlojamientoGaleria></AlojamientoGaleria>
-            <div class="container">
-                <AlojamientoInfo></AlojamientoInfo>
+            <AlojamientoGaleria fotos={alojamiento.fotos} ></AlojamientoGaleria>
+            <div className="container">
+                <AlojamientoInfo alojamiento={alojamiento}></AlojamientoInfo>
                 <ReservarSection></ReservarSection>
             </div>
         </main>
