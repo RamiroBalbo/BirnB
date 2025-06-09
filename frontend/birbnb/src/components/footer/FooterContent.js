@@ -22,7 +22,6 @@ const FooterContent = () => (
                 { text: "Recursos para anfitriones", href: "#" },
                 { text: "Foro de la comunidad", href: "#" },
                 { text: "Sé un anfitrión responsable", href: "#" },
-                { text: "Sumate a una clase gratuita sobre la actividad de los anfitriones", href: "#" },
                 { text: "Encontrá un coanfitrión", href: "#" },
             ]}
         />
