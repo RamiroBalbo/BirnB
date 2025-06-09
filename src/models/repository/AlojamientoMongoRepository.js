@@ -5,6 +5,55 @@ export class AlojamientoMongoRepository {
     this.model = AlojamientoModel;
   }
 
+  async obtenerLugares({ q = "", autocomplete = false, limit = 10 }) {
+    if (isNaN(limit) || limit < 1) {
+      throw new Error("El límite debe ser un número positivo");
+    }
+
+    if (autocomplete && (!q || q.trim().length < 2)) {
+      return [];
+    }
+
+    const pipeline = [
+      {
+        $project: {
+          ciudad: "$direccion.ciudad.nombre",
+          pais: "$direccion.ciudad.pais.nombre",
+        },
+      },
+    ];
+
+    if (autocomplete && q && q.trim().length >= 2) {
+      const regex = new RegExp(q.trim(), "i");
+      pipeline.push({
+        $match: {
+          $or: [
+            { ciudad: { $regex: regex } },
+            { pais: { $regex: regex } },
+          ],
+        },
+      });
+    }
+
+    pipeline.push({
+      $group: {
+        _id: {
+          ciudad: "$ciudad",
+          pais: "$pais",
+        },
+      },
+    });
+
+    pipeline.push({ $limit: limit });
+
+    const lugares = await this.model.aggregate(pipeline).exec();
+
+    return lugares.map((l) => ({
+      ciudad: l._id.ciudad || "",
+      pais: l._id.pais || "",
+    }));
+  }
+
   async findAll(page = 1, limit = 10) {
     const skip = (page - 1) * limit;
     const totalItems = await this.model.countDocuments();
@@ -49,125 +98,9 @@ export class AlojamientoMongoRepository {
     return nuevo.toObject().populate("anfitrion").populate("reservas");
   }
 
-  async findByRangoPrecio(min, max, page = 1, limit = 10) {
-    const skip = (page - 1) * limit;
-    const totalItems = await this.model.countDocuments({
-      precioPorNoche: { $gte: min, $lte: max },
-    });
-    const totalPages = Math.ceil(totalItems / limit);
-
-    const items = await this.model
-      .find({
-        precioPorNoche: { $gte: min, $lte: max },
-      })
-      .skip(skip)
-      .limit(limit)
-      .populate("anfitrion")
-      .populate("reservas")
-      .lean();
-
-    return {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      items,
-    };
-  }
-
-  async findByCantidadHuespedes(cantidad, page = 1, limit = 10) {
-    const skip = (page - 1) * limit;
-    const totalItems = await this.model.countDocuments({
-      cantHuespedesMax: { $gte: cantidad },
-    });
-    const totalPages = Math.ceil(totalItems / limit);
-
-    const items = await this.model
-      .find({
-        cantHuespedesMax: { $gte: cantidad },
-      })
-      .skip(skip)
-      .limit(limit)
-      .populate("anfitrion")
-      .populate("reservas")
-      .lean();
-
-    return {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      items,
-    };
-  }
-
-  async findByCaracteristicas(caracteristicas, page = 1, limit = 10) {
-    const skip = (page - 1) * limit;
-    const caracteristicasArray = Array.isArray(caracteristicas)
-      ? caracteristicas
-      : [caracteristicas];
-
-    const totalItems = await this.model.countDocuments({
-      caracteristicas: { $all: caracteristicasArray },
-    });
-    const totalPages = Math.ceil(totalItems / limit);
-
-    const items = await this.model
-      .find({
-        caracteristicas: { $all: caracteristicasArray },
-      })
-      .skip(skip)
-      .limit(limit)
-      .populate("anfitrion")
-      .populate("reservas")
-      .lean();
-
-    return {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      items,
-    };
-  }
-
-  async findByUbicacion(ciudad, pais, page = 1, limit = 10) {
-    const skip = (page - 1) * limit;
-
-    const totalItems = await this.model.countDocuments({
-      $or: [
-        { "direccion.ciudad.nombre": ciudad },
-        { "direccion.ciudad.pais.nombre": pais },
-      ],
-    });
-
-    const totalPages = Math.ceil(totalItems / limit);
-
-    const items = await this.model
-      .find({
-        $or: [
-          { "direccion.ciudad.nombre": ciudad },
-          { "direccion.ciudad.pais.nombre": pais },
-        ],
-      })
-      .skip(skip)
-      .limit(limit)
-      .populate("anfitrion")
-      .populate("reservas")
-      .lean();
-
-    return {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      items,
-    };
-  }
-
   async findByMultipleFilters(filters, page = 1, limit = 10) {
     const skip = (page - 1) * limit;
-    
+
     const totalItems = await this.model.countDocuments(filters);
     const totalPages = Math.ceil(totalItems / limit);
 

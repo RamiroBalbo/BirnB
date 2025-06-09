@@ -1,4 +1,4 @@
-import { NotificationAlreadyReadError } from "../../exceptions/NotificacionException.js"
+import { ConflictException} from "../../exceptions/ErroresComunes.js"
 
 export class Notificacion {
 
@@ -19,7 +19,7 @@ export class Notificacion {
 
     marcarComoLeida() {
         if(this.leida) {
-            throw new NotificationAlreadyReadError(this.id)
+            throw new ConflictException(`La Notificacion con ID ${this.id} ya fue marcada como leida`)
         }
 
         this.leida = true

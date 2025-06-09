@@ -7,19 +7,20 @@ export default function registerReservaRoutes(app, getController) {
     )
 
     // Cancelación de una reserva antes de su fecha de inicio.
-    app.post("/reserva/:id/cancel", (req, res, next) =>
+    //TODO: Corregir nombre de la ruta (no verbos)
+    app.post("/reserva/:id/cancelacion", (req, res, next) =>
         getController(ReservaController).cancel(req, res, next)
     )
     // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
-    app.get("/reserva/historial/:userId", (req, res, next) => {
+    app.get("/reserva/:userId/historial", (req, res, next) => {
         getController(ReservaController).findAllByUserId(req, res, next);
     })
 
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
-    app.put("/reserva/:id", (req, res, next) => {
+    app.patch("/reserva/:id", (req, res, next) => {
         getController(ReservaController).update(req, res, next);
     })
 }

@@ -12,7 +12,7 @@ export class ReservaMongoRepository {
             .findOne({ _id: id })
             .populate('huespedReservador')
             // .populate('alojamiento') lo saco porque rompo el encapsulamiento y prefiero hacer un findById de alojamiento
-            .lean();
+            // .lean(); al parecer al agregar .lean() no me deja usar los metodos de la reserva , como _actualizarEstado
     }
 
     async findAllByUserId(userId, { pageNum = 1, limitNum = 10 }) {
@@ -52,7 +52,8 @@ export class ReservaMongoRepository {
             .populate('alojamiento'); // populate en la query directamente
 
         if (!updated) {
-            throw new Error("No se pudo actualizar reserva");
+            throw new Error("No se pudo actualizar reserva"); //Hacerlo un error personalizado 
+                                                              //En el archivo de ReservaException
         }
 
         return updated;
