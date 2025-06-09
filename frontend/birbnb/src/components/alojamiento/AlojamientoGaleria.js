@@ -11,7 +11,7 @@ const AlojamientoGaleria = ({ fotos = [] }) => (
         fotos.slice(1, 5).map((imgSrc, idx) =>
           imgSrc ? (
             <div key={idx}>
-              <img src={imgSrc} alt={`Imagen secundaria ${idx + 1}`} />
+              <img src={imgSrc.path} alt={`Imagen secundaria ${idx + 1}`} />
             </div>
           ) : null
         )}
