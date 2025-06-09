@@ -145,6 +145,12 @@ export class AlojamientoService {
   return {
     id: alojamiento._id?.toString() || alojamiento.id,
     nombre: alojamiento.nombre?.trim() || "",
+    anfitrion:{
+      //TODO: quizas agregar foto
+      nombre: alojamiento.anfitrion.nombre?.trim() || "",
+      email: alojamiento.anfitrion.email?.trim() || "",
+      tipo: alojamiento.anfitrion.tipo?.trim() || "",
+    },
     descripcion: alojamiento.descripcion?.trim() || "",
     precioPorNoche: Number(alojamiento.precioPorNoche) || 0,
     moneda: MONEDAS.includes(alojamiento.moneda?.toUpperCase())
