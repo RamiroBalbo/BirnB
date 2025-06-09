@@ -8,8 +8,14 @@ export const AlojamientoResult = () => {
   const searchParams = new URLSearchParams(location.search);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const ciudad = searchParams.get('ciudad');
-  const pais = searchParams.get('pais');
+
+  // Recuperar todos los parámetros del query (NUEVO)
+  const ciudad = searchParams.get('ciudad') || '';                
+  const pais = searchParams.get('pais') || '';                  
+  const min = searchParams.get('min') || '';                        
+  const max = searchParams.get('max') || '';                      
+  const cantidad = searchParams.get('cantidad') || '';              
+  const caracteristicas = searchParams.get('caracteristicas') || '';
 
   const handleNextPage = () => {
     setCurrentPage(prevPage => prevPage + 1);
@@ -26,23 +32,30 @@ export const AlojamientoResult = () => {
   return (
     <div className="alojamiento-result-container">
       <div className="alojamientos-wrapper">
-        <ContenedorDeAlojamientos ciudad={ciudad} pais={pais} page={currentPage} />
+        <ContenedorDeAlojamientos
+          ciudad={ciudad}
+          pais={pais}
+          precioMin={min}
+          precioMax={max}
+          cantidad={cantidad}
+          caracteristicas={caracteristicas}
+          page={currentPage}
+        />
       </div>
-
       <div className="paginacion-container">
         <div className="paginacion-controls">
-          <button 
-            className={`paginacion-btn prev-btn ${currentPage === 1 ? 'disabled' : ''}`} 
+          <button
+            className={`paginacion-btn prev-btn ${currentPage === 1 ? 'disabled' : ''}`}
             onClick={handlePrevPage}
             disabled={currentPage === 1}
           >
             &larr; Anterior
           </button>
-          
+
           <div className="pagina-indicador">
             Página {currentPage}
           </div>
-          
+
           <button className="paginacion-btn next-btn" onClick={handleNextPage}>
             Siguiente &rarr;
           </button>
