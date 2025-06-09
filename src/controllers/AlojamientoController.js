@@ -13,6 +13,16 @@ export class AlojamientoController {
     }
   }
 
+  async findById(req, res, next) {
+    try {
+      const result = await this.alojamientoService.findById(req.params.id);
+      res.status(200).json(result);
+    }
+    catch (error) {
+      next(error)
+    }
+  }
+
   async create(req, res, next) {
     try {
       const alojamiento = await this.alojamientoService.create(req.body);
@@ -30,72 +40,6 @@ export class AlojamientoController {
       next(error);
     }
   }
-
-  async findByCantHuespedesMax(req, res, next) {
-    try {
-      const { cantidad } = req.query;
-      const { page = 1, limit = 10 } = req.query;
-      const result = await this.alojamientoService.findByCantidadHuespedes(
-        cantidad,
-        page,
-        limit
-      );
-      res.status(200).json(result);
-    } catch (error) {
-      next(error);
-    }
-  }
-
-  async findByRangoPrecio(req, res, next) {
-    try {
-      const { min, max, page = 1, limit = 10 } = req.query;
-      const result = await this.alojamientoService.findByRangoPrecio(
-        min,
-        max,
-        page,
-        limit
-      );
-      res.status(200).json(result);
-    } catch (error) {
-      next(error);
-    }
-  }
-
-  async findByCaracteristicas(req, res, next) {
-    try {
-      const { caracteristicas } = req.query;
-      const { page = 1, limit = 10 } = req.query;
-
-      const caracteristicasArray =
-        typeof caracteristicas === "string"
-          ? caracteristicas.split(",")
-          : caracteristicas;
-
-      const result = await this.alojamientoService.findByCaracteristicas(
-        caracteristicasArray,
-        page,
-        limit
-      );
-      res.status(200).json(result);
-    } catch (error) {
-      next(error);
-    }
-  }
-
-  async findByUbicacion(req, res, next) {
-  try {
-    const { ciudad, pais, page = 1, limit = 10 } = req.query;
-    const result = await this.alojamientoService.findByUbicacion(
-      ciudad,
-      pais,
-      page,
-      limit
-    );
-    res.status(200).json(result);
-  } catch (error) {
-    next(error);
-  }
-}
 
   async findByMultipleFilters(req, res, next) {
     try {
@@ -131,16 +75,16 @@ export class AlojamientoController {
         filters.caracteristicas = { $all: caracteristicasArray };
       }
       
-      if (ciudad || pais) {
-        filters.$or = [];
-        if (ciudad) {
-          filters.$or.push({ "direccion.ciudad.nombre": ciudad });
-        }
-        if (pais) {
-          filters.$or.push({ "direccion.ciudad.pais.nombre": pais });
-        }
+      if (ciudad && pais) {
+        filters.$and = [];
+          filters.$and.push({ "direccion.ciudad.nombre": ciudad });
+          filters.$and.push({ "direccion.ciudad.pais.nombre": pais });
+      } else if (ciudad) {
+        filters["direccion.ciudad.nombre"] = ciudad;
+      } else if (pais) {
+        filters["direccion.ciudad.pais.nombre"] = pais;
       }
-      
+    
       const result = await this.alojamientoService.findByMultipleFilters(
         filters,
         parseInt(page),

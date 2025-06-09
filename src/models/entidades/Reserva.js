@@ -11,7 +11,7 @@ export class Reserva {
         this.precioPorNoche = precioPorNoche
         this.rangoFechas = rangoFechas
         this.estado = estado ?? EstadoReserva.PENDIENTE
-        this.fechaAlta = fechaAlta ?? new Date()
+        this.fechaAlta =  new Date()
         this.notifChecksEnviada = false
     }
 

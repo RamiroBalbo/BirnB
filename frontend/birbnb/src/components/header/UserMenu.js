@@ -1,0 +1,51 @@
+import { Link } from 'react-router-dom';
+import { useState , useEffect , useRef } from 'react';
+
+export const UserMenu = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const ocultar = isOpen ? '' : 'hidden';
+   const referenciaAlMenu = useRef(null);
+
+    useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (referenciaAlMenu.current && !referenciaAlMenu.current.contains(event.target)) { //event.target elemento donde el usuario hace click
+                                                                                           //referenciaAlMenu.current.contains(event.target) devuelve true si el clic ocurrió dentro del menú.
+        setIsOpen(false); 
+      }
+    };
+     document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside); 
+    };
+   
+  }, []);
+
+  return (
+    <div className="user-menu" ref={referenciaAlMenu}>
+      <button id="toggle-menu">
+        <span className="user-icon" onClick={() => setIsOpen(!isOpen)}>
+          M
+        </span>
+      </button>
+      <div id="dropdown" className={`dropdown ${ocultar}`}>
+        <ul>
+          
+          <li>
+            <Link to="/notificaciones">Notificaciones</Link>
+          </li>
+          <li>
+            <Link to="/reserva-historial">Mis reservas</Link>
+          </li>
+          <li>
+            <Link to="/perfil">Perfil</Link>
+          </li>
+          <li>
+            <hr></hr>
+            <Link to="/logout">Cerrar sesión</Link>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+};
