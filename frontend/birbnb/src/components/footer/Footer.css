@@ -10,6 +10,7 @@ footer {
   gap: 200px;
   padding-top: 60px;
   padding-bottom: 20px;
+  padding-inline: 60px;
   border-bottom: var(--border-color);
 }
 
