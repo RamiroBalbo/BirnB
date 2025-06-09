@@ -51,3 +51,33 @@
 .compacto .perfil-info p {
   margin-bottom: 0;
 }
+@media (max-width: 1024px) {
+  .perfil-card {
+    gap: 24px;
+    padding: 30px;
+  }
+
+  .perfil-info {
+    font-size: 1.1rem;
+  }
+
+  .perfil-info p {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 512px) {
+  .perfil-card {
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .perfil-info {
+    font-size: 1rem;
+  }
+
+  .perfil-info p {
+    margin-bottom: 12px;
+  }
+}
