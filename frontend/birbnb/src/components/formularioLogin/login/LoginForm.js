@@ -1,7 +1,7 @@
-import './Login.css';
+import './LoginForm.css';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import { loginUsuario } from '../../../services/usuarioService';
 
 const FormularioLogin = () => {
   const [email, setEmail] = useState('');
@@ -12,16 +12,23 @@ const FormularioLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    try {
-      const response = await axios.post('/api/login', {email, password});
-
-      console.log('Login exitoso:', response.data);
-
-      navigate('/home');
-    } catch (err) {
-      setError('Correo o contraseña incorrectos');
+    
+    if (!email.trim() || !password.trim()) {
+      setError("Por favor completá todos los campos.");
+      return;
     }
-  };
+
+    try {
+        const data = await loginUsuario(email, password);
+        console.log('Login exitoso: ', data);
+
+        localStorage.setItem('token', data.token);
+        navigate('/app'); 
+
+      } catch (err) {
+        setError(err.message);
+      }
+  }
 
   return (
     <section className="login-container">
@@ -55,4 +62,4 @@ const FormularioLogin = () => {
   );
 };
 
-export default Login; 
+export default FormularioLogin; 

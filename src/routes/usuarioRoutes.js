@@ -2,7 +2,7 @@ import { UsuarioController } from "../controllers/UsuarioController.js";
 
 export default function registerUsuarioRoutes(app, getController) {
 
-    app.post("/usuario/signUp", (req, res, next) => {
+    app.post("/usuario/signup", (req, res, next) => {
         getController(UsuarioController).create(req, res, next)
     })
 

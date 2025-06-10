@@ -1,0 +1,9 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 160px); /* altura visible menos header+footer */
+  background: #FFFFFF;
+  padding: 0;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
