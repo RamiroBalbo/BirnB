@@ -22,6 +22,7 @@ import { UsuarioService } from "./services/UsuarioService.js"
 import { UsuarioController } from "./controllers/UsuarioController.js";
 import { LugarService } from "./services/LugaresService.js";
 import { LugaresController } from "./controllers/LugaresController.js";
+import { CambioEstadoMongoRepository } from "./models/repository/CambioDeEstadoMongoRepository.js";
 import cors from "cors";
 
 
@@ -40,6 +41,7 @@ MongoDBConnection.connect();
 
 
 // Configuración de dependencias
+const cambioDeEstadoMongoRepository = new CambioEstadoMongoRepository();
 
 
 const alojamientoRepository = new AlojamientoMongoRepository();
@@ -56,14 +58,13 @@ const notificacionController = new NotificacionController(notificacionService);
 
 
 
-
 const usuarioRepository = new UsuarioMongoRepository();
 const usuarioService = new UsuarioService(usuarioRepository);
 const usuarioController = new UsuarioController(usuarioService)
 
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoService,usuarioService,notificacionService);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoService,usuarioService,notificacionService ,cambioDeEstadoMongoRepository );
 const reservaController = new ReservaController(reservaService);
 
 

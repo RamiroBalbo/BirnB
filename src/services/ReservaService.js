@@ -16,12 +16,15 @@ export class ReservaService {
     reservaRepo,
     alojamientoServicie,
     usuarioServicie,
-    notificacionServicie
+    notificacionServicie,
+    cambioDeEstadoMongoRepository
   ) {
     this.reservaRepository = reservaRepo;
     this.alojamientoServicie = alojamientoServicie;
     this.usuarioServicie = usuarioServicie;
     this.notificacionServicie = notificacionServicie;
+    this.cambioDeEstadoMongoRepository = cambioDeEstadoMongoRepository;
+
   }
 
   async create(reserva) {
@@ -112,22 +115,28 @@ export class ReservaService {
     }
 
     const reserva = await this.reservaRepository.findById(idReserva);
-    console.log("huesped de la reserva", reserva.huespedReservador.email)
+    
     if (!reserva) {
       throw new NotFoundException(
         `Reserva no encontrada: ${JSON.stringify(reserva)}`
       );
     }
     
-    const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
-    console.log("este es el usuario de cambio de estado" , usuario)
+        const {
+      fecha,
+      estado,
+      motivo,
+      usuario: { idusuario },
+    } = cambioEstadoReserva;
+   
     const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
     if (!resultBody.success) {
       const mensajeError = parseZodIssues(resultBody.error.issues)
       throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
     }
+       const huespedReservador = await this.usuarioServicie.buscarUsuarioLogeado(idusuario);
 
-    if (reserva.huespedReservador.email != usuario.idusuario) {
+    if (reserva.huespedReservador.email != huespedReservador.email) {
       throw new ConflictException(
         `Solo el huesped reservador ${reserva.huespedReservador.nombre}  puede cancelar la reserva`
       );
@@ -142,14 +151,18 @@ export class ReservaService {
     if (reserva.estado === estado) {
       throw new ConflictException(`La reserva ya fue ${estado}`); 
     }
-    //TODO persistir el cambio de estado
+    
     const cambioEstado = new CambioEstadoReserva({
       fecha,
       estado,
       reserva,
-      usuario,
+      usuario :huespedReservador._id ,
       motivo,
     });
+     const nuevoEstado = await this.cambioDeEstadoMongoRepository.save(cambioEstado);
+     if(!nuevoEstado){
+      throw new CreationException("No se pudo guardar el cambio de estado")
+     }
 
     if (estado === EstadoReserva.CONFIRMADA) {
       const notificacionConfirmada =
@@ -260,7 +273,7 @@ export class ReservaService {
       throw new NotFoundException(`Reserva no encontrada: ${JSON.stringify(reserva)}`);
     }
 
-    let alojamiento = await this.alojamientoRepository.findById(
+    let alojamiento = await this.alojamientoServicie.buscarAlojamientoActivo(
       reserva.alojamiento
     );
     if (!alojamiento) {

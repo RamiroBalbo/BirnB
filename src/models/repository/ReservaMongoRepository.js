@@ -41,22 +41,28 @@ export class ReservaMongoRepository {
         return nuevo.toObject();
     }
 
-    async saveUpdate(reservaActualizada) {
-        const updated = await this.model
-            .findOneAndUpdate(
-                { _id: reservaActualizada._id },
-                reservaActualizada,
-                { new: true } // devolvé el nuevo documento
-            )
-            .populate('huespedReservador')
-            .populate('alojamiento'); // populate en la query directamente
+  async saveUpdate(reservaActualizada) {
+ const updateData = {
+  estado: reservaActualizada.estado,
+  "rangoFechas.fechaInicio": reservaActualizada.rangoFechas.fechaInicio,
+  "rangoFechas.fechaFin": reservaActualizada.rangoFechas.fechaFin,
+  cantHuespedes: reservaActualizada.cantHuespedes,
+};
 
-        if (!updated) {
-            throw new Error("No se pudo actualizar reserva"); //Hacerlo un error personalizado 
-                                                              //En el archivo de ReservaException
-        }
+  const updated = await this.model.findOneAndUpdate(
+    { _id: reservaActualizada._id },
+    updateData,
+    { new: true }
+  )
+  .populate('huespedReservador')
+  .populate('alojamiento');
 
-        return updated;
-    }
+  if (!updated) {
+    throw new Error("No se pudo actualizar reserva");
+  }
+
+  return updated;
+}
+
 
 }
