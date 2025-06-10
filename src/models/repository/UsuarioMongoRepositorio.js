@@ -38,7 +38,7 @@ export class UsuarioMongoRepository {
         return resultado.toObject();
     }
 
-    async findEmail(email) {
+    async findByEmail(email) {
         const usuario = await this.model.findOne({ email }).lean();
         return usuario;
     }

@@ -33,4 +33,14 @@ export class UsuarioController {
     }
   }
 
+  async findUser(req, res, next) {
+    try {
+      const result = await this.usuarioService.findUser(req.body)
+      res.status(200).json(result)
+    }
+    catch (error) {
+      next(error)
+    }
+  }
+
 }

@@ -1,10 +1,10 @@
 export class Usuario {
 
 
-    constructor({ nombre, email, contraseña, tipo }) {
+    constructor({ nombre, email, password, tipo }) {
         this.nombre            = nombre
         this.email             = email
-        this.contraseña        = contraseña
+        this.password          = password
         this.tipo              = tipo
     }
 }

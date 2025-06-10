@@ -5,7 +5,7 @@ import { TipoUsuario } from "../entidades/enums/TipoUsuario.js"
 const usuarioSchema = new Schema({
     nombre: String,             
     email: String,
-    contraseña: String,
+    password: String,
     tipo: {
         type: String,
         enum: Object.values(TipoUsuario),
