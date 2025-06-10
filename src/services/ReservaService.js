@@ -14,14 +14,14 @@ import {NotFoundException , ConflictException, ValidationException, CreationExce
 export class ReservaService {
   constructor(
     reservaRepo,
-    alojamientoRepository,
-    usuarioRepository,
-    notificacionRepository
+    alojamientoServicie,
+    usuarioServicie,
+    notificacionServicie
   ) {
     this.reservaRepository = reservaRepo;
-    this.alojamientoRepository = alojamientoRepository;
-    this.usuarioRepository = usuarioRepository;
-    this.notificacionRepository = notificacionRepository;
+    this.alojamientoServicie = alojamientoServicie;
+    this.usuarioServicie = usuarioServicie;
+    this.notificacionServicie = notificacionServicie;
   }
 
   async create(reserva) {
@@ -44,8 +44,8 @@ export class ReservaService {
       fechaInicio: new Date(rangoFechas.fechaInicio),
       fechaFin: new Date(rangoFechas.fechaFin),
     };
-    //TODO delegar a Service 
-    const aloja = await this.alojamientoRepository.findByName(idalojamiento);
+    
+    const aloja = await this.alojamientoServicie.buscarAlojamientoActivo(idalojamiento);
     
     if (!aloja) {
       throw new NotFoundException(
@@ -65,8 +65,8 @@ export class ReservaService {
         `El alojamiento no admite esa cantidad de huéspedes , cantidadHuespedesPermitidos ${alojamiento.cantHuespedesMax}`
       );
     }
-    //TODO delegar a Service
-    const huespedReservador = await this.usuarioRepository.findEmail(
+   
+    const huespedReservador = await this.usuarioServicie.buscarUsuarioLogeado(
       idhuespedReservador
     );
     if (!huespedReservador) {
@@ -91,8 +91,8 @@ export class ReservaService {
     }
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva);
-    //TODO delegar a Service
-    const notifiacionActualizada = await this.notificacionRepository.save(
+    
+    const notifiacionActualizada = await this.notificacionServicie.save(
       notificacion
     );
 
@@ -112,7 +112,7 @@ export class ReservaService {
     }
 
     const reserva = await this.reservaRepository.findById(idReserva);
-
+    console.log("huesped de la reserva", reserva.huespedReservador.email)
     if (!reserva) {
       throw new NotFoundException(
         `Reserva no encontrada: ${JSON.stringify(reserva)}`
@@ -120,13 +120,14 @@ export class ReservaService {
     }
     
     const { fecha, estado, motivo, usuario } = cambioEstadoReserva;
-
+    console.log("este es el usuario de cambio de estado" , usuario)
     const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
     if (!resultBody.success) {
       const mensajeError = parseZodIssues(resultBody.error.issues)
       throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
     }
-    if (reserva.huespedReservador.email != usuario.email) {
+
+    if (reserva.huespedReservador.email != usuario.idusuario) {
       throw new ConflictException(
         `Solo el huesped reservador ${reserva.huespedReservador.nombre}  puede cancelar la reserva`
       );
@@ -161,7 +162,7 @@ export class ReservaService {
         reserva,
         motivo
       );
-      await this.notificacionRepository.save(notificacionCancelada);
+      await this.notificacionServicie.save(notificacionCancelada);
     }
 
     if (estado === EstadoReserva.RECHAZADA) {

@@ -93,6 +93,15 @@ export class AlojamientoService {
       items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
+  async buscarAlojamientoActivo(alojamientoId){
+        const alojamiento = await this.alojamientoRepositorio.findById(alojamientoId);
+    if (!alojamiento) {
+      throw new NotFoundException(
+        `Alojamiento con id ${alojamientoId} no encontrado`
+      );
+    }
+    return alojamiento;
+  }
 
   validarAlojamiento(alojamientoData) {
     const errores = [];

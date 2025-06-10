@@ -63,7 +63,7 @@ const usuarioController = new UsuarioController(usuarioService)
 
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoRepository,usuarioRepository,notificacionRepositorio);
+const reservaService = new ReservaService(reservaMongoRepository,alojamientoService,usuarioService,notificacionService);
 const reservaController = new ReservaController(reservaService);
 
 

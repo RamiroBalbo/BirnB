@@ -108,7 +108,14 @@ export class NotificacionService {
         return this.toDTO(notiActualizada)
     }
 
-
+    async save(notificacion){
+       const nuevaNotificacion =  await this.notificacionRepo.save(notificacion);
+        if (!nuevaNotificacion) {
+      throw new ConflictException("No se pudo actualizar la notificacion");
+        
+    }
+        return nuevaNotificacion;
+    }
     async create(notificacion) {
         const resultBody = notificacionSchema.safeParse(notificacion)
 

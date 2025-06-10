@@ -29,6 +29,13 @@ export class UsuarioService {
     }
     return this.toDTO(usuario)
   }
+  async buscarUsuarioLogeado(email){
+     const usuario = await this.usuarioRepositorio.findByEmail(email)
+    if (!usuario) {
+      throw new NotFoundException(`Usuario con email ${email} inexistente`)
+    }
+    return usuario;
+  }
 
   async findAll(page = 1, limit = 10) {
     const result = await this.usuarioRepositorio.findAll(
