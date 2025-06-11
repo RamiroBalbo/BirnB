@@ -37,8 +37,10 @@ export class UsuarioService {
     return usuario;
   }
 
-  async convertirseEnAnfitrion(usuarioGmail) {
-    const usuario = await this.usuarioRepositorio.findByEmail(usuarioGmail)
+  async convertirseEnAnfitrion(usuarioData) {
+    const email = usuarioData.email
+
+    const usuario = await this.usuarioRepositorio.findByEmail(email)
     if (!usuario) {
       throw NotFoundException(`Usuario con email ${email} inexistente`)
     }
@@ -48,11 +50,11 @@ export class UsuarioService {
     }
 
     const instanciaDeUsuario = new Usuario(usuario)
-    instanciaDeUsuario.convertirseEnAnfitrion()
+    instanciaDeUsuario.serAnfitrion()
 
     const usuarioActualizado = await this.usuarioRepositorio.update(instanciaDeUsuario)
     if (!usuarioActualizado) {
-      throw new ConflictException(`No se pudo convertir en anfitrion al usuario con mail ${usuarioGmail}`)
+      throw new ConflictException(`No se pudo convertir en anfitrion al usuario con mail ${email}`)
     }
 
     return this.toDTO(usuarioActualizado)
@@ -89,14 +91,15 @@ export class UsuarioService {
 
   validarUsuario(usuarioData) {
     const errores = []
+    const resultadoContraseña = validarPassword(usuarioData.password)
 
     if(!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
       errores.push("Mail incompleto o incorrecto")
     }
 
-    const resultado = validarPassword(usuarioData.password)
-    if(!resultado.esValida) {
-      errores.concat(resultado.errores)
+    if(!resultadoContraseña.esValida) {
+      errores.push("La contraseña no cumple con los requisitos: ")
+      errores.push(...resultadoContraseña.errores)
     }
 
     if(errores.length > 0) {

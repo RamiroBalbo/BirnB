@@ -1,10 +1,12 @@
 import axios from 'axios';
 
-const BACKEND_URL = 'http://localhost:3000'
+const BACKEND_URL = 'localhost:3000'
 
 export const loginUsuario = async (email, password) => {
+    const url = `http://${BACKEND_URL}/usuario/login`
+
     try {
-        const response = await axios.post(`${BACKEND_URL}/usuario/login`, {
+        const response = await axios.post(url, {
             email,
             password
         });
@@ -16,8 +18,10 @@ export const loginUsuario = async (email, password) => {
 }
 
 export const registrarUsuario = async (email, password, nombre) => {
+    const url = `http://${BACKEND_URL}/usuario/signup`
+
     try {
-        const response = await axios.post(`${BACKEND_URL}/usuario/signup`, {
+        const response = await axios.post(url, {
             nombre,
             email, 
             password

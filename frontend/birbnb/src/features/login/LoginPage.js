@@ -1,11 +1,13 @@
 import FormularioLogin from "../../components/formularioLogin/login/LoginForm";
 import "./LoginPage.css"
+import { Header } from "../../components/header/HeaderDeAuntenticacion"
 
 const LoginPage = () => {
     return (
-        <main className="conteiner">
-                <FormularioLogin/>
-        </main>
+        <>
+        <Header/>
+        <FormularioLogin/>
+        </>
     )
 }
 

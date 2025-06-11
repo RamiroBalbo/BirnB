@@ -45,7 +45,7 @@ export class UsuarioController {
 
   async convertirEnAnfitrion(req, res, next) {
     try {
-      const result = await this.usuarioService.convertirEnAnfitrion(req.body)
+      const result = await this.usuarioService.convertirseEnAnfitrion(req.body)
       res.status(200).json(result)
     }
     catch (error) {
