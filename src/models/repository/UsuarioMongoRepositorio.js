@@ -11,6 +11,12 @@ export class UsuarioMongoRepository {
         return nuevo.toObject();
     }
 
+    async update(usuario) {
+        const nuevo = new this.model(usuario)
+        await nuevo.save()
+        return nuevo.toObject()
+    }
+
     async findAll(page = 1, limit = 10) {
         const skip = (page - 1) * limit;
         const totalItems = await this.model.countDocuments();

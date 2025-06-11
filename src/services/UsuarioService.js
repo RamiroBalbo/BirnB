@@ -1,5 +1,5 @@
 import { Usuario } from "../models/entidades/Usuario.js";
-import { AlreadyExistsException, ValidationException, NotFoundException } from "../exceptions/ErroresComunes.js";
+import { AlreadyExistsException, ValidationException, NotFoundException, ConflictException } from "../exceptions/ErroresComunes.js";
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -35,6 +35,27 @@ export class UsuarioService {
       throw new NotFoundException(`Usuario con email ${email} inexistente`)
     }
     return usuario;
+  }
+
+  async convertirseEnAnfitrion(usuarioGmail) {
+    const usuario = await this.usuarioRepositorio.findByEmail(usuarioGmail)
+    if (!usuario) {
+      throw NotFoundException(`Usuario con email ${email} inexistente`)
+    }
+
+    if (usuario.tipo === 'ANFITRION') {
+      throw new ConflictException("El usuario ya es de tipo ANFITRION")
+    }
+
+    const instanciaDeUsuario = new Usuario(usuario)
+    instanciaDeUsuario.convertirseEnAnfitrion()
+
+    const usuarioActualizado = await this.usuarioRepositorio.update(instanciaDeUsuario)
+    if (!usuarioActualizado) {
+      throw new ConflictException(`No se pudo convertir en anfitrion al usuario con mail ${usuarioGmail}`)
+    }
+
+    return this.toDTO(usuarioActualizado)
   }
 
   async findAll(page = 1, limit = 10) {

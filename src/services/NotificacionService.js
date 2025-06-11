@@ -111,9 +111,9 @@ export class NotificacionService {
     async save(notificacion){
        const nuevaNotificacion =  await this.notificacionRepo.save(notificacion);
         if (!nuevaNotificacion) {
-      throw new ConflictException("No se pudo actualizar la notificacion");
-        
-    }
+            throw new ConflictException("No se pudo actualizar la notificacion");   
+        }
+
         return nuevaNotificacion;
     }
     async create(notificacion) {
