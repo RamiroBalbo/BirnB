@@ -19,6 +19,7 @@ export class NotificacionRepositorio {
         return await this.model
             .findById(id)
             .populate('usuario')
+            .lean()
     }
 
     async findByUser(userId, notiId) {
@@ -39,8 +40,19 @@ export class NotificacionRepositorio {
     async save(notificacion) {
         const nuevo = new this.model(notificacion);
         await nuevo.save();
-        await nuevo.populate('usuario');
-        return nuevo.toObject();
+        return nuevo.toObject().populate("usuario")
+    }
+
+    async create(notificacion) {
+        const nuevo = new this.model(notificacion)
+        await nuevo.save()
+
+        const populated = await this.model
+            .findById(nuevo._id)
+            .populate("usuario")
+            .lean()
+
+        return populated
     }
 
     async update(notificacionActualizada) {
@@ -52,7 +64,7 @@ export class NotificacionRepositorio {
             )
 
             return actualizada
-                .populate('usuario')
+                .populate("usuario")
                 .lean()
     }
 

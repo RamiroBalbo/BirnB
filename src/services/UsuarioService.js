@@ -93,16 +93,16 @@ export class UsuarioService {
     const errores = []
     const resultadoContraseña = validarPassword(usuarioData.password)
 
-    if(!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
+    if (!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
       errores.push("Mail incompleto o incorrecto")
     }
 
-    if(!resultadoContraseña.esValida) {
+    if (!resultadoContraseña.esValida) {
       errores.push("La contraseña no cumple con los requisitos: ")
       errores.push(...resultadoContraseña.errores)
     }
 
-    if(errores.length > 0) {
+    if (errores.length > 0) {
       throw new ValidationException(errores.join(" | "))
     }
   }

@@ -108,33 +108,16 @@ export class NotificacionService {
         return this.toDTO(notiActualizada)
     }
 
-    async save(notificacion){
-       const nuevaNotificacion =  await this.notificacionRepo.save(notificacion);
-        if (!nuevaNotificacion) {
-            throw new ConflictException("No se pudo actualizar la notificacion");   
-        }
+    async create(notificacionData) {
+        this.validarNotificacion(notificacionData)    
 
-        return nuevaNotificacion;
-    }
-    async create(notificacion) {
-        const resultBody = notificacionSchema.safeParse(notificacion)
-
-        if (!resultBody.success) {
-            const mensajeError = parseZodIssues(resultBody.error.issues)
-            throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
-        }
-        const {
-            mensaje,
-            usuario: { userId }
-        } = notificacion
-
-        const user = this.usuarioRepo.findById(userId)
+        const user = this.usuarioRepo.findById(notificacionData.usuario)
         if(!user) {
             throw new NotFoundException(`El usuario no se encuentra registrado`)
         }
 
-        const nuevaNoti = new Notificacion(mensaje, user)
-        const notiGuardada = await this.notificacionRepo.save(nuevaNoti)
+        const nuevaNoti = new Notificacion(notificacionData)
+        const notiGuardada = await this.notificacionRepo.create(nuevaNoti)
 
         if(!notiGuardada) throw new CreationException(`No se ha podido crear la notificacion`)
         
@@ -142,13 +125,36 @@ export class NotificacionService {
     }
 
     toDTO(notificacion) {
+        if(!notificacion) return null;
+
         return {
-            id: notificacion.id,
-            mensaje: notificacion.mensaje,
-            usuario: notificacion.usuario,
-            fechaAlta: notificacion.fechaAlta,
-            leida: notificacion.leida,
-            fechaLeida: notificacion.fechaLeida
+            id: notificacion._id?.toString() || notificacion.id,
+            mensaje: notificacion.mensaje?.trim() || "",
+            usuario: {
+                nombre: notificacion.usuario?.nombre?.trim() || "",
+                email: notificacion.usuario?.email?.trim() || "",
+                tipo: notificacion.usuario?.tipo?.trim() || ""
+            },
+            fechaAlta: notificacion.fechaAlta?.trim() || "",
+            leida: notificacion.leida?.trim() || "",
+            fechaLeida: notificacion.fechaLeida?.trim() || ""
         }
     }
-}   
+
+    validarNotificacion(notificacionData) {
+        const errores = []
+
+        if(notificacionData.mensaje.length < 8) {
+            errores.push("El mensaje debe tener al menos 8 caracteres")
+        }
+
+        if(!notificacionData.usuario) {
+            errores.push("El campo usuario no esta completo")
+        }
+
+        if (errores.length > 0) {
+            throw new ValidationException(errores.join(" | "))
+        }
+    }
+}
+

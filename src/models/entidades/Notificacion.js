@@ -1,15 +1,13 @@
 import { ConflictException} from "../../exceptions/ErroresComunes.js"
 
 export class Notificacion {
-
-    id             // Integer
     mensaje        // String
     usuario        // Usuario
     fechaAlta      // Date
     leida          // boolean
     fechaLeida     // Date
 
-    constructor(mensaje, usuario) {
+    constructor({mensaje, usuario}) {
         this.mensaje = mensaje
         this.usuario = usuario
         this.fechaAlta = new Date()
