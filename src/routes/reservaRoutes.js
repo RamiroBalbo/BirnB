@@ -11,6 +11,9 @@ export default function registerReservaRoutes(app, getController) {
     app.post("/reserva/:id/cancelacion", (req, res, next) =>
         getController(ReservaController).cancel(req, res, next)
     )
+    app.post("/reserva/:id/confirmacion", (req, res, next) =>
+        getController(ReservaController).confirmacion(req, res, next)
+    )
     // Es un post porque hay que instanciar una reserva
 
     // Consulta del historial de reservas de un usuario.
