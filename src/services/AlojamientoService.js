@@ -103,6 +103,11 @@ export class AlojamientoService {
     return alojamiento;
   }
 
+  async guardarReservaEnAlojmiento(alojamientoid , reservaid){
+   const alojamiento = await this.alojamientoRepositorio.saveReserva(alojamientoid,reservaid);
+ return alojamiento;
+  }
+
   validarAlojamiento(alojamientoData) {
     const errores = [];
 

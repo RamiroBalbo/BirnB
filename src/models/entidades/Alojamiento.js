@@ -1,4 +1,5 @@
 import { between } from '../../utils/between.js';
+import { Reserva } from './Reserva.js';
 export class Alojamiento {
     disponibilidad = null;
     constructor({ anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, reservas, fotos }) {
@@ -12,7 +13,11 @@ export class Alojamiento {
         this.direccion = direccion || { ciudad: '', pais: '' };
         this.cantHuespedesMax = cantHuespedesMax || 1; // Valor por defecto
         this.caracteristicas = caracteristicas || [];
-        this.reservas = reservas || [];
+           this.reservas = (reservas || []).map(r =>
+      r instanceof Reserva
+        ? r                    
+        : new Reserva(r)        
+    );
         this.fotos = fotos || [];   
     }
 

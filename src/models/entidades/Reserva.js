@@ -1,5 +1,5 @@
 
-
+import {RangoFechas} from "../entidades/RangoFechas.js"
 import { EstadoReserva } from "./enums/EstadoReserva.js"
 
 export class Reserva {
@@ -9,7 +9,8 @@ export class Reserva {
         this.cantHuespedes = cantHuespedes
         this.huespedReservador = huespedReservador
         this.precioPorNoche = precioPorNoche
-        this.rangoFechas = rangoFechas
+        this.rangoFechas = rangoFechas instanceof RangoFechas ?
+        rangoFechas : new RangoFechas(rangoFechas.fechaInicio, rangoFechas.fechaFin)
         this.estado = estado ?? EstadoReserva.PENDIENTE
         this.fechaAlta =  new Date()
         this.notifChecksEnviada = false
