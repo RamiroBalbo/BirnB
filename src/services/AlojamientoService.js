@@ -3,7 +3,7 @@ import {
   AlojamientoQueryParamsInvalidException,
 } from "../exceptions/AlojamientoException.js";
 import { CARACTERISTICAS_VALIDAS } from "../models/entidades/enums/Caracteristica.js";
-import { ValidationException, NotFoundException, AlreadyExistsException } from "../exceptions/ErroresComunes.js"
+import { ValidationException, NotFoundException, AlreadyExistsException, ConflictException } from "../exceptions/ErroresComunes.js"
 import { MONEDAS } from "../models/entidades/enums/Moneda.js";
 
 export class AlojamientoService {
@@ -105,6 +105,9 @@ export class AlojamientoService {
 
   async guardarReservaEnAlojmiento(alojamientoid , reservaid){
    const alojamiento = await this.alojamientoRepositorio.saveReserva(alojamientoid,reservaid);
+   if(!alojamiento){
+    throw new ConflictException("No se pudo guardar la reserva");
+   }
  return alojamiento;
   }
 
