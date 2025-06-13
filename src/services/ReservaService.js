@@ -155,11 +155,6 @@ export class ReservaService {
       throw new CreationException('No se pudo guardar el cambio de estado');
     }
 
-    if (estado === EstadoReserva.CONFIRMADA) {
-      const notificacionConfirmada = factoryNotificacion.confirmarReserva(reserva);
-      await this.notificacionRepository.save(notificacionConfirmada);
-    }
-
     if (estado === EstadoReserva.CANCELADA) {
       const notificacionCancelada = factoryNotificacion.cancelarReserva(reserva, motivo);
       await this.notificacionServicie.save(notificacionCancelada);
@@ -177,7 +172,76 @@ export class ReservaService {
     return this.toDTO(reservaActualizada);
   }
 
-  //TODO enpoint para confirmar , rechazar  , checkIn checkOut
+  ////////////////////////////////////////////////////////
+  async postConfirmacion(idReserva, cambioEstadoReserva) {
+    const resultUserId = idSchema.safeParse(idReserva);
+
+    if (!resultUserId.success) {
+      const mensajeError = parseZodIssues(resultUserId.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+
+    const reserva = await this.reservaRepository.findById(idReserva);
+
+    if (!reserva) {
+      throw new NotFoundException(`Reserva no encontrada: ${JSON.stringify(reserva)}`);
+    }
+
+    const {
+      estado,
+      motivo,
+      usuario: { idusuario },
+    } = cambioEstadoReserva;
+
+    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
+    if (!resultBody.success) {
+      const mensajeError = parseZodIssues(resultBody.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+    const anfitrion = await this.usuarioServicie.buscarUsuarioLogeado(idusuario);
+
+    if (idusuario != anfitrion.email) {
+      throw new ConflictException(
+        `Solo el anfitrion ${anfitrion.nombre} del alojamiento puede confirmar la reserva`
+      );
+    }
+
+    if (!sePuedeCancelar(reserva)) {
+      throw new ConflictException(
+        `No se puede cancelar la reserva , la reserva con fecha ${reserva.rangoFechas.fechaInicio} ya ah comenzado `
+      );
+    }
+
+    if (reserva.estado === estado) {
+      throw new ConflictException(`La reserva ya fue ${estado}`);
+    }
+
+    const cambioEstado = new CambioEstadoReserva({
+      estado,
+      reserva,
+      usuario: anfitrion._id,
+      motivo,
+    });
+
+    const nuevoEstado = await this.cambioDeEstadoMongoRepository.save(cambioEstado);
+    if (!nuevoEstado) {
+      throw new CreationException('No se pudo guardar el cambio de estado');
+    }
+      
+    if (estado === EstadoReserva.CONFIRMADA) {
+      const notificacionConfirmada = factoryNotificacion.confirmarReserva(reserva);
+      await this.notificacionServicie.save(notificacionConfirmada);
+    }
+     const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
+    if (!reservaActualizada) {
+      throw new ConflictException('No se pudo actualizar la reserva');
+    }
+    return this.toDTO(reservaActualizada);
+  }
+
+  ////////////////////////////////////////////////////////////
+
+  //TODO enpoint  , rechazar  , checkIn checkOut
 
   async findById(id) {
     let reserva = await this.reservaRepository.findById(id);
