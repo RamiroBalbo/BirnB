@@ -50,18 +50,13 @@ const alojamientoController = new AlojamientoController(alojamientoService);
 const lugaresService = new LugarService(alojamientoRepository);
 const lugaresController = new LugaresController(lugaresService);
 
-
-
-const notificacionRepositorio = new NotificacionRepositorio();
-const notificacionService = new NotificacionService(notificacionRepositorio);
-const notificacionController = new NotificacionController(notificacionService);
-
-
-
 const usuarioRepository = new UsuarioMongoRepository();
 const usuarioService = new UsuarioService(usuarioRepository);
 const usuarioController = new UsuarioController(usuarioService)
 
+const notificacionRepositorio = new NotificacionRepositorio();
+const notificacionService = new NotificacionService(notificacionRepositorio, usuarioRepository);
+const notificacionController = new NotificacionController(notificacionService);
 
 const reservaMongoRepository = new ReservaMongoRepository();
 const reservaService = new ReservaService(reservaMongoRepository,alojamientoService,usuarioService,notificacionService ,cambioDeEstadoMongoRepository );

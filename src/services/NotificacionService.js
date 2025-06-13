@@ -12,6 +12,7 @@ export class NotificacionService {
     }
 
     async findByUserWithFiltro(userId, filtroExtra = {}, page = 1, limit = 10) {
+        console.log(`Llega hasta aqui userId ${userId}`)
         validarObjectId(userId, "userId")
         
         const filtro = { usuario: userId, ...filtroExtra }
@@ -88,7 +89,7 @@ export class NotificacionService {
             throw new NotFoundException(`Notificacion de ID ${notiId} no encontrada`)
         }
 
-        if (notificacion.usuario.toString() !== userId) {
+        if (notificacion.usuario._id.toString() !== userId.toString()) { 
             throw new DoesNotBelongToUserException(`
                 Notificacion de ID ${notiId} no pertenece al usuario de ID ${userId}`)
         }
@@ -97,10 +98,15 @@ export class NotificacionService {
             throw new ConflictException(`La Notificacion con ID ${notiId} ya fue marcada como leida`)
         }
 
-        const instanciaDeNotificacion = new Notificacion(notificacion)
+        const instanciaDeNotificacion = new Notificacion({
+            usuario: notificacion.usuario._id,
+            mensaje: notificacion.mensaje
+        })
         instanciaDeNotificacion.marcarComoLeida() 
+        instanciaDeNotificacion._id = notificacion._id
 
         const notiActualizada = await this.notificacionRepo.update(instanciaDeNotificacion)
+
         if (!notiActualizada) {
             throw new ConflictException(`No se pudo actualizar la notificacion con ID ${notiId}`)
         }
@@ -109,7 +115,7 @@ export class NotificacionService {
     }
 
     async create(notificacionData) {
-        this.validarNotificacion(notificacionData)    
+        this.validarNotificacion(notificacionData)
 
         const user = this.usuarioRepo.findById(notificacionData.usuario)
         if(!user) {
@@ -128,28 +134,27 @@ export class NotificacionService {
         if(!notificacion) return null;
 
         return {
-            id: notificacion._id?.toString() || notificacion.id,
+            id: notificacion._id?.toString(),
             mensaje: notificacion.mensaje?.trim() || "",
             usuario: {
+                userId: notificacion.usuario?._id?.toString() || "",
                 nombre: notificacion.usuario?.nombre?.trim() || "",
                 email: notificacion.usuario?.email?.trim() || "",
                 tipo: notificacion.usuario?.tipo?.trim() || ""
             },
-            fechaAlta: notificacion.fechaAlta?.trim() || "",
-            leida: notificacion.leida?.trim() || "",
-            fechaLeida: notificacion.fechaLeida?.trim() || ""
+            fechaAlta: notificacion.fechaAlta?.toISOString() || null,
+            leida: notificacion.leida ?? false,
+            fechaLeida: notificacion.fechaLeida?.toISOString() || null
         }
     }
 
     validarNotificacion(notificacionData) {
         const errores = []
 
+        validarObjectId(notificacionData.usuario, "usuario")
+
         if(notificacionData.mensaje.length < 8) {
             errores.push("El mensaje debe tener al menos 8 caracteres")
-        }
-
-        if(!notificacionData.usuario) {
-            errores.push("El campo usuario no esta completo")
         }
 
         if (errores.length > 0) {

@@ -3,14 +3,14 @@ export class NotificacionController {
         this.notiService = notiService
     }
 
-    findById = async (req, res, next) => {
+    /*findById = async (req, res, next) => {
         try {
             const notificacion = await this.notiService.findById(req.params.notiId)
             res.status(200).json(notificacion)
         } catch (error) {
             next(error)
         }
-    }
+    } Por ahora no lo utilizo */
 
     findByUser = async (req, res, next) => {
         try {

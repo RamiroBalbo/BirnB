@@ -4,16 +4,16 @@ export default function registerNotificationRoutes(app, getController) {
     
     //Obtener una notificacion especifica de un usuario
     app.get("/notificaciones/:notiId/:userId", (req, res, next) => {
-        getController(NotificacionController).findByUser(req, res, next)
+        getController(NotificacionController).findByUser(req, res, next) //FUNCIONA
     })
 
     //Obtener todas las nofiticaciones de un usuario
-    app.get("/notificaciones/:userid", (req, res, next) => {
-        getController(NotificacionController).findAllByUser(req, res, next)
+    app.get("/notificaciones/:userId", (req, res, next) => {
+        getController(NotificacionController).findAllByUser(req, res, next) //FUNCIONA
     })
 
     app.post("/notificaciones", (req, res, next) => {
-        getController(NotificacionController).crearNotificacion(req, res, next)
+        getController(NotificacionController).crearNotificacion(req, res, next) //FUNCIONA
     })
 
     //Obtener las notificaciones LEIDAS de un usuario
@@ -28,6 +28,6 @@ export default function registerNotificationRoutes(app, getController) {
 
     //Marcar una notificacion especifica como leida
     app.patch("/notificaciones/:notiId/:userId/leer", (req, res, next) => {
-        getController(NotificacionController).marcarNotificacionComoLeida(req, res, next)
+        getController(NotificacionController).marcarNotificacionComoLeida(req, res, next) //FUNCIONA
     })
 }
