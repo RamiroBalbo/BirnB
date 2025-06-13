@@ -40,8 +40,6 @@ export class ReservaService {
       cantHuespedes,
       rangoFechas,
       precioPorNoche,
-      fechaAlta,
-      estado,
     } = reserva;
     const rango = {
       fechaInicio: new Date(rangoFechas.fechaInicio),
@@ -83,8 +81,6 @@ export class ReservaService {
       cantHuespedes: cantHuespedes,
       alojamiento: aloja._id,
       rangoFechas: rango,
-      estado,
-      fechaAlta: new Date(fechaAlta),
       precioPorNoche,
     });
 
@@ -92,6 +88,8 @@ export class ReservaService {
     if (!nuevaReserva) {
       throw new CreationException("No se pudo crear la reserva"); 
     }
+     
+    await this.alojamientoServicie.guardarReservaEnAlojmiento(idalojamiento,nuevaReserva._id)
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva);
     

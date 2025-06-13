@@ -4,6 +4,14 @@ export class AlojamientoMongoRepository {
   constructor() {
     this.model = AlojamientoModel;
   }
+   async saveReserva(alojamientoId, reservaId) {
+    const alojamientoActualizado = await this.model.findByIdAndUpdate(
+      alojamientoId,
+      { $push: { reservas: reservaId } },
+      { new: true }
+    );
+    return alojamientoActualizado; 
+  }
 
   async obtenerLugares({ q = "", autocomplete = false, limit = 10 }) {
     if (isNaN(limit) || limit < 1) {
