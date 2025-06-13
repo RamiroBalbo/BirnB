@@ -12,7 +12,6 @@ export class NotificacionService {
     }
 
     async findByUserWithFiltro(userId, filtroExtra = {}, page = 1, limit = 10) {
-        console.log(`Llega hasta aqui userId ${userId}`)
         validarObjectId(userId, "userId")
         
         const filtro = { usuario: userId, ...filtroExtra }

@@ -56,20 +56,20 @@ export class NotificacionRepositorio {
     }
 
 async update(noti) {
-  const id = noti._id;
+  const id = noti._id
 
-  if (!id) throw new Error("No se puede actualizar una notificación sin ID");
+  if (!id) throw new Error("No se puede actualizar una notificación sin ID")
 
   // Solo tomamos los campos que pueden actualizarse
   const camposActualizables = {
     leida: noti.leida,
     fechaLeida: noti.fechaLeida
-  };
+  }
 
   return await this.model
     .findOneAndUpdate({ _id: id }, { $set: camposActualizables }, { new: true })
     .populate("usuario")
-    .lean();
+    .lean()
 }
 
 }

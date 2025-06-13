@@ -2,7 +2,7 @@ import { ConflictException} from "../../exceptions/ErroresComunes.js"
 
 export class Notificacion {
     mensaje        // String
-    usuario        // Usuario
+    usuario        // _id de mongodb
     fechaAlta      // Date
     leida          // boolean
     fechaLeida     // Date
