@@ -55,6 +55,7 @@ export class NotificacionRepositorio {
         return populated
     }
 
+
 async update(noti) {
   const id = noti._id
 
@@ -71,5 +72,11 @@ async update(noti) {
     .populate("usuario")
     .lean()
 }
+ async saveNotificacionReservar(notificacion) {
+        const nuevo = new this.model(notificacion);
+        await nuevo.save();
+        await nuevo.populate('usuario');
+        return nuevo.toObject();
+    }
 
 }

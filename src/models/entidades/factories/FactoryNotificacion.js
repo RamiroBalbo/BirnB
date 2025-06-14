@@ -3,7 +3,7 @@ import { Notificacion } from "../Notificacion.js"
 
 export let factoryNotificacion = {
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
-        const quienRealizoLaReserva   = reserva.huespedReservador
+        const quienRealizoLaReserva   = reserva.huespedReservador.nombre
         const inicioReserva           = reserva.rangoFechas.fechaInicio
         const finReserva              = reserva.rangoFechas.fechaFin
         const alojamiento             = reserva.alojamiento
@@ -23,6 +23,7 @@ export let factoryNotificacion = {
         `.trim();        
 
         return new Notificacion(mensaje, anfitrion)
+        
     },
 
     confirmarReserva(reserva) {

@@ -92,7 +92,7 @@ export class ReservaService {
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva);
 
-    const notifiacionActualizada = await this.notificacionServicie.save(notificacion);
+    const notifiacionActualizada = await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
 
     if (!notifiacionActualizada) {
       throw new ConflictException('No se pudo actualizar la notificacion');
@@ -157,7 +157,7 @@ export class ReservaService {
 
     if (estado === EstadoReserva.CANCELADA) {
       const notificacionCancelada = factoryNotificacion.cancelarReserva(reserva, motivo);
-      await this.notificacionServicie.save(notificacionCancelada);
+      await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacionCancelada);
     }
 
     if (estado === EstadoReserva.RECHAZADA) {
@@ -230,7 +230,7 @@ export class ReservaService {
       
     if (estado === EstadoReserva.CONFIRMADA) {
       const notificacionConfirmada = factoryNotificacion.confirmarReserva(reserva);
-      await this.notificacionServicie.save(notificacionConfirmada);
+      await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacionConfirmada);
     }
      const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
     if (!reservaActualizada) {

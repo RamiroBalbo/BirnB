@@ -128,6 +128,14 @@ export class NotificacionService {
         
         return this.toDTO(notiGuardada)
     }
+      async EnviarNotificacionDeLaReserva(notificacion){
+       const nuevaNotificacion =  await this.notificacionRepo.saveNotificacionReservar(notificacion);
+        if (!nuevaNotificacion) {
+      throw new CreationException("No se pudo actualizar la notificacion");
+        
+    }
+        return nuevaNotificacion;
+    }
 
     toDTO(notificacion) {
         if(!notificacion) return null;
