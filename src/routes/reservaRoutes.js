@@ -11,7 +11,9 @@ export default function registerReservaRoutes(app, getController) {
         getController(ReservaController).confirmacion(req, res, next)
     )
     // Es un post porque hay que instanciar una reserva
-
+    app.get("/alojamiento/:id/disponible", (req, res, next) =>
+        getController(ReservaController).disponible(req, res, next)
+    )
     // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
     app.post("/reserva", (req, res, next) =>
         getController(ReservaController).create(req, res, next)

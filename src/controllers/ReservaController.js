@@ -35,6 +35,16 @@ export class ReservaController {
       next(error);
     }
   };
+   disponible = async(req,res,next) => {
+    try{
+  
+      const resultado = await this.reservaService.disponible(req.query,req.params.id
+      );
+      res.status(200).json(resultado)
+    } catch(error){
+      next(error);
+    }
+  }
 
   findAllByUserId = async (req, res, next) => {
     try {

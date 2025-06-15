@@ -30,6 +30,42 @@ export class ReservaService {
     this.notificacionServicie = notificacionServicie;
     this.cambioDeEstadoMongoRepository = cambioDeEstadoMongoRepository;
   }
+  async disponible({ fechaInicio, fechaFin, cantHuespedes},idalojamiento){
+       
+     const resultUserId = idSchema.safeParse(idalojamiento);
+    const cantidad = Number(cantHuespedes);
+    if (!resultUserId.success) {
+      const mensajeError = parseZodIssues(resultUserId.error.issues)
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
+    }
+
+    const rango = {
+    fechaInicio: new Date(fechaInicio),
+    fechaFin: new Date(fechaFin),
+  };
+    
+    const aloja = await this.alojamientoServicie.buscarAlojamientoActivo(idalojamiento);
+    
+    if (!aloja) {
+      throw new NotFoundException(
+        `alojamiento con el nombre ${idalojamiento} no encontrado `
+      );
+    }
+  
+    const alojamiento = new Alojamiento(aloja);
+    console.log(alojamiento)
+    if (!alojamiento.estasDisponibleEn(rango)) {
+      throw new ConflictException(
+        `El alojamiento ${idalojamiento}No esta disponible en las fechas seleccionadas`
+      );
+    }
+    if (!alojamiento.puedenAlojarse(cantidad)) {
+      throw new ConflictException(
+        `El alojamiento no admite esa cantidad de huéspedes , cantidadHuespedesPermitidos ${alojamiento.cantHuespedesMax}`
+      );
+    }
+    return true;
+  }
 
   async create(reserva) {
     const resultBody = reservaSchema.safeParse(reserva);
