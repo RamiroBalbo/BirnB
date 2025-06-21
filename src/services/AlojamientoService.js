@@ -110,6 +110,14 @@ export class AlojamientoService {
    }
  return alojamiento;
   }
+   async ReservasOcupadas(alojamientoId){
+
+      const rangoDeFechas = await this.alojamientoRepositorio.obtenerRangosDeFechasOcupadas(alojamientoId);
+       
+  if (!rangoDeFechas) throw new Error('rangoDeFechas no encontrado');
+     console.log(rangoDeFechas);
+    return this.toDTOrangoDeFechas(rangoDeFechas);
+  }
 
   validarAlojamiento(alojamientoData) {
     const errores = [];
@@ -155,6 +163,12 @@ export class AlojamientoService {
 
     return errores;
   }
+   toDTOrangoDeFechas(rangoFechas) {
+ return rangoFechas.map(rango => ({
+    fechaInicio: rango.fechaInicio.toISOString(), // o rango.fechaInicio si preferís Date
+    fechaFin: rango.fechaFin.toISOString(),
+  }));
+}
 
   toDTO(alojamiento) {
     if (!alojamiento) return null;

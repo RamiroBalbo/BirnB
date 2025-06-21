@@ -8,6 +8,9 @@ export default function registerAlojamientoRoutes(app, getController) {
     app.get("/alojamientos/:id", (req, res, next) =>
         getController(AlojamientoController).findById(req, res, next)
     );
+    app.get("/alojamiento/:id/reservas-ocupadas" , (req, res, next) =>
+        getController(AlojamientoController).findByReservasOcupadas(req,res,next)
+            );
 
     // Endpoint para búsqueda con múltiples filtros
     app.get("/alojamientos", (req, res, next) => {

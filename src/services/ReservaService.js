@@ -53,7 +53,7 @@ export class ReservaService {
     }
   
     const alojamiento = new Alojamiento(aloja);
-    console.log(alojamiento)
+   
     if (!alojamiento.estasDisponibleEn(rango)) {
       throw new ConflictException(
         `El alojamiento ${idalojamiento}No esta disponible en las fechas seleccionadas`

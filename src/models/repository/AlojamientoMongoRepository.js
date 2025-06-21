@@ -12,6 +12,17 @@ export class AlojamientoMongoRepository {
     );
     return alojamientoActualizado; 
   }
+   async obtenerRangosDeFechasOcupadas(alojamientoId) {
+      const alojamiento = await this.model.findById(alojamientoId)
+    .populate({
+      path: 'reservas',
+      match: { estado: 'CONFIRMADA' },
+      select: 'rangoFechas -_id'  // 
+    })
+    .lean();
+  if (!alojamiento || !alojamiento.reservas) return [];
+  return alojamiento.reservas.map(reserva => reserva.rangoFechas);
+}
 
   async obtenerLugares({ q = "", autocomplete = false, limit = 10 }) {
     if (isNaN(limit) || limit < 1) {

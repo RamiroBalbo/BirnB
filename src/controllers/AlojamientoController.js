@@ -40,6 +40,14 @@ export class AlojamientoController {
       next(error);
     }
   }
+    async findByReservasOcupadas(req,res,next){
+       try {
+      const reservasOcupadas = await this.alojamientoService.ReservasOcupadas(req.params.id);
+      res.status(200).json(reservasOcupadas);
+    } catch (error) {
+      next(error);
+    }
+  }
 
   async findByMultipleFilters(req, res, next) {
     try {

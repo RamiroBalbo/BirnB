@@ -1,5 +1,5 @@
 import axios from 'axios';
-
+import { eachDayOfInterval } from "date-fns";
 const BACKEND_URL = 'http://localhost:3000'
 
 
@@ -14,6 +14,7 @@ export async function saveReserva(reservaData) {
     throw new Error(mensajeError);
   }
 }
+
 export async function ConsultarDisponibilidad(reservaData, id) {
   try {  
     const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/disponible`, {
@@ -25,3 +26,52 @@ export async function ConsultarDisponibilidad(reservaData, id) {
     throw new Error(mensajeError);
   }
 }
+
+export async function cancelarReserva(id,reservaData) {
+  try{
+    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cancelacion`, reservaData)
+    return response.data
+  }catch(error){
+    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+    throw new Error(mensajeError)
+  }
+  
+}
+export async function confirmarReserva(id,reservaData) {
+  try{
+    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/confirmacion`, reservaData)
+    return response.data
+  }catch(error){
+    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+    throw new Error(mensajeError)
+  }
+  
+}
+  export const calcularNoches = (fechaInicio, fechaFin) => {
+    if (!fechaInicio || !fechaFin) return 0;
+    const inicio = new Date(fechaInicio);
+    const fin = new Date(fechaFin);
+    const diff = fin.getTime() - inicio.getTime();
+    return diff > 0 ? diff / (1000 * 3600 * 24) : 0;
+  };
+
+  export async function reservasOcupadas(id){
+    try{
+      const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
+      return response.data;
+    }catch(error){
+       const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";
+    throw new Error(mensajeError);
+  }
+    }
+  
+export function obtenerFechasOcupadas(rangos) {
+  return rangos.flatMap(({ fechaInicio, fechaFin }) =>
+    eachDayOfInterval({
+      start: new Date(fechaInicio),
+      end: new Date(fechaFin),
+    })
+  );
+}
+
+  
