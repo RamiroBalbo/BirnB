@@ -78,11 +78,9 @@ const handleDateChange = (rango) => {
         )}
       </h3>
       <div className="form">
-        <div>
         <SearchField label="FECHAS">
        <DateRangeComp onChange={handleDateChange} fechasOcupadas={fechasOcupadas} />
         </SearchField>
-        </div>
         <SearchField
           type="number"
           label="HUÉSPEDES"
