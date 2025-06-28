@@ -11,7 +11,11 @@ input.inputBox {
   position: relative;
  
 }
+.placeholder-like {
+  color: #999999;
+  font-style: italic; 
 
+}
 .calendarElement {
   position: absolute;
   left: 30%;

@@ -9,11 +9,11 @@ const ReservaEstadoAccion = ({
   usuarioId,
   requiereMotivo = false,
   textoSuccess,
-  botonClassName
+  botonClassName,
 }) => {
-  const [motivo, setMotivo] = useState('')
-  const [mostrarFormulario, setMostrarFormulario] = useState(false)
-  const [mensaje , setMensaje] = useState('')
+  const [motivo, setMotivo] = useState('');
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
+  const [mensaje, setMensaje] = useState('');
   const handleSubmit = async () => {
     try {
       const data = {
@@ -21,10 +21,10 @@ const ReservaEstadoAccion = ({
         usuarioId,
       };
       if (requiereMotivo) {
-        data.motivo = motivo
+        data.motivo = motivo;
       }
-      await onSubmit(id, data)
-      setMensaje(textoSuccess)
+      await onSubmit(id, data);
+      setMensaje(textoSuccess);
     } catch (error) {
       setMensaje(`Error: ${error.message}`);
     }

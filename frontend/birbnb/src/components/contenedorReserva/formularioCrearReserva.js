@@ -2,10 +2,8 @@ import { saveReserva } from '../../services/reservaServicie.js';
 import { useNavigate } from 'react-router-dom';
 
 const FormularioReserva = ({ formData, alojamientoId, usuarioid }) => {
-
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const handleReservar = async () => {
-   
     if (!usuarioid || usuarioid === '') {
       navigate('/login');
       return;
