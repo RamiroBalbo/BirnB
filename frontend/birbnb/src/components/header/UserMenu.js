@@ -32,13 +32,13 @@ export const UserMenu = () => {
         <ul>
           
           <li>
-            <Link to="/notificaciones">Notificaciones</Link>
+            <Link to="/app/notificaciones">Notificaciones</Link>
           </li>
           <li>
-            <Link to="/reserva-historial">Mis reservas</Link>
+            <Link to="/app/reserva-historial">Mis reservas</Link>
           </li>
           <li>
-            <Link to="/perfil">Perfil</Link>
+            <Link to="/app/perfil">Perfil</Link>
           </li>
           <li>
             <hr></hr>
