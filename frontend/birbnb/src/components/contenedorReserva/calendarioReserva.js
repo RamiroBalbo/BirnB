@@ -12,7 +12,7 @@ import 'react-date-range/dist/styles.css';
 import 'react-date-range/dist/theme/default.css';
 import './calendario.css';
 
-const DateRangeComp = forwardRef(({ onChange }, ref) => {
+const DateRangeComp = forwardRef(({ onChange ,fechasOcupadas = [] }, ref) => {
   const [open, setOpen] = useState(false);
   const refOne = useRef(null);
   const [seleccionado, setSeleccionado] = useState(false);
@@ -87,6 +87,7 @@ const DateRangeComp = forwardRef(({ onChange }, ref) => {
             direction="horizontal"
             className="calendarElement"
             minDate={new Date()}
+             disabledDates={fechasOcupadas}
           />
         )}
         {seleccionado && (

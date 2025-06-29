@@ -115,7 +115,7 @@ export class AlojamientoService {
       const rangoDeFechas = await this.alojamientoRepositorio.obtenerRangosDeFechasOcupadas(alojamientoId);
        
   if (!rangoDeFechas) throw new Error('rangoDeFechas no encontrado');
-     console.log(rangoDeFechas);
+     
     return this.toDTOrangoDeFechas(rangoDeFechas);
   }
 

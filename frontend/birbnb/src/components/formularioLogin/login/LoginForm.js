@@ -21,8 +21,15 @@ const FormularioLogin = () => {
     try {
         const data = await loginUsuario(email, password);
         console.log('Login exitoso: ', data);
+        const usuario = {
+          nombre :data.nombre,
+          email:data.email,
+          tipo :data.tipo,
+          id:data.id
 
+        }
         localStorage.setItem('token', data.token);
+        localStorage.setItem('usuario', JSON.stringify(usuario));
         navigate('/app'); 
 
       } catch (err) {

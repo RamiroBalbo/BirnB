@@ -9,9 +9,10 @@ import PerfilUsuarioPage from './features/perfilUsuario/PerfilUsuarioPage';
 import AlojamientoResult from './features/alojamientosResult/AlojamientoResult';
 import SignUpPage from './features/signUp/SignUpPage';
 import LoginPage from './features/login/LoginPage';
-
+import { UsuarioProvider } from './components/Context/usuarioContext';
 function App() {
   return (
+     <UsuarioProvider>
     <BrowserRouter>
       <Routes>
         {/* Rutas publicas: login y registro*/}
@@ -37,6 +38,7 @@ function App() {
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
+    </UsuarioProvider>
   );
 }
 

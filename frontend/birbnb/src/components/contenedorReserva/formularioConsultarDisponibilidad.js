@@ -9,11 +9,11 @@ import {
 } from '../../services/reservaServicie';
 import FormularioReserva from './formularioCrearReserva';
 import DateRangeComp from './calendarioReserva';
-
+import { useContext } from 'react';
+import { UsuarioContext } from '../Context/usuarioContext';
 const ConsultarDisponibilidadReserva = ({
   idalojamiento,
   precioPorNoche,
-  idusuario,
   cantHuespMax,
 }) => {
   const [datos, setDatos] = useState({
@@ -21,7 +21,7 @@ const ConsultarDisponibilidadReserva = ({
     fechaFin: '',
     cantHuespedes: 1,
   });
-
+  const {usuario} = useContext(UsuarioContext)
   const [error, setError] = useState(null);
   const [resultado, setResultado] = useState(null);
   const [fechasOcupadas, setFechasOcupadas] = useState([]);
@@ -145,7 +145,7 @@ const ConsultarDisponibilidadReserva = ({
             precioPorNoche: precioPorNoche,
           }}
           alojamientoId={idalojamiento}
-          usuarioid={idusuario}
+          usuarioid={usuario.email}
         />
       )}
 

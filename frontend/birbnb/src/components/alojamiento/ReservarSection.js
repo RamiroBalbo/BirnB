@@ -2,7 +2,7 @@
 import ConsultarDisponibilidadReserva from "../contenedorReserva/formularioConsultarDisponibilidad";
 
 
-const ReservarSection = ({alojamiento , usuario}) => {
+const ReservarSection = ({alojamiento }) => {
  
   return (
    <ConsultarDisponibilidadReserva   
