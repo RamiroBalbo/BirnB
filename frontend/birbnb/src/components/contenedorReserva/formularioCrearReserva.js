@@ -1,10 +1,9 @@
 import { saveReserva } from '../../services/reservaServicie.js';
 import { useNavigate } from 'react-router-dom';
-import { useContext } from 'react';
-import { UsuarioContext } from '../Context/usuarioContext.js';
+import { useAuth } from '../Context/usuarioContext.js';
 const FormularioReserva = ({ formData, alojamientoId}) => {
   const navigate = useNavigate();
-  const {usuario} = useContext(UsuarioContext)
+  const {usuario} = useAuth()
   const handleReservar = async () => {
     if (!usuario.email || usuario.emial === '') {
       navigate('/login');

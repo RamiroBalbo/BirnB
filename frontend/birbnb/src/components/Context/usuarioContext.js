@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState, useEffect, useContext } from 'react';
 
 export const UsuarioContext = createContext();
 
@@ -29,3 +29,5 @@ export const UsuarioProvider = ({ children }) => {
     </UsuarioContext.Provider>
   );
 };
+
+export const useAuth = () => useContext(UsuarioContext)
