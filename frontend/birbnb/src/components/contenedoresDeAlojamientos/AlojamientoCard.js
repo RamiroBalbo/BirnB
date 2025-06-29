@@ -8,7 +8,7 @@ const AlojamientoCard = ({
   cantHuespedesMax,
   fotos = [] // Valor por defecto para evitar errores
 }) => (
-  <Link to={`/alojamiento/${id}`} className="alojamiento-card-link">
+  <Link to={`/app/alojamiento/${id}`} className="alojamiento-card-link">
     <div className="alojamiento-card">
       <div className="card-content">
         <h4>{nombre}</h4>
