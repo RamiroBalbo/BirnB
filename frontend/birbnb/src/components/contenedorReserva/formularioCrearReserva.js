@@ -1,43 +1,53 @@
+import { useState } from 'react';
 import { saveReserva } from '../../services/reservaServicie.js';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/usuarioContext.js';
-const FormularioReserva = ({ formData, alojamientoId}) => {
+
+const FormularioReserva = ({ formData, alojamientoId }) => {
   const navigate = useNavigate();
-  const {usuario} = useAuth()
+  const { usuario } = useAuth();
+  const [mensaje, setMensaje] = useState('');
+  const [loading, setLoading] = useState(false);
+
   const handleReservar = async () => {
-    if (!usuario.email || usuario.emial === '') {
+    if (!usuario.email || usuario.email === '') {
       navigate('/login');
       return;
     }
 
-const reservaData = {
-  huespedReservador: {
-    idhuespedReservador: usuario.email, 
-  },
-  alojamiento: {
-    idalojamiento: alojamientoId, 
-  },
-  cantHuespedes: formData.huespedes,
-  rangoFechas: {
-    fechaInicio: formData.fechaEntrada,
-    fechaFin: formData.fechaSalida,
-  },
-  precioPorNoche: formData.precioPorNoche,
-};
-   
+    const reservaData = {
+      huespedReservador: {
+        idhuespedReservador: usuario.email,
+      },
+      alojamiento: {
+        idalojamiento: alojamientoId,
+      },
+      cantHuespedes: formData.huespedes,
+      rangoFechas: {
+        fechaInicio: formData.fechaEntrada,
+        fechaFin: formData.fechaSalida,
+      },
+      precioPorNoche: formData.precioPorNoche,
+    };
+
     try {
-      const result = await saveReserva(reservaData);
-      console.log('Reserva creada con exito ', result);
+      setLoading(true);
+      await saveReserva(reservaData);
+      setMensaje('✅ Reserva creada con éxito');
     } catch (error) {
-      alert(error.message);
+      console.error('Error al reservar:', error);
+      setMensaje(`❌ Error: ${error.message}`);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div>
-      <button className="botonReservar" onClick={handleReservar}>
-        Reservar
+      <button className="botonReservar" onClick={handleReservar} disabled={loading}>
+        {loading ? 'Reservando...' : 'Reservar'}
       </button>
+      {mensaje && <p className="mensajeReserva">{mensaje}</p>}
     </div>
   );
 };

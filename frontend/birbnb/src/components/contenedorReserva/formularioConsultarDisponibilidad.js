@@ -1,103 +1,25 @@
-import { useState, useEffect, useRef } from 'react';
+import { useAuth } from '../Context/usuarioContext';
 import SearchField from '../searchBar/generic/SearchField';
-import '../alojamiento/ReservarSection.css';
-import {
-  ConsultarDisponibilidad,
-  reservasOcupadas,
-  obtenerFechasOcupadas,
-  calcularNoches,
-} from '../../services/reservaServicie';
 import FormularioReserva from './formularioCrearReserva';
 import DateRangeComp from './calendarioReserva';
-import { useAuth } from '../Context/usuarioContext';
-const ConsultarDisponibilidadReserva = ({
-  idalojamiento,
-  precioPorNoche,
-  cantHuespMax,
-}) => {
-  const [datos, setDatos] = useState({
-    fechaInicio: '',
-    fechaFin: '',
-    cantHuespedes: 1,
-  });
-  const {usuario} = useAuth()
-  const [error, setError] = useState(null);
-  const [resultado, setResultado] = useState(null);
-  const [fechasOcupadas, setFechasOcupadas] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const noches = calcularNoches(datos.fechaInicio, datos.fechaFin);
-  const datePickerRef = useRef();
-  
-  useEffect(() => {
-    async function cargarFechas() {
-      try {
-        const rangos = await reservasOcupadas(idalojamiento);
-        const fechas = obtenerFechasOcupadas(rangos);
-        setFechasOcupadas(fechas);
-      } catch (err) {
-        console.error('Error al obtener reservas ocupadas', err);
-      }
-    }
-    cargarFechas();
-  }, [idalojamiento]);
+import { useDisponibilidadReserva } from './disponibilidad';
+import '../alojamiento/ReservarSection.css';
 
-  const handleDateChange = (rango) => {
-    const [inicio, fin] = rango;
+const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHuespMax }) => {
+  const { usuario } = useAuth();
 
-    if (
-      !inicio ||
-      !fin ||
-      !(inicio instanceof Date) ||
-      !(fin instanceof Date)
-    ) {
-      setDatos((prev) => ({
-        ...prev,
-        fechaInicio: '',
-        fechaFin: '',
-      }));
-      setResultado(null);
-      return;
-    }
-    setDatos((prev) => ({
-      ...prev,
-      fechaInicio: inicio.toISOString().split('T')[0],
-      fechaFin: fin.toISOString().split('T')[0],
-    }));
-
-    setResultado(null);
-    setError(null);
-  };
-
-  const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setDatos((prevDatos) => ({
-      ...prevDatos,
-      [name]: value,
-    }));
-
-    setResultado(null);
-    setError(null);
-  };
-
-  const handleConsulta = async () => {
-    if (!datos.fechaInicio || !datos.fechaFin) {
-      setError('Seleccioná un rango de fechas');
-      datePickerRef.current?.abrirCalendario();
-      return;
-    }
-    setLoading(true);
-    try {
-      const response = await ConsultarDisponibilidad(datos, idalojamiento);
-      setResultado(response);
-      setError(null);
-    } catch (error) {
-      console.error('Error al consultar disponibilidad:', error);
-      setError('No se pudo consultar la disponibilidad.');
-      setResultado(null);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    datos,
+    fechasOcupadas,
+    resultado,
+    error,
+    loading,
+    noches,
+    refCalendario,
+    handleDateChange,
+    handleInputChange,
+    handleConsulta,
+  } = useDisponibilidadReserva(idalojamiento, cantHuespMax);
 
   return (
     <section className="reservar">
@@ -110,23 +32,26 @@ const ConsultarDisponibilidadReserva = ({
           </p>
         )}
       </h3>
+
       <div className="form">
         <SearchField label="FECHAS">
           <DateRangeComp
-            ref={datePickerRef}
+            ref={refCalendario}
             onChange={handleDateChange}
             fechasOcupadas={fechasOcupadas}
           />
         </SearchField>
-        <SearchField
-          type="number"
-          label="HUÉSPEDES"
-          name="cantHuespedes"
-          value={datos.cantHuespedes}
-          min="1"
-          max={cantHuespMax}
-          onChange={handleInputChange}
-        />
+
+      <SearchField
+  type="number"
+  label="HUÉSPEDES"
+  name="cantHuespedes"
+  value={datos.cantHuespedes}
+  min="1"
+  max={cantHuespMax}
+  onChange={handleInputChange}
+  onKeyDown={(e) => e.preventDefault()}  
+/>
       </div>
 
       {(resultado === null || resultado === false) && (

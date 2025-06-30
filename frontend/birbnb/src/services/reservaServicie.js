@@ -65,13 +65,18 @@ export async function confirmarReserva(id,reservaData) {
   }
     }
   
+export function normalizarFechaLocal(fecha) {
+  const utc = new Date(fecha);
+  return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
+}
+
 export function obtenerFechasOcupadas(rangos) {
-  return rangos.flatMap(({ fechaInicio, fechaFin }) =>
-    eachDayOfInterval({
-      start: new Date(fechaInicio),
-      end: new Date(fechaFin),
-    })
-  );
+  return rangos.flatMap(({ fechaInicio, fechaFin }) => {
+    return eachDayOfInterval({
+      start: normalizarFechaLocal(fechaInicio),
+      end: normalizarFechaLocal(fechaFin),
+    });
+  });
 }
 
   
