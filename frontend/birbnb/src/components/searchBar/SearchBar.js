@@ -53,7 +53,7 @@ const SearchBar = () => {
       alert('Por favor complete algún campo');
     } else {
       // Redirigir a la URL de resultados con los parámetros
-      navigate(`/alojamientosResults?${queryParams.toString()}`);
+      navigate(`/app/alojamientosResults?${queryParams.toString()}`);
     }
   };
 
