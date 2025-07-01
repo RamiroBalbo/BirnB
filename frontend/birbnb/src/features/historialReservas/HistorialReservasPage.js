@@ -1,5 +1,10 @@
+
 import ReservaCard from "../../components/historialReservas/ReservaCard";
 import "./HistorialReservasPage.css"
+
+
+
+
 
 const HistorialReservasPage = () => {
   return (

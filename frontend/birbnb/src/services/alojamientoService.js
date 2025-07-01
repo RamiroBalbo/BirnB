@@ -12,6 +12,7 @@ export const getAlojamientosByMultipleFilters = async (filters) => {
   if (filters.max !== undefined) params.append('max', filters.max);
   if (filters.cantidad !== undefined) params.append('cantidad', filters.cantidad);
   if (filters.caracteristicas && filters.caracteristicas.length > 0) params.append('caracteristicas', filters.caracteristicas);
+  if (filters.rangoFechas) params.append('rangoFechas', filters.rangoFechas)
   if (filters.page) params.append('page', filters.page);
   if (filters.limit) params.append('limit', filters.limit);
 

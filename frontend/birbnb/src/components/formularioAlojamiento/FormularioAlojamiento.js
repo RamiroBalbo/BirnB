@@ -14,7 +14,7 @@ const FormularioAlojamiento = () => {
     } else {
       // Redireccionar a la ruta "/alojamientos" con parámetros de búsqueda
       navigate(
-        `/alojamientosResults?ciudad=${encodeURIComponent(ciudad)}&pais=${encodeURIComponent(pais)}`,
+        `/app/alojamientosResults?ciudad=${encodeURIComponent(ciudad)}&pais=${encodeURIComponent(pais)}`,
       );
     }
   };

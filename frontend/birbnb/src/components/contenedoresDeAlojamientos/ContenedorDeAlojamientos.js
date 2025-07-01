@@ -3,9 +3,8 @@ import ContenedorHeader from './ContenedorHeader';
 import React, { useEffect, useState } from 'react';
 import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
 import './ContenedorDeAlojamientos.css';
-import { set } from 'mongoose';
 
-const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit }) => {
+const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, rangoFechas, page, limit }) => {
   const [alojamientos, setAlojamientos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,6 +23,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
           max: normalizeNumber(precioMax, 1000000),
           cantidad: normalizeNumber(cantidad, 1),
           caracteristicas: caracteristicas && caracteristicas.length > 0 ? caracteristicas : undefined,
+          rangoFechas: rangoFechas || undefined,
           page: normalizeNumber(page, 1),
           limit: normalizeNumber(limit, 4),
         };
@@ -38,7 +38,7 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
     };
 
     fetchAlojamientos();
-  }, [ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, page, limit]);
+  }, [ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, rangoFechas, page, limit]);
 
   if (error) return <div>Error: {error}</div>;
 

@@ -1,11 +1,19 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState , useEffect , useRef } from 'react';
+import { useAuth } from '../Context/usuarioContext';
 
 export const UserMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
   const ocultar = isOpen ? '' : 'hidden';
    const referenciaAlMenu = useRef(null);
+      
+   const {logout} = useAuth();
+   const navigate = useNavigate();
 
+  const handleLogout =  () => {
+    logout();
+    navigate("/login");
+}
     useEffect(() => {
     const handleClickOutside = (event) => {
       if (referenciaAlMenu.current && !referenciaAlMenu.current.contains(event.target)) { //event.target elemento donde el usuario hace click
@@ -32,17 +40,17 @@ export const UserMenu = () => {
         <ul>
           
           <li>
-            <Link to="/notificaciones">Notificaciones</Link>
+            <Link to="/app/notificaciones">Notificaciones</Link>
           </li>
           <li>
-            <Link to="/reserva-historial">Mis reservas</Link>
+            <Link to="/app/reserva-historial">Mis reservas</Link>
           </li>
           <li>
-            <Link to="/perfil">Perfil</Link>
+            <Link to="/app/perfil">Perfil</Link>
           </li>
           <li>
             <hr></hr>
-            <Link to="/logout">Cerrar sesión</Link>
+            <button onClick={handleLogout}>Cerrar sesión</button>
           </li>
         </ul>
       </div>

@@ -24,6 +24,9 @@ const SearchBar = () => {
     const ciudad = ciudadYPais[0] ? ciudadYPais[0].trim() : '';
     const pais = ciudadYPais[1] ? ciudadYPais[1].trim() : '';
 
+    const fechaEntrada = e.target.elements.fechaEntrada.value;
+    const fechaSalida = e.target.elements.fechaSalida.value;
+
     // Construir la lista de características seleccionadas
     const caracteristicas = [];
     if (wifi) caracteristicas.push('WIFI');
@@ -41,6 +44,10 @@ const SearchBar = () => {
     if (ciudad !== '') queryParams.append('ciudad', ciudad);
     if (pais !== '') queryParams.append('pais', pais);
 
+    if (fechaEntrada && fechaSalida) {
+      queryParams.append('rangoFechas', `${fechaEntrada},${fechaSalida}`);
+    }
+
     // Si no se ingresó ningún filtro, alertar
     if (
       ciudad === '' &&
@@ -48,12 +55,13 @@ const SearchBar = () => {
       cantidadHuespedes === '' &&
       precioMin === '' &&
       precioMax === '' &&
-      caracteristicas.length === 0
+      caracteristicas.length === 0 &&
+      (!fechaEntrada || !fechaSalida)
     ) {
       alert('Por favor complete algún campo');
     } else {
       // Redirigir a la URL de resultados con los parámetros
-      navigate(`/alojamientosResults?${queryParams.toString()}`);
+      navigate(`/app/alojamientosResults?${queryParams.toString()}`);
     }
   };
 
