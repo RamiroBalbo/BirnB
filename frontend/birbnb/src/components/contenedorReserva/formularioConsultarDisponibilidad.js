@@ -1,4 +1,4 @@
-import { useAuth } from '../Context/usuarioContext';
+
 import SearchField from '../searchBar/generic/SearchField';
 import FormularioReserva from './formularioCrearReserva';
 import DateRangeComp from './calendarioReserva';
@@ -6,7 +6,7 @@ import { useDisponibilidadReserva } from './disponibilidad';
 import '../alojamiento/ReservarSection.css';
 
 const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHuespMax }) => {
-  const { usuario } = useAuth();
+
 
   const {
     datos,
@@ -69,7 +69,7 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
             precioPorNoche: precioPorNoche,
           }}
           alojamientoId={idalojamiento}
-          usuarioid={usuario.email}
+      
         />
       )}
 
