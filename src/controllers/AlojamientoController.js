@@ -1,3 +1,5 @@
+import { RangoFechas } from '../models/entidades/RangoFechas.js';
+
 export class AlojamientoController {
   constructor(alojamientoService) {
     this.alojamientoService = alojamientoService;
@@ -51,15 +53,16 @@ export class AlojamientoController {
 
   async findByMultipleFilters(req, res, next) {
     try {
-      const { 
+      const {
         cantidad, 
         min, 
         max, 
         caracteristicas, 
         ciudad, 
         pais,
-        page = 1, 
-        limit = 10 
+        rangoFechas,
+        page = 1,
+        limit = 10
       } = req.query;
       
       const filters = {};
@@ -92,9 +95,21 @@ export class AlojamientoController {
       } else if (pais) {
         filters["direccion.ciudad.pais.nombre"] = pais;
       }
-    
+
+      let rangoFechasObj;
+      if (rangoFechas) {
+        const [desdeStr, hastaStr] = rangoFechas.split(',');
+        if (desdeStr && hastaStr) {
+          const desde = new Date(desdeStr);
+          const hasta = new Date(hastaStr);
+          rangoFechasObj = new RangoFechas(desde, hasta);
+        }
+      }
+
+
       const result = await this.alojamientoService.findByMultipleFilters(
         filters,
+        rangoFechasObj,
         parseInt(page),
         parseInt(limit)
       );

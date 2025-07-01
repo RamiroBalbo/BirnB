@@ -1,4 +1,5 @@
 import { AlojamientoModel } from "../dbModels/AlojamientoModel.js";
+import { Alojamiento } from '../entidades/Alojamiento.js';
 
 export class AlojamientoMongoRepository {
   constructor() {

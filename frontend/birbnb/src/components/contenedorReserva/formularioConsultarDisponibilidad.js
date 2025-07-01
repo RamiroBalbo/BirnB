@@ -43,15 +43,15 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
         </SearchField>
 
       <SearchField
-  type="number"
-  label="HUÉSPEDES"
-  name="cantHuespedes"
-  value={datos.cantHuespedes}
-  min="1"
-  max={cantHuespMax}
-  onChange={handleInputChange}
-  onKeyDown={(e) => e.preventDefault()}  
-/>
+        type="number"
+        label="HUÉSPEDES"
+        name="cantHuespedes"
+        value={datos.cantHuespedes}
+        min="1"
+        max={cantHuespMax}
+        onChange={handleInputChange}
+        onKeyDown={(e) => e.preventDefault()}
+      />
       </div>
 
       {(resultado === null || resultado === false) && (

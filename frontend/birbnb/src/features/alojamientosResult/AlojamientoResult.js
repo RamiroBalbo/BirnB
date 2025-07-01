@@ -17,6 +17,8 @@ export const AlojamientoResult = () => {
   const cantidad = searchParams.get('cantidad') || '';              
   const caracteristicas = searchParams.get('caracteristicas') || '';
 
+  const rangoFechas = searchParams.get('rangoFechas') || '';
+
   const handleNextPage = () => {
     setCurrentPage(prevPage => prevPage + 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -39,6 +41,7 @@ export const AlojamientoResult = () => {
           precioMax={max}
           cantidad={cantidad}
           caracteristicas={caracteristicas}
+          rangoFechas={rangoFechas}
           page={currentPage}
         />
       </div>

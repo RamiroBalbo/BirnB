@@ -63,7 +63,7 @@ export class AlojamientoService {
     return this.toDTO(alojamiento);
   }
 
-  async findByMultipleFilters(filters, page = 1, limit = 10) {
+  async findByMultipleFilters(filters, rangoFechas, page = 1, limit = 10) {
     if (isNaN(page) || isNaN(limit)) {
       throw new AlojamientoQueryParamsInvalidException(
         "Los parámetros de paginación deben ser números"
@@ -76,21 +76,27 @@ export class AlojamientoService {
       );
     }
 
-    const result = await this.alojamientoRepositorio.findByMultipleFilters(
+    const resultRaw = await this.alojamientoRepositorio.findByMultipleFilters(
       filters,
       parseInt(page),
       parseInt(limit)
     );
 
-    if (result.items.length === 0) {
+    const alojamientos = resultRaw.items.map(item => new Alojamiento(item));
+
+    const filtered = rangoFechas
+      ? alojamientos.filter(a => a.estasDisponibleEn(rangoFechas))
+      : alojamientos;
+
+    if (filtered.length === 0) {
       throw new NotFoundException(
         "No se encontraron alojamientos con los filtros especificados"
       );
     }
 
     return {
-      ...result,
-      items: result.items.map((alojamiento) => this.toDTO(alojamiento)),
+      ...resultRaw,
+      items: resultRaw.items.map((alojamiento) => this.toDTO(alojamiento)),
     };
   }
   async buscarAlojamientoActivo(alojamientoId){
