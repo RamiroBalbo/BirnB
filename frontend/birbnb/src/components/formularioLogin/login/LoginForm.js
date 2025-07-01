@@ -2,13 +2,13 @@ import './LoginForm.css';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { loginUsuario } from '../../../services/usuarioService';
-
+import { useAuth } from '../../Context/usuarioContext';
 const FormularioLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-
+ const { login } = useAuth();
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -30,6 +30,7 @@ const FormularioLogin = () => {
         }
         localStorage.setItem('token', data.token);
         localStorage.setItem('usuario', JSON.stringify(usuario));
+        login(usuario);
         navigate('/app'); 
 
       } catch (err) {

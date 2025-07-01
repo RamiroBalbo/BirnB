@@ -10,10 +10,11 @@ const FormularioReserva = ({ formData, alojamientoId }) => {
   const [loading, setLoading] = useState(false);
 
   const handleReservar = async () => {
-    if (!usuario.email || usuario.email === '') {
-      navigate('/login');
-      return;
-    }
+  
+ if (!usuario || !usuario.email) {
+  navigate('/login');
+  return;
+}
 
     const reservaData = {
       huespedReservador: {
