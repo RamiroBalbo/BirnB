@@ -13,7 +13,11 @@ export const loginUsuario = async (email, password) => {
 
         return response.data;
     } catch (error) {
-        throw new Error(error.response?.data?.mensaje || 'Error al iniciar sesión');
+        if(error.response) {
+            throw error.response.data
+        } else {
+            throw new Error("Error de conexión al servidor")
+        }       
     }
 }
 
@@ -29,6 +33,10 @@ export const registrarUsuario = async (email, password, nombre) => {
 
         return response.data;
     } catch (error) {
-        throw new Error(error.response?.data?.mensaje || 'Error al crear la cuenta');
+        if(error.response) {
+            throw error.response.data
+        } else {
+            throw new Error("Error de conexión al servidor")
+        }       
     }
 }
