@@ -50,7 +50,7 @@ export const UserMenu = () => {
           </li>
           <li>
             <hr></hr>
-        <button onClick={handleLogout}>cerrar sesion</button>
+            <button onClick={handleLogout}>Cerrar sesión</button>
           </li>
         </ul>
       </div>
