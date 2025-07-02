@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BACKEND_URL = 'localhost:3000'
+const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 
 export const getAlojamientosByMultipleFilters = async (filters) => {
@@ -16,7 +16,7 @@ export const getAlojamientosByMultipleFilters = async (filters) => {
   if (filters.page) params.append('page', filters.page);
   if (filters.limit) params.append('limit', filters.limit);
 
-  const url = `http://${BACKEND_URL}/alojamientos?${params.toString()}`;
+  const url = `https://${BACKEND_URL}/alojamientos?${params.toString()}`;
   console.log('🚀 URL final:', url);
 
   const response = await axios.get(url,
@@ -34,7 +34,7 @@ export const getAlojamientosByMultipleFilters = async (filters) => {
 
 export const getAlojamientoById = async (id) => {
   try {
-    const response = await axios.get(`http://${BACKEND_URL}/alojamientos/${id}`);
+    const response = await axios.get(`https://${BACKEND_URL}/alojamientos/${id}`);
     return response.data;
   } catch (error) {
     throw new Error('Error al obtener el alojamiento');

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { eachDayOfInterval } from "date-fns";
-const BACKEND_URL = 'http://localhost:3000'
+const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 
 export async function saveReserva(reservaData) {
