@@ -11,7 +11,7 @@ export class ReservaMongoRepository {
         return await this.model
             .findOne({ _id: id })
             .populate('huespedReservador')
-            // .populate('alojamiento') lo saco porque rompo el encapsulamiento y prefiero hacer un findById de alojamiento
+             .populate('alojamiento') 
             // .lean(); al parecer al agregar .lean() no me deja usar los metodos de la reserva , como _actualizarEstado
     }
 
