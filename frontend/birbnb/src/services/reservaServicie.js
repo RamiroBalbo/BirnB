@@ -27,9 +27,9 @@ export async function ConsultarDisponibilidad(reservaData, id) {
   }
 }
 
-export async function cancelarReserva(id,reservaData) {
+export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cancelacion`, reservaData)
+    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
     const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
@@ -37,16 +37,7 @@ export async function cancelarReserva(id,reservaData) {
   }
   
 }
-export async function confirmarReserva(id,reservaData) {
-  try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/confirmacion`, reservaData)
-    return response.data
-  }catch(error){
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
-    throw new Error(mensajeError)
-  }
-  
-}
+
   export const calcularNoches = (fechaInicio, fechaFin) => {
     if (!fechaInicio || !fechaFin) return 0;
     const inicio = new Date(fechaInicio);
@@ -78,5 +69,3 @@ export function obtenerFechasOcupadas(rangos) {
     });
   });
 }
-
-  
