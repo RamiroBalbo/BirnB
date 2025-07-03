@@ -1,39 +1,39 @@
 import './ReservaCard.css';
-
 import React from 'react';
 
 const ReservaCard = ({ reserva }) => {
 
+  //TODO: Poner los parametros q corresponden
   return (
     <div className="reserva-card">
       <div className="reserva-header">
-        <span className="reserva-fecha">2023-01-13</span>
+        <span className="reserva-fecha">Fecha: {reserva.fechaAlta}</span>
       </div>
       <div className="reserva-body">
         <p>
-          <strong>reserva:</strong>683e566d7173fcfd091f8555
+          <strong>Reserva:</strong> {reserva.reservaId}
         </p>
         <ul className="reserva-lista">
           <li>
-            <strong>Huésped:</strong>6825163ab73f306d6b13fcaa
+            <strong>Huésped:</strong> {reserva.huespedReservadorId}
           </li>
           <li>
-            <strong>Cantidad huéspedes:</strong> 4
+            <strong>Cantidad huéspedes:</strong> {reserva.cantidadHuespedes}
           </li>
           <li>
-            <strong>Alojamiento:</strong>6825215e1efe10c8370e0044
+            <strong>Alojamiento:</strong> {reserva.alojamientoId}
           </li>
           <li>
-            <strong>Rango fechas:</strong> 15/01/2023 - 20/01/2023
+            <strong>Rango fechas:</strong> {reserva.rangoFechas?.fechaInicio} - {reserva.rangoFechas?.fechaFin}
           </li>
           <li>
-            <strong>Estado:</strong> Confirmada
+            <strong>Estado:</strong> {reserva.estado}
           </li>
           <li>
-            <strong>Precio por noche:</strong> $5800
+            <strong>Precio por noche:</strong> ${reserva.precioNoche}
           </li>
         </ul>
-          <div className="reserva-footer">
+        <div className="reserva-footer">
           <button className="reserva-boton">Cancelar</button>
         </div>
       </div>

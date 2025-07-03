@@ -16,7 +16,7 @@ export async function saveReserva(reservaData) {
 }
 
 export async function ConsultarDisponibilidad(reservaData, id) {
-  try {  
+  try {
     const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/disponible`, {
       params: reservaData
     });
@@ -40,10 +40,10 @@ export async function cambioEstado(id,cambioEstadoData) {
 
 export async function findAllByUserId(userId, query) {
   try{
-    const response = await axios.get(`${BACKEND_URL}/reserva/${userId}/historial`, {
+    const response = await axios.get(`http://localhost:3000/reserva/${userId}/historial`, {
       params: query
     })
-    return response.data
+    return response.data;
   }catch(error){
     const mensajeError = error.response?.data?.message || "Error consultar reservas del usuario"
     throw new Error(mensajeError)

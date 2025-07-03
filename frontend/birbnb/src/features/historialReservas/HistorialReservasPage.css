@@ -1,12 +1,5 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 .conteiner {
-  width: 1200px;
-  height: 1200px;
   margin: auto;
 }
 
@@ -20,6 +13,12 @@
   padding-bottom: 0.5rem;
   border-bottom: 2px solid #ccc;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-self: center;
 }
 
 /* Media queries para pantallas pequeñas y medianas */
