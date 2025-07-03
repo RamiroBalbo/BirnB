@@ -32,6 +32,16 @@ export class UsuarioController {
       next(error);
     }
   }
+  async findByUser(req,res,next){
+    try{
+
+      const result = await this.usuarioService.findByUser(req.params.id);
+      res.status(200).json(result);
+
+    }catch(error){
+    next(error);
+    }
+  }
 
   async findUser(req, res, next) {
     try {

@@ -1,5 +1,6 @@
 import { Usuario } from "../models/entidades/Usuario.js";
 import { AlreadyExistsException, ValidationException, NotFoundException, ConflictException } from "../exceptions/ErroresComunes.js";
+import { idSchema } from "../schemas/idSchema.js";
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -35,6 +36,18 @@ export class UsuarioService {
       throw new NotFoundException(`Usuario con email ${email} inexistente`)
     }
     return usuario;
+  }
+  async findByUser(idUser){
+      const idUserResult = idSchema.safeParse(idUser);
+        if (!idUserResult .success) {
+          throw new ValidationException(`Error en ID: ${parseZodIssues(resultUserId.error.issues)}`);
+        }
+        const usuario = await this.usuarioRepositorio.findById(idUser)
+        if(!usuario){
+          throw new NotFoundException("Usuario no encontrado");
+        }
+        return this.toDTO(usuario)
+
   }
 
   async convertirseEnAnfitrion(usuarioData) {
