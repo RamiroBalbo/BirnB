@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 export const Header = () => (
     <header className="nav-container">
         <nav>
-            <Link to="/" className='header_logo'>
+            <Link to="/app" className='header_logo'>
                 <img
                     className="logo"
                     src="logo-provisorio.png"

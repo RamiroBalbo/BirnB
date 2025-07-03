@@ -4,15 +4,13 @@ import { useNavigate, Link } from 'react-router-dom';
 import { loginUsuario } from '../../../services/usuarioService';
 import { useAuth } from '../../Context/usuarioContext';
 
-const FormularioLogin = () => {
+const FormularioLogin = (modo) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const navigate = useNavigate();
  const { login } = useAuth();
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
+  const handleLogin = async (e) => {
     
     if (!email.trim() || !password.trim()) {
       setError("Por favor completá todos los campos.");
@@ -29,10 +27,16 @@ const FormularioLogin = () => {
           id:data.id
 
         }
+
         localStorage.setItem('token', data.token);
         localStorage.setItem('usuario', JSON.stringify(usuario));
         login(usuario);
-        navigate('/app'); 
+        
+        if (modo == "anfitrion") {
+          navigate('/app/anfitrion'); 
+        } else {
+          navigate('/app')
+        }
 
       } catch (err) {
         setError(err.message);
@@ -42,7 +46,7 @@ const FormularioLogin = () => {
   return (
     <section className="login-container">
       <h2>Iniciar sesión</h2>
-      <form className="login-form" onSubmit={handleSubmit}>
+      <form className="login-form">
         <input 
           type="email" 
           id="email"
@@ -62,7 +66,12 @@ const FormularioLogin = () => {
           onChange={(e) => setPassword(e.target.value)} 
         />
         {error && <p className="error-msg">{error}</p>}
-        <button type="submit">Ingresar</button>
+        <button type="button" onClick={() => handleLogin("huesped")}>
+          Ingresar como huesped
+        </button>
+        <button type="button" onClick={() => handleLogin("anfitrion")}>
+          Ingresar como anfitrión
+        </button>
         <p>
           ¿No tenés cuenta? <Link to="/signup">Registrate</Link>
         </p>
