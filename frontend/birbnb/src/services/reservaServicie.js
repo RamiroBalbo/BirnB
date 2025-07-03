@@ -5,7 +5,7 @@ const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 export async function saveReserva(reservaData) {
   try {
-    const response = await axios.post(`${BACKEND_URL}/reserva`, reservaData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva`, reservaData)
 
     return response.data
 
@@ -17,7 +17,7 @@ export async function saveReserva(reservaData) {
 
 export async function ConsultarDisponibilidad(reservaData, id) {
   try {  
-    const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/disponible`, {
+    const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/disponible`, {
       params: reservaData
     });
     return response.data;
@@ -29,7 +29,7 @@ export async function ConsultarDisponibilidad(reservaData, id) {
 
 export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
     const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
@@ -48,7 +48,7 @@ export async function cambioEstado(id,cambioEstadoData) {
 
   export async function reservasOcupadas(id){
     try{
-      const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
+      const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
        const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";
