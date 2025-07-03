@@ -95,12 +95,25 @@ const SearchBar = ({
       queryParams.append('rangoFechas', `${fechaEntrada},${fechaSalida}`);
     }
 
-    // Validación básica
+    // validaciones
     if (!ciudad && !pais && !cantidadHuespedes && !precioMin && !precioMax && 
         caracteristicas.length === 0 && (!fechaEntrada || !fechaSalida)) {
       alert('Por favor complete algún campo');
       return;
+        }
+      if (precioMin && precioMax && precioMin > precioMax) {
+      alert('Precio mínimo no puede ser mayor que el precio máximo');
+      return;
     }
+    if (cantidadHuespedes && (isNaN(cantidadHuespedes) || (cantidadHuespedes < 1))) {
+      alert('Cantidad de huéspedes debe ser un número positivo');
+    return;
+    }
+    if (new Date(fechaEntrada) >= new Date(fechaSalida)) {
+      alert('Fecha de entrada debe ser anterior a la fecha de salida');
+      return;
+    }
+
 
     navigate(`/app/alojamientosResults?${queryParams.toString()}`);
   };

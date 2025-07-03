@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ContenedorDeAlojamientos from '../../components/contenedoresDeAlojamientos/ContenedorDeAlojamientos';
 import './AlojamientoResult.css';
 import SearchBar from '../../components/searchBar/SearchBar';
@@ -8,22 +8,21 @@ export const AlojamientoResult = () => {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showNextButton, setShowNextButton] = useState(false);
 
-
-  // Recuperar todos los parámetros del query (NUEVO)
-  const ciudad = searchParams.get('ciudad') || '';                
-  const pais = searchParams.get('pais') || '';                  
-  const min = searchParams.get('min') || '';                        
-  const max = searchParams.get('max') || '';                      
-  const cantidad = searchParams.get('cantidad') || '';              
+  // Recuperar parámetros del query
+  const ciudad = searchParams.get('ciudad') || '';
+  const pais = searchParams.get('pais') || '';
+  const min = searchParams.get('min') || '';
+  const max = searchParams.get('max') || '';
+  const cantidad = searchParams.get('cantidad') || '';
   const caracteristicas = searchParams.get('caracteristicas') || '';
-
   const rangoFechas = searchParams.get('rangoFechas') || '';
 
-  // Separar fechas si existen
+  // Separar fechas
   const [fechaEntrada = '', fechaSalida = ''] = rangoFechas.split(',');
 
-  // Convertir características a objeto para los checkboxes
+  // Convertir características a objeto
   const caracteristicasArray = caracteristicas.split(',');
   const initialCheckboxes = {
     wifi: caracteristicasArray.includes('WIFI'),
@@ -43,6 +42,12 @@ export const AlojamientoResult = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    // Comprobación simple cuando cambia la página o los parámetros de búsqueda
+    const alojamientosEnPagina = document.querySelectorAll('.alojamiento-card').length;
+    setShowNextButton(alojamientosEnPagina === 4); // Mostrar siguiente solo si hay 10 items
+  }, [currentPage, location.search]);
 
   return (
     <div className="alojamiento-result-container">
@@ -83,9 +88,11 @@ export const AlojamientoResult = () => {
             Página {currentPage}
           </div>
 
-          <button className="paginacion-btn next-btn" onClick={handleNextPage}>
-            Siguiente &rarr;
-          </button>
+          {showNextButton && (
+            <button className="paginacion-btn next-btn" onClick={handleNextPage}>
+              Siguiente &rarr;
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
 import './ContenedorDeAlojamientos.css';
 
-const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, rangoFechas, page, limit }) => {
+const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, rangoFechas, page, limit = 4 }) => {
   const [alojamientos, setAlojamientos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -12,26 +12,25 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
   useEffect(() => {
     const fetchAlojamientos = async () => {
       try {
-        await new Promise((resolve) => { setTimeout(resolve, 1000) });
-        const normalizeNumber = (val, defaultValue) =>
-          val === undefined || val === null || val === '' ? defaultValue : Number(val);
-
-        const filters = {
-          pais: pais || undefined,
-          ciudad: ciudad || undefined,
-          min: normalizeNumber(precioMin, 0),
-          max: normalizeNumber(precioMax, 1000000),
-          cantidad: normalizeNumber(cantidad, 1),
-          caracteristicas: caracteristicas && caracteristicas.length > 0 ? caracteristicas : undefined,
+        setLoading(true);
+        setError(null);
+        
+        const response = await getAlojamientosByMultipleFilters({
+          ciudad,
+          pais,
+          min: precioMin || 0,
+          max: precioMax || 1000000,
+          cantidad: cantidad || 1,
+          caracteristicas: caracteristicas || undefined,
           rangoFechas: rangoFechas || undefined,
-          page: normalizeNumber(page, 1),
-          limit: normalizeNumber(limit, 4),
-        };
+          page: page || 1,
+          limit
+        });
 
-        const response = await getAlojamientosByMultipleFilters(filters);
-        setAlojamientos(response.items || []); // Agregué || [] por si items es undefined
+        setAlojamientos(response.items || []);
       } catch (err) {
-        setError(err.message);
+        setError(err.response?.data?.message || 'Error al buscar alojamientos');
+        setAlojamientos([]);
       } finally {
         setLoading(false);
       }
@@ -40,14 +39,12 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
     fetchAlojamientos();
   }, [ciudad, pais, precioMin, precioMax, cantidad, caracteristicas, rangoFechas, page, limit]);
 
-  if (error) return <div>Error: {error}</div>;
-
   return (
     <>
       <ContenedorHeader ciudad={ciudad} pais={pais} />
+      
       <div className="cards">
         {loading ? (
-          // Skeleton simple
           [1, 2, 3, 4].map((item) => (
             <div key={item} className="alojamiento-card skeleton">
               <div className="alojamiento-img skeleton-img"></div>
@@ -57,10 +54,22 @@ const ContenedorDeAlojamientos = ({ ciudad, pais, precioMin, precioMax, cantidad
               </div>
             </div>
           ))
-        ) : (
+        ) : error ? (
+          <div className="no-results">
+            <span role="img" aria-label="error">❌</span>
+            <h3>{error}</h3>
+            <p>Intenta con otros parámetros de búsqueda</p>
+          </div>
+        ) : alojamientos.length > 0 ? (
           alojamientos.map((alojamiento) => (
             <AlojamientoCard key={alojamiento.id} {...alojamiento} />
           ))
+        ) : (
+          <div className="no-results">
+            <span role="img" aria-label="triste">😢</span>
+            <h3>No hay alojamientos disponibles</h3>
+            <p>Prueba cambiando tus filtros de búsqueda</p>
+          </div>
         )}
       </div>
     </>
