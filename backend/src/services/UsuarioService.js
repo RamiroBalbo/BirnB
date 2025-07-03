@@ -127,9 +127,6 @@ function validarPassword(password) {
   if (!/\d/.test(password)) {
     errores.push("Debe contener al menos un número.");
   }
-  if (!/[\W_]/.test(password)) {
-    errores.push("Debe contener al menos un símbolo (!, @, #, etc).");
-  }
 
   if (errores.length > 0) {
     return { esValida: false, errores };
