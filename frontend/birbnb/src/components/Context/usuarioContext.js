@@ -4,7 +4,6 @@ export const UsuarioContext = createContext();
 
 export const UsuarioProvider = ({ children }) => {
   const [usuario, setUsuario] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -14,9 +13,7 @@ export const UsuarioProvider = ({ children }) => {
         setUsuario(JSON.parse(data));
       }
     } catch (err) {
-      setError("Error al cargar el usuario")
-    } finally {
-      setLoading(false);
+      setError("Error al cargar el usuario");
     }
   }, []);
 
@@ -32,10 +29,10 @@ export const UsuarioProvider = ({ children }) => {
   };
 
   return (
-    <UsuarioContext.Provider value={{ usuario, login, logout, loading, error }}>
+    <UsuarioContext.Provider value={{ usuario, login, logout, error }}>
       {children}
     </UsuarioContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(UsuarioContext)
+export const useAuth = () => useContext(UsuarioContext);
