@@ -7,7 +7,7 @@ export const UserMenu = () => {
   const ocultar = isOpen ? '' : 'hidden';
    const referenciaAlMenu = useRef(null);
       
-   const {logout} = useAuth();
+   const {logout , usuario} = useAuth();
    const navigate = useNavigate();
 
   const handleLogout =  () => {
@@ -33,7 +33,7 @@ export const UserMenu = () => {
     <div className="user-menu" ref={referenciaAlMenu}>
       <button id="toggle-menu">
         <span className="user-icon" onClick={() => setIsOpen(!isOpen)}>
-          M
+          {usuario?.nombre.charAt(0).toUpperCase()}
         </span>
       </button>
       <div id="dropdown" className={`dropdown ${ocultar}`}>
