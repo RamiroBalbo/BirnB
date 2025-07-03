@@ -1,0 +1,59 @@
+import { useEffect, useState, useCallback} from "react";
+import axios from 'axios';
+const BACKEND_URL = 'backend-ul0a.onrender.com'
+
+
+const useNotificaciones = (userId, tipoInicial = 'todas') => {
+    const [notificaciones, setNotificaciones] = useState([]);
+    const [tipo, setTipo] = useState(tipoInicial);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const fetchNotificaciones = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const url =
+               tipo === 'todas'
+                  ? `https://${BACKEND_URL}/notificaciones/${userId}`
+                  : `https://${BACKEND_URL}/notificaciones/${userId}/${tipo}`
+            
+            const respuesta = await axios.get(url)
+            console.log("📦 Respuesta del backend:", respuesta.data);
+            setNotificaciones(respuesta.data.data)
+        } catch (err) {
+            console.error(err)
+            setError('Error al obtener las notificaciones')
+        } finally {
+            setLoading(false)
+        }
+    }, [userId, tipo])
+
+    const marcarComoLeida = async (notiId) => {
+        const url = `https://${BACKEND_URL}/notificaciones/${notiId}/${userId}/leer`
+        try {
+            await axios.patch(url);
+
+            await fetchNotificaciones();
+        } catch (err) {
+            console.error('No se pudo marcar como leida:', err);
+        }
+    }
+
+    useEffect(() => {
+        if (userId) {
+            fetchNotificaciones();
+        }
+    }, [userId, tipo, fetchNotificaciones]);
+
+    return {
+        notificaciones,
+        tipo,
+        setTipo,
+        loading,
+        error,
+        marcarComoLeida,
+    }
+}
+
+export default useNotificaciones;

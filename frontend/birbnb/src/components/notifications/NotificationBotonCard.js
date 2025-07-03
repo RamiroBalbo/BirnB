@@ -1,9 +1,12 @@
 import "./NotificationBotonCard.css"
-const NotificationBotonCard = ({texto}) =>{
-    return (
-         <button className="boton leidos">{texto}</button>
-    )
-    
+const NotificationBotonCard = ({texto, onClick, activo}) =>{
+    <button
+       className={`boton-noti ${activo ? 'activo' : ''}`}
+       onClick={onClick}
+    >
+        {texto}
+    </button>    
 }
 
 export default NotificationBotonCard
+
