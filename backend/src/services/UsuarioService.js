@@ -1,5 +1,6 @@
 import { Usuario } from "../models/entidades/Usuario.js";
 import { AlreadyExistsException, ValidationException, NotFoundException, ConflictException } from "../exceptions/ErroresComunes.js";
+import { idSchema } from "../schemas/idSchema.js";
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -35,6 +36,18 @@ export class UsuarioService {
       throw new NotFoundException(`Usuario con email ${email} inexistente`)
     }
     return usuario;
+  }
+  async findByUser(idUser){
+      const idUserResult = idSchema.safeParse(idUser);
+        if (!idUserResult .success) {
+          throw new ValidationException(`Error en ID: ${parseZodIssues(resultUserId.error.issues)}`);
+        }
+        const usuario = await this.usuarioRepositorio.findById(idUser)
+        if(!usuario){
+          throw new NotFoundException("Usuario no encontrado");
+        }
+        return this.toDTO(usuario)
+
   }
 
   async convertirseEnAnfitrion(usuarioData) {
@@ -93,17 +106,21 @@ export class UsuarioService {
     const errores = []
     const resultadoContraseña = validarPassword(usuarioData.password)
 
+    if(usuarioData.nombre && usuarioData.nombre.length < 6) {
+      errores.push("El nombre debe contener al menos 6 caracteres | ")
+    }
+
     if (!usuarioData.email || !/^\S+@\S+\.\S+$/.test(usuarioData.email)) {
-      errores.push("Mail incompleto o incorrecto")
+      errores.push("Mail incompleto o incorrecto | ")
     }
 
     if (!resultadoContraseña.esValida) {
-      errores.push("La contraseña no cumple con los requisitos: ")
+      errores.push("La contraseña no cumple con los siguientes requisito: ")
       errores.push(...resultadoContraseña.errores)
     }
 
     if (errores.length > 0) {
-      throw new ValidationException(errores.join(" | "))
+      throw new ValidationException(errores.join(" - "))
     }
   }
 }
@@ -122,9 +139,6 @@ function validarPassword(password) {
   }
   if (!/\d/.test(password)) {
     errores.push("Debe contener al menos un número.");
-  }
-  if (!/[\W_]/.test(password)) {
-    errores.push("Debe contener al menos un símbolo (como !, @, #, etc).");
   }
 
   if (errores.length > 0) {

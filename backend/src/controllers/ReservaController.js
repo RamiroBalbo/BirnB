@@ -13,9 +13,9 @@ export class ReservaController {
     }
   };
 
-  cancel = async (req, res, next) => {
+  cambioEstado = async (req, res, next) => {
     try {
-      const nuevaReserva = await this.reservaService.cancelacion(
+      const nuevaReserva = await this.reservaService.postCambioEstado(
         req.params.id,
         req.body
       );
@@ -24,17 +24,7 @@ export class ReservaController {
       next(error);
     }
   };
-    confirmacion = async (req, res, next) => {
-    try {
-      const nuevaReserva = await this.reservaService.postConfirmacion(
-        req.params.id,
-        req.body
-      );
-      res.status(201).json(nuevaReserva);
-    } catch (error) {
-      next(error);
-    }
-  };
+   
    disponible = async(req,res,next) => {
     try{
   

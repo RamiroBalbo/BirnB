@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-const BACKEND_URL = 'localhost:3000'
+const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 export const loginUsuario = async (email, password) => {
-    const url = `http://${BACKEND_URL}/usuario/login`
+    const url = `https://${BACKEND_URL}/usuario/login`
 
     try {
         const response = await axios.post(url, {
@@ -13,12 +13,16 @@ export const loginUsuario = async (email, password) => {
 
         return response.data;
     } catch (error) {
-        throw new Error(error.response?.data?.mensaje || 'Error al iniciar sesión');
+        if(error.response) {
+            throw error.response.data
+        } else {
+            throw new Error("Error de conexión al servidor")
+        }       
     }
 }
 
 export const registrarUsuario = async (email, password, nombre) => {
-    const url = `http://${BACKEND_URL}/usuario/signup`
+    const url = `https://${BACKEND_URL}/usuario/signup`
 
     try {
         const response = await axios.post(url, {
@@ -29,6 +33,10 @@ export const registrarUsuario = async (email, password, nombre) => {
 
         return response.data;
     } catch (error) {
-        throw new Error(error.response?.data?.mensaje || 'Error al crear la cuenta');
+        if(error.response) {
+            throw error.response.data
+        } else {
+            throw new Error("Error de conexión al servidor")
+        }       
     }
 }

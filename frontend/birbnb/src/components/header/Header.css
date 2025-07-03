@@ -43,9 +43,6 @@ nav {
   font-size: 1.2rem;
 }
 
-
-
-
 .header_logo img {
   height: 55px;
   width: 55px;
@@ -116,12 +113,24 @@ nav {
 ul li:nth-child(4) {
   padding-top:0px; 
 }
-.dropdown a {
-  display: block; 
+
+.dropdown a,
+.dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 20px;
+  border: none;
+  background-color: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
 }
 
-.dropdown a:hover {
-  background-color: var(--background-secundario);
+.dropdown a:hover,
+.dropdown button:hover {
+  background-color: var(--background-secundario); 
+  cursor: pointer;
 }
 
 .dropdown hr {
@@ -136,9 +145,4 @@ ul li:nth-child(4) {
 .barra {
   border: 2px solid  black;
   margin: 10px;
-}
-.dropdown hr {
-    margin: 8px 0;
-    border: none;
-    border-top: 1px solid #eee;
 }

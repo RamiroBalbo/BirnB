@@ -1,5 +1,5 @@
 
-import ConsultarDisponibilidadReserva from "../contenedorReserva/formularioConsultarDisponibilidad";
+import ConsultarDisponibilidadReserva from "../formularioReserva/formularioConsultarDisponibilidad";
 
 
 const ReservarSection = ({alojamiento }) => {

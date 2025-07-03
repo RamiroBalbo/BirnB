@@ -1,10 +1,9 @@
 import './ReservaCard.css';
-import {cancelarReserva} from "../../services/reservaServicie"
-import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
+
 import React from 'react';
 
 const ReservaCard = ({ reserva }) => {
-if(!reserva) return null //Borrar cuando se trainga la reserva , lo hice para que no tire errro el reserva.id y reserva.usuarioid
+
   return (
     <div className="reserva-card">
       <div className="reserva-header">
@@ -34,17 +33,8 @@ if(!reserva) return null //Borrar cuando se trainga la reserva , lo hice para qu
             <strong>Precio por noche:</strong> $5800
           </li>
         </ul>
-        <div className="reserva-footer">
-          <ReservaEstadoAccion
-            id={reserva.id}
-            estadoDestino="CANCELADA"
-            onSubmit={cancelarReserva}
-            textoBoton="Cancelar reserva"
-            textoSuccess="Reserva cancelada con éxito"
-            usuarioId={reserva.usuario.id} //TODO falta trear al usuario
-            requiereMotivo={true}
-            botonClassName="reserva-boton" 
-          />
+          <div className="reserva-footer">
+          <button className="reserva-boton">Cancelar</button>
         </div>
       </div>
     </div>

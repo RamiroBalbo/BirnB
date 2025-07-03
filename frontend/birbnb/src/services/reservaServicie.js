@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { eachDayOfInterval } from "date-fns";
-const BACKEND_URL = 'http://localhost:3000'
+const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 
 export async function saveReserva(reservaData) {
   try {
-    const response = await axios.post(`${BACKEND_URL}/reserva`, reservaData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva`, reservaData)
 
     return response.data
 
@@ -17,7 +17,7 @@ export async function saveReserva(reservaData) {
 
 export async function ConsultarDisponibilidad(reservaData, id) {
   try {  
-    const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/disponible`, {
+    const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/disponible`, {
       params: reservaData
     });
     return response.data;
@@ -27,19 +27,9 @@ export async function ConsultarDisponibilidad(reservaData, id) {
   }
 }
 
-export async function cancelarReserva(id,reservaData) {
+export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cancelacion`, reservaData)
-    return response.data
-  }catch(error){
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
-    throw new Error(mensajeError)
-  }
-  
-}
-export async function confirmarReserva(id,reservaData) {
-  try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/confirmacion`, reservaData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
     const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
@@ -70,7 +60,7 @@ export async function findAllByUserId(userId, query) {
 
   export async function reservasOcupadas(id){
     try{
-      const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
+      const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
        const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";
@@ -91,5 +81,3 @@ export function obtenerFechasOcupadas(rangos) {
     });
   });
 }
-
-  

@@ -1,12 +1,11 @@
 
 import SearchField from '../searchBar/generic/SearchField';
 import FormularioReserva from './formularioCrearReserva';
-import DateRangeComp from './calendarioReserva';
-import { useDisponibilidadReserva } from './disponibilidad';
+import DateRangeComp from '../contenedorReserva/calendarioReserva';
+import { useDisponibilidadReserva } from '../contenedorReserva/disponibilidad';
 import '../alojamiento/ReservarSection.css';
 
 const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHuespMax }) => {
-
 
   const {
     datos,

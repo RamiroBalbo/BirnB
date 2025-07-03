@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import ContenedorDeAlojamientos from '../../components/contenedoresDeAlojamientos/ContenedorDeAlojamientos';
 import './AlojamientoResult.css';
+import SearchBar from '../../components/searchBar/SearchBar';
 
 export const AlojamientoResult = () => {
   const location = useLocation();
@@ -19,6 +20,18 @@ export const AlojamientoResult = () => {
 
   const rangoFechas = searchParams.get('rangoFechas') || '';
 
+  // Separar fechas si existen
+  const [fechaEntrada = '', fechaSalida = ''] = rangoFechas.split(',');
+
+  // Convertir características a objeto para los checkboxes
+  const caracteristicasArray = caracteristicas.split(',');
+  const initialCheckboxes = {
+    wifi: caracteristicasArray.includes('WIFI'),
+    pool: caracteristicasArray.includes('PISCINA'),
+    pets: caracteristicasArray.includes('MASCOTAS_PERMITIDAS'),
+    parking: caracteristicasArray.includes('ESTACIONAMIENTO')
+  };
+
   const handleNextPage = () => {
     setCurrentPage(prevPage => prevPage + 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,6 +47,17 @@ export const AlojamientoResult = () => {
   return (
     <div className="alojamiento-result-container">
       <div className="alojamientos-wrapper">
+        <SearchBar
+          initialValues={{
+            DESTINO: ciudad && pais ? `${ciudad}, ${pais}` : '',
+            HUESPEDES: cantidad,
+            PRECIOMIN: min,
+            PRECIOMAX: max,
+            fechaEntrada,
+            fechaSalida,
+            checkboxes: initialCheckboxes
+          }}
+        />
         <ContenedorDeAlojamientos
           ciudad={ciudad}
           pais={pais}

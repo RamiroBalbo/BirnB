@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
-
+import { useAuth } from '../Context/usuarioContext';
 const ReservaEstadoAccion = ({
   id,
   estadoDestino,
   onSubmit,
   textoBoton,
-  usuarioId,
   requiereMotivo = false,
   textoSuccess,
   botonClassName,
@@ -14,11 +13,15 @@ const ReservaEstadoAccion = ({
   const [motivo, setMotivo] = useState('');
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mensaje, setMensaje] = useState('');
+  const {usuario} = useAuth();
   const handleSubmit = async () => {
     try {
-      const data = {
+       const data = {
         estado: estadoDestino,
-        usuarioId,
+        usuario: {
+          idusuario: usuario.email,
+          tipo: usuario.tipo,
+        },
       };
       if (requiereMotivo) {
         data.motivo = motivo;

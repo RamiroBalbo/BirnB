@@ -8,7 +8,7 @@ import ReservarSection from "../../components/alojamiento/ReservarSection";
 import { Skeleton } from '@mui/material';
 
 const AlojamientoPage = () => {
-  //TODO falta trear al usuario y pasalo como parametro a ReservarSection todavia no se como traerme el correo
+  
     const { id } = useParams();
     const [alojamiento, setAlojamiento] = useState(null);
     const [loading, setLoading] = useState(true);
