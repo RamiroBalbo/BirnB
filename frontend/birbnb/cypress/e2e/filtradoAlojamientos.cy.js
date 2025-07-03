@@ -36,21 +36,21 @@ describe('Test de búsqueda', () => {
   .parent() // Sube al div.card-content
   .within(() => {
     cy.get('h4').should('have.text', 'Cabaña del Bosque');
-    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $50.000');
+    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $50000');
   });
 
     cy.contains('.alojamiento-card h4', 'Loft céntrico con vista al lago')
   .parent() // Sube al div.card-content
   .within(() => {
     cy.get('h4').should('have.text', 'Loft céntrico con vista al lago');
-    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $52.000');
+    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $52000');
   });
 
     cy.contains('.alojamiento-card h4', 'Dúplex con jardín')
   .parent() // Sube al div.card-content
   .within(() => {
     cy.get('h4').should('have.text', 'Dúplex con jardín');
-    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $45.000');
+    cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $45000');
   });
 
    cy.contains('.alojamiento-card h4', 'Cabaña del Bosque')
