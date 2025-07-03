@@ -15,15 +15,14 @@ export class ReservaMongoRepository {
             // .lean(); al parecer al agregar .lean() no me deja usar los metodos de la reserva , como _actualizarEstado
     }
 
-    async findAllByUserId(userId, { pageNum = 1, limitNum = 10 }) {
-        const skip = (pageNum - 1) * limitNum;
+    async findAllByUserId(userId, { page, limit }) {
+        const skip = (page - 1) * limit;
         return await this.model
             .find({ huespedReservador: userId })
             .skip(skip)
-            .limit(limitNum)
+            .limit(limit)
             .populate('huespedReservador')
             .populate('alojamiento')
-            .lean();
     }
 
     async countAllByUserId(userId) {
@@ -41,28 +40,28 @@ export class ReservaMongoRepository {
         return nuevo.toObject();
     }
 
-  async saveUpdate(reservaActualizada) {
- const updateData = {
-  estado: reservaActualizada.estado,
-  "rangoFechas.fechaInicio": reservaActualizada.rangoFechas.fechaInicio,
-  "rangoFechas.fechaFin": reservaActualizada.rangoFechas.fechaFin,
-  cantHuespedes: reservaActualizada.cantHuespedes,
-};
+    async saveUpdate(reservaActualizada) {
+        const updateData = {
+          estado: reservaActualizada.estado,
+          "rangoFechas.fechaInicio": reservaActualizada.rangoFechas.fechaInicio,
+          "rangoFechas.fechaFin": reservaActualizada.rangoFechas.fechaFin,
+          cantHuespedes: reservaActualizada.cantHuespedes,
+        };
 
-  const updated = await this.model.findOneAndUpdate(
-    { _id: reservaActualizada._id },
-    updateData,
-    { new: true }
-  )
-  .populate('huespedReservador')
-  .populate('alojamiento');
+        const updated = await this.model.findOneAndUpdate(
+          { _id: reservaActualizada._id },
+          updateData,
+          { new: true }
+        )
+          .populate('huespedReservador')
+          .populate('alojamiento');
 
-  if (!updated) {
-    throw new Error("No se pudo actualizar reserva");
-  }
+        if (!updated) {
+          throw new Error("No se pudo actualizar reserva");
+        }
 
-  return updated;
-}
+        return updated;
+    }
 
 
 }

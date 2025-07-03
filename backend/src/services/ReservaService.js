@@ -196,15 +196,15 @@ export class ReservaService {
 
     page = Number(page);
     limit = Number(limit);
-    const resultPage = paginacionSchema.safeParse({ page, limit });
+    const resultPage = paginacionSchema.safeParse({ page: page, limit: limit });
     if (!resultPage.success) {
       const mensajeError = parseZodIssues(resultPage.error.issues);
       throw new ValidationException(`Error en la validacion: ${mensajeError}`);
     }
 
     let reservas = await this.reservaRepository.findAllByUserId(userId, {
-      page,
-      limit,
+      page: page,
+      limit: limit,
     });
     if (!reservas) {
       throw new NotFoundException(
