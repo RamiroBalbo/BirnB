@@ -47,6 +47,19 @@ export async function confirmarReserva(id,reservaData) {
   }
   
 }
+
+export async function findAllByUserId(userId, query) {
+  try{
+    const response = await axios.get(`${BACKEND_URL}/reserva/${userId}/historial`, {
+      params: query
+    })
+    return response.data
+  }catch(error){
+    const mensajeError = error.response?.data?.message || "Error consultar reservas del usuario"
+    throw new Error(mensajeError)
+  }
+}
+
   export const calcularNoches = (fechaInicio, fechaFin) => {
     if (!fechaInicio || !fechaFin) return 0;
     const inicio = new Date(fechaInicio);
