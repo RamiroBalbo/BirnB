@@ -21,7 +21,7 @@ const AlojamientoCard = ({
         )}
         <div className="card-details">
           <p>Precio por noche: ${precioPorNoche}</p>
-          <p>Huéspedes máximos: ${cantHuespedesMax}</p>
+          <p>Huéspedes máximos: {cantHuespedesMax}</p>
         </div>
       </div>
     </div>
