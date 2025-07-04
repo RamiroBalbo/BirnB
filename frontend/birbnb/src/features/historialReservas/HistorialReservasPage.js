@@ -1,6 +1,6 @@
 import ReservaCard from "../../components/historialReservas/ReservaCard";
 import "./HistorialReservasPage.css";
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { findAllByUserId } from '../../services/reservaServicie';
 import { useAuth } from '../../components/Context/usuarioContext';
 import Pagination from '@mui/material/Pagination';
@@ -54,7 +54,8 @@ const HistorialReservasPage = () => {
         count={totalPages}
         page={page}
         onChange={handlePageChange}
-        color="primary"
+        size='large'
+        color='primary'
       />
     </div>
   );

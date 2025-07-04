@@ -3,7 +3,7 @@ import React from 'react';
 
 const ReservaCard = ({ reserva }) => {
 
-  //TODO: Poner los parametros q corresponden
+  //TODO: Mejorar el estilo
   return (
     <div className="reserva-card">
       <div className="reserva-header">
@@ -21,6 +21,7 @@ const ReservaCard = ({ reserva }) => {
             <strong>Cantidad huéspedes:</strong> {reserva.cantidadHuespedes}
           </li>
           <li>
+            //TODO: Que te redirija a la pagina del alojamiento particular
             <strong>Alojamiento:</strong> {reserva.alojamientoId}
           </li>
           <li>

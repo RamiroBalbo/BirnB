@@ -5,6 +5,5 @@
 }
 
 .content {
-    padding-bottom: 30px;
     flex: 1; /* Ocupa todo el espacio disponible entre header y footer */
 }
