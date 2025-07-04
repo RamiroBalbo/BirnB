@@ -34,7 +34,7 @@ export const SerAnfitrionButton = () => {
 
     return (
         <>
-            <button className="anfitrion-button" onClick={abrirModal}>Convertite en anfitrión</button>
+            <button className="anfitrion-button" onClick={abrirModal}><strong>Convertite en anfitrión</strong></button>
 
             {mostrarModal && (
                 <div className="modal-overlay">

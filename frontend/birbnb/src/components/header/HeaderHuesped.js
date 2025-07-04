@@ -15,8 +15,10 @@ export const Header = () => (
                 />
                 <span className="logo-text">Birbnb</span>
             </Link>
-            <SerAnfitrionButton/>
-            <UserMenu></UserMenu>
+            <div className="nav-usuario">
+                <SerAnfitrionButton/>
+                <UserMenu></UserMenu>
+            </div>
         </nav>
     </header>
 );
