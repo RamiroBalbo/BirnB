@@ -1,6 +1,7 @@
 import './Header.css'
 import { UserMenu } from './UserMenu';
-import { Link } from 'react-router-dom';
+import { SerAnfitrionButton } from './SerAnfitrionButton';
+import { Link } from 'react-router-dom'; 
 
 
 export const Header = () => (
@@ -14,6 +15,7 @@ export const Header = () => (
                 />
                 <span className="logo-text">Birbnb</span>
             </Link>
+            <SerAnfitrionButton/>
             <UserMenu></UserMenu>
         </nav>
     </header>

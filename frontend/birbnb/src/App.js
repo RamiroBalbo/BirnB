@@ -41,6 +41,9 @@ function App() {
           <Route path="notificaciones" element={<NotificacionsPage/>}/>
           {''}
           <Route path="reserva-historial" element={<HistorialReservasPage/>}/>
+          <Route path="perfil" element={<PerfilUsuarioPage/>} />
+          <Route path="alojamiento/:id" element={<AlojamientoPage />} />
+          <Route path="alojamientosResults" element={<AlojamientoResult />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/app" replace />} />

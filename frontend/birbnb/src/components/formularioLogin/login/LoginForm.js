@@ -4,10 +4,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { loginUsuario } from '../../../services/usuarioService';
 import { useAuth } from '../../Context/usuarioContext';
 
-const FormularioLogin = (modo) => {
+const FormularioLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  const [tipo, setTipo] = useState('')
   const navigate = useNavigate();
  const { login } = useAuth();
   const handleLogin = async (e) => {
@@ -31,8 +32,10 @@ const FormularioLogin = (modo) => {
         localStorage.setItem('token', data.token);
         localStorage.setItem('usuario', JSON.stringify(usuario));
         login(usuario);
+
+        setTipo(data.tipo)
         
-        if (modo == "anfitrion") {
+        if (tipo == "anfitrion") {
           navigate('/app/anfitrion'); 
         } else {
           navigate('/app')
@@ -66,11 +69,8 @@ const FormularioLogin = (modo) => {
           onChange={(e) => setPassword(e.target.value)} 
         />
         {error && <p className="error-msg">{error}</p>}
-        <button type="button" onClick={() => handleLogin("huesped")}>
-          Ingresar como huesped
-        </button>
-        <button type="button" onClick={() => handleLogin("anfitrion")}>
-          Ingresar como anfitrión
+        <button type="button" onClick={() => handleLogin()}>
+          Iniciar sesión
         </button>
         <p>
           ¿No tenés cuenta? <Link to="/signup">Registrate</Link>
