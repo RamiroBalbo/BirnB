@@ -40,7 +40,7 @@ export async function cambioEstado(id,cambioEstadoData) {
 
 export async function findAllByUserId(userId, query) {
   try{
-    const response = await axios.get(`http://localhost:3000/reserva/${userId}/historial`, {
+    const response = await axios.get(`https://backend-ul0a.onrender.com/reserva/${userId}/historial`, {
       params: query
     })
     return response.data;
