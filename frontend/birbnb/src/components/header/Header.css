@@ -13,6 +13,11 @@ nav {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
+.nav-usuario {
+  display: flex;
+  justify-content: space-between;
+}
+
 .nav-reserva-lista {
   display: flex;
   gap: 1rem;
@@ -158,8 +163,9 @@ ul li:nth-child(4) {
   transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-.anfitrion-button:hover {
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.2); 
+.anfitrion-button:hover,
+#toggle-menu:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
   background-color: rgba(0, 0, 0, 0.05);
 }
 
