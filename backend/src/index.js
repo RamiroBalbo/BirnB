@@ -1,7 +1,7 @@
 
 import dotenv from "dotenv";
 import swaggerUi from "swagger-ui-express";
-import apiDocs from './docs/api-docs.json' assert { type: 'json' };
+import apiDocs from './docs/api-docs.json' with { type: 'json' };
 dotenv.config();
 
 
