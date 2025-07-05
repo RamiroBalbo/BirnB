@@ -10,7 +10,7 @@ export default function registerUsuarioRoutes(app, getController) {
        getController(UsuarioController).findUser(req, res, next)
     })
 
-    app.patch("/usuario/anfitrion", (req, res, next) => {
+    app.put("/usuario/anfitrion", (req, res, next) => {
         getController(UsuarioController).convertirEnAnfitrion(req, res, next)
     })
     app.get("/usuario/:id", (req,res,next) => {

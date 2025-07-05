@@ -42,19 +42,20 @@ export const registrarUsuario = async (email, password, nombre) => {
 }
 
 export const convertirseEnAnfitrion = async (email) => {
-    const url = `https://${BACKEND_URL}/usuario/anfitrion`
+    const url = `http://localhost:3000/usuario/anfitrion`
 
     try {
-        const response = await axios.post(url, {
+        const response = await axios.put(url, {
             email
         })
 
         return response.data
     } catch (error) {
         if(error.response) {
-            throw error.response.data
+          console.log(error.response.data)
+          throw error.response.data
         } else {
-            throw new Error("Error de conexion al servidor")
+          throw new Error("Error de conexion al servidor")
         }
     }
 }

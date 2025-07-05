@@ -24,7 +24,7 @@ export const SerAnfitrionButton = () => {
             localStorage.setItem('usuario', JSON.stringify(usuarioActualizado))
             login(usuarioActualizado);
 
-            navigate('app/anfitrion');
+            navigate('/app/anfitrion');
         } catch (error) {
             setError("Hubo un error en intentar convertirse en anfitrión")
         } finally {

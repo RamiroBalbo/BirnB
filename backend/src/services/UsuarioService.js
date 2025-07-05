@@ -1,6 +1,7 @@
 import { Usuario } from "../models/entidades/Usuario.js";
 import { AlreadyExistsException, ValidationException, NotFoundException, ConflictException } from "../exceptions/ErroresComunes.js";
 import { idSchema } from "../schemas/idSchema.js";
+import { parseZodIssues } from '../utils/parseZodIssues.js';
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -40,7 +41,7 @@ export class UsuarioService {
   async findByUser(idUser){
       const idUserResult = idSchema.safeParse(idUser);
         if (!idUserResult .success) {
-          throw new ValidationException(`Error en ID: ${parseZodIssues(resultUserId.error.issues)}`);
+          throw new ValidationException(`Error en ID: ${parseZodIssues(idUserResult.error.issues)}`);
         }
         const usuario = await this.usuarioRepositorio.findById(idUser)
         if(!usuario){
