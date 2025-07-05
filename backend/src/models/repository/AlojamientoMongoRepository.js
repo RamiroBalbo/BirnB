@@ -17,7 +17,9 @@ export class AlojamientoMongoRepository {
       const alojamiento = await this.model.findById(alojamientoId)
     .populate({
       path: 'reservas',
-      match: { estado: 'CONFIRMADA' },
+      match: {estado: { $in: ['CONFIRMADA', 'PENDIENTE'] } ,
+        
+       },
       select: 'rangoFechas -_id'  // 
     })
     .lean();

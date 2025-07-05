@@ -22,8 +22,12 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     async function cargarFechas() {
       try {
         const rangos = await reservasOcupadas(idalojamiento);
+        console.log('Rangos que llegan del backend:', rangos);
         const fechas = obtenerFechasOcupadas(rangos);
+        console.log('Fechas ocupadas generadas:', fechas);
         setFechasOcupadas(fechas);
+        console.log("ragnos de fechas " , rangos)
+        console.log("fechas ocupadas " , fechas)
       } catch (err) {
         console.error('Error al obtener fechas ocupadas', err);
       }

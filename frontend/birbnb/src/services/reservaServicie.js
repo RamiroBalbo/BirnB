@@ -57,10 +57,10 @@ export async function findAllByUserId(userId, query) {
     const diff = fin.getTime() - inicio.getTime();
     return diff > 0 ? diff / (1000 * 3600 * 24) : 0;
   };
-
+  
   export async function reservasOcupadas(id){
-    try{
-      const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
+    try{                                   //Por que con esta ruta si funciona ?
+      const response = await axios.get(`http://localhost:3000/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
        const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";

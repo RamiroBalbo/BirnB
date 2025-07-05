@@ -23,7 +23,7 @@ export let factoryNotificacion = {
 ¡Preparate para recibir a tu huesped!  
         `.trim();        
 
-        return new Notificacion({mensaje, Usuario:anfitrion})
+        return new Notificacion({mensaje, quienRealizoLaReserva})
         
     },
 
