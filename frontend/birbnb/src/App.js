@@ -19,7 +19,7 @@ function App() {
      <UsuarioProvider>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} /> 
+        <Route path="/" element={<Navigate to="/app" replace />} />
         {/*Por ahora al iniciar el sv nos dirije al home de siempre*/}
         <Route path="/login" element={<LoginPage/>} />
         <Route path="/signup" element={<SignUpPage/>} />

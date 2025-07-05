@@ -73,8 +73,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 60px;
+  gap: 0.25rem;
+  padding-right: 1rem;
 }
 
 #toggle-menu {
@@ -204,4 +204,10 @@ ul li:nth-child(4) {
   margin-top: 1rem;
   display: flex;
   justify-content: space-between;
+}
+
+.visualizer-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
 }
