@@ -38,7 +38,7 @@ const ReservaEstadoAccion = ({
       setMensaje(textoSuccess);
       setAccionConfirmada(true)
     } catch (error) {
-      setMensaje(`Error: ${error.message}`);
+      setMensaje(mensaje);
     }
   };
 
@@ -76,7 +76,7 @@ return (
           </>
         )
       ) : (
-        mensaje && <p>{mensaje}</p>
+        mensaje && <p>{"Reserva cancelada con exito! ✅"}</p>
       )}
     </div>
   );

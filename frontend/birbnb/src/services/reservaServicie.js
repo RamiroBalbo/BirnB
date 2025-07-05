@@ -5,7 +5,7 @@ const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 export async function saveReserva(reservaData) {
   try {
-    const response = await axios.post(`https://${BACKEND_URL}/reserva`, reservaData)
+    const response = await axios.post(`http://localhost:3000/reserva`, reservaData)
 
     return response.data
 
@@ -17,7 +17,7 @@ export async function saveReserva(reservaData) {
 
 export async function ConsultarDisponibilidad(reservaData, id) {
   try {
-    const response = await axios.get(`https://${BACKEND_URL}/alojamiento/${id}/disponible`, {
+    const response = await axios.get(`http://localhost:3000/alojamiento/${id}/disponible`, {
       params: reservaData
     });
     return response.data;

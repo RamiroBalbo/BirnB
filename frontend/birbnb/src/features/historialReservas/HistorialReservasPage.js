@@ -14,7 +14,7 @@ const HistorialReservasPage = () => {
 
   useEffect(() => {
     fetchHistorialReservas();
-  }, [page]);
+  }, [page,usuario]);
 
   const fetchHistorialReservas = async () => {
     try {

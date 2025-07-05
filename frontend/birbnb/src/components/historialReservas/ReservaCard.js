@@ -45,9 +45,8 @@ console.log("datos de la reserva " , reserva)
           textoSuccess={"Error al cancelar la reserva"}
           botonClassName={'reserva-boton'}
           estadoActual={reserva.estado}
-          fechaFin={ reserva.fechaFin}
+          fechaFin={ reserva.rangoFechas?.fechaFin}
           >
-        
          </ReservaEstadoAccion>
         </div>
       </div>
