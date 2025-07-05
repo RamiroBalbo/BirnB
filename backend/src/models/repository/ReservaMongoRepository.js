@@ -62,6 +62,14 @@ export class ReservaMongoRepository {
 
         return updated;
     }
+        async delete(id) {
+            const resultado = await this.model.findByIdAndDelete(id);
+            if (!resultado) {
+                throw new NotFoundException(`reserva con id ${id} no encontrado`);
+            }
+            return resultado.toObject();
+        }
+    
 
 
 }

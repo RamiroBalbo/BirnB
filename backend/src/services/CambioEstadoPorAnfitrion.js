@@ -37,14 +37,22 @@ export class CambioEstadoPorAnfitrion {
       const notificacion = factoryNotificacion.confirmarReserva(reserva);
       await this.service.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
     }
-
-    if (estado === EstadoReserva.RECHAZADA) {
+       if (estado === EstadoReserva.RECHAZADA) {
       const notificacion = factoryNotificacion.rechazarReserva(reserva, motivo);
       await this.service.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
-    }
+       await this.service.reservaRepository.delete(idReserva);
+       return {
+  eliminado: true,
+  estado: EstadoReserva.RECHAZADA,
+  reservaId: idReserva,
+};
 
+    }
+  
     const reservaActualizada = await this.service.reservaRepository.saveUpdate(reserva);
     if (!reservaActualizada) throw new ConflictException('No se pudo actualizar la reserva');
     return reservaActualizada;
   }
+
+  
 }

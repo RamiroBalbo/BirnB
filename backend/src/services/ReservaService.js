@@ -152,6 +152,11 @@ export class ReservaService {
     }
 
     const reservaActualizada = await handler.ejecutarCambio(idReserva, cambioEstado);
+
+     if (reservaActualizada?.eliminado) {
+    return reservaActualizada;
+  }
+
     return this.toDTO(reservaActualizada);
   }
 
