@@ -31,12 +31,6 @@ const ReservaCard = ({ reserva }) => {
         </p>
         <ul className="reserva-lista">
           <li>
-            <strong>Huésped:</strong>
-            <Link to={`/app/perfil/${reserva.huespedReservadorId}`}>
-
-            </Link>
-          </li>
-          <li>
             <strong>Cantidad huéspedes:</strong> {reserva.cantidadHuespedes}
           </li>
           <li>
