@@ -29,7 +29,7 @@ export async function ConsultarDisponibilidad(reservaData, id) {
 
 export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`https://${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
+    const response = await axios.post(`http://localhost:3000/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
     const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
@@ -40,7 +40,7 @@ export async function cambioEstado(id,cambioEstadoData) {
 
 export async function findAllByUserId(userId, query) {
   try{
-    const response = await axios.get(`https://backend-ul0a.onrender.com/reserva/${userId}/historial`, {
+    const response = await axios.get(`http://localhost:3000/reserva/${userId}/historial`, {
       params: query
     })
     return response.data;

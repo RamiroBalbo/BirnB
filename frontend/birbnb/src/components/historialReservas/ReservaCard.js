@@ -1,8 +1,9 @@
 import './ReservaCard.css';
 import React from 'react';
-
+import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
+import { cambioEstado } from '../../services/reservaServicie';
 const ReservaCard = ({ reserva }) => {
-
+console.log("datos de la reserva " , reserva)
   //TODO: Mejorar el estilo
   return (
     <div className="reserva-card">
@@ -35,11 +36,24 @@ const ReservaCard = ({ reserva }) => {
           </li>
         </ul>
         <div className="reserva-footer">
-          <button className="reserva-boton">Cancelar</button>
+         <ReservaEstadoAccion
+          id ={reserva.reservaId}
+          estadoDestino={"CANCELADA"}
+          onSubmit={cambioEstado}
+          textoBoton={"Cancelar"}
+          requiereMotivo ={true}
+          textoSuccess={"Error al cancelar la reserva"}
+          botonClassName={'reserva-boton'}
+          estadoActual={reserva.estado}
+          fechaFin={ reserva.fechaFin}
+          >
+        
+         </ReservaEstadoAccion>
         </div>
       </div>
     </div>
   );
 };
+ 
 
 export default ReservaCard;

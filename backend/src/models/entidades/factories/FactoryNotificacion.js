@@ -66,7 +66,7 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion({mensaje, anfitrion})
+        return new Notificacion({mensaje, quienRealizoLaReserva})
     },
 
     rechazarReserva(reserva, motivo = '') {
@@ -86,7 +86,7 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion({mensaje, quienRealizoLaReserva})
+        return new Notificacion({mensaje, anfitrion })
     },
 
     recordarCheckInYCheckOut(reserva) { 

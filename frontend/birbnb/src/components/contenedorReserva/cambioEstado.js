@@ -9,11 +9,19 @@ const ReservaEstadoAccion = ({
   requiereMotivo = false,
   textoSuccess,
   botonClassName,
+  estadoActual,
+  fechaFin,
 }) => {
   const [motivo, setMotivo] = useState('');
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mensaje, setMensaje] = useState('');
+  const [accionConfirmada , setAccionConfirmada] = useState(false);
   const {usuario} = useAuth();
+
+  const puedeCancelar = 
+    (estadoActual === 'CONFIRMADA' || estadoActual === 'PENDIENTE') &&
+    new Date(fechaFin) > new Date();
+    
   const handleSubmit = async () => {
     try {
        const data = {
@@ -28,42 +36,47 @@ const ReservaEstadoAccion = ({
       }
       await onSubmit(id, data);
       setMensaje(textoSuccess);
+      setAccionConfirmada(true)
     } catch (error) {
       setMensaje(`Error: ${error.message}`);
     }
   };
 
-  return (
+return (
     <div>
-      {!mostrarFormulario ? (
-        <Button
-          className={botonClassName}
-          variant="contained"
-          onClick={() => setMostrarFormulario(true)}
-        >
-          {textoBoton}
-        </Button>
-      ) : (
-        <>
-          {requiereMotivo && (
-            <TextField
-              fullWidth
-              label="Motivo"
-              multiline
-              rows={2}
-              value={motivo}
-              onChange={(e) => setMotivo(e.target.value)}
-              sx={{ marginBottom: 2 }}
-            />
-          )}
+      {puedeCancelar && !accionConfirmada ? (
+        !mostrarFormulario ? (
           <Button
             className={botonClassName}
             variant="contained"
-            onClick={handleSubmit}
+            onClick={() => setMostrarFormulario(true)}
           >
-            Confirmar
+            {textoBoton}
           </Button>
-        </>
+        ) : (
+          <>
+            {requiereMotivo && (
+              <TextField
+                fullWidth
+                label="Motivo"
+                multiline
+                rows={2}
+                value={motivo}
+                onChange={(e) => setMotivo(e.target.value)}
+                sx={{ marginBottom: 2 }}
+              />
+            )}
+            <Button
+              className={botonClassName}
+              variant="contained"
+              onClick={handleSubmit}
+            >
+              Confirmar
+            </Button>
+          </>
+        )
+      ) : (
+        mensaje && <p>{mensaje}</p>
       )}
     </div>
   );
