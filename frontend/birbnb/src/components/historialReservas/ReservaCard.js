@@ -1,9 +1,24 @@
 import './ReservaCard.css';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
-import { cambioEstado } from '../../services/reservaServicie';
+import { cambioEstado, normalizarFechaLocal } from '../../services/reservaServicie';
+import { Link } from 'react-router-dom';
+import { getAlojamientoById } from '../../services/alojamientoService';
+import { useAuth } from '../Context/usuarioContext';
+
 const ReservaCard = ({ reserva }) => {
-console.log("datos de la reserva " , reserva)
+  const [alojamiento, setAlojamiento] = useState(null);
+  const { usuario } = useAuth();
+
+  useEffect(() => {
+    const fetchAlojamiento = async () => {
+      const data = await getAlojamientoById(reserva.alojamientoId);
+      setAlojamiento(data);
+    };
+
+    fetchAlojamiento();
+  }, [reserva.alojamientoId]);
+
   //TODO: Mejorar el estilo
   return (
     <div className="reserva-card">
@@ -16,17 +31,32 @@ console.log("datos de la reserva " , reserva)
         </p>
         <ul className="reserva-lista">
           <li>
-            <strong>Huésped:</strong> {reserva.huespedReservadorId}
+            <strong>Huésped:</strong>
+            <Link to={`/app/perfil/${reserva.huespedReservadorId}`}>
+
+            </Link>
           </li>
           <li>
             <strong>Cantidad huéspedes:</strong> {reserva.cantidadHuespedes}
           </li>
           <li>
-            //TODO: Que te redirija a la pagina del alojamiento particular
-            <strong>Alojamiento:</strong> {reserva.alojamientoId}
+            <strong>Alojamiento: </strong>
+            <Link to={`/app/alojamiento/${reserva.alojamientoId}`}>
+              {alojamiento?.nombre}
+            </Link>
           </li>
           <li>
-            <strong>Rango fechas:</strong> {reserva.rangoFechas?.fechaInicio} - {reserva.rangoFechas?.fechaFin}
+            <strong>Rango fechas: </strong>
+            {normalizarFechaLocal(reserva.rangoFechas?.fechaInicio).toLocaleDateString("es-AR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          })} -{' '}
+            {normalizarFechaLocal(reserva.rangoFechas?.fechaFin).toLocaleDateString("es-AR", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            })}
           </li>
           <li>
             <strong>Estado:</strong> {reserva.estado}
@@ -36,23 +66,21 @@ console.log("datos de la reserva " , reserva)
           </li>
         </ul>
         <div className="reserva-footer">
-         <ReservaEstadoAccion
-          id ={reserva.reservaId}
-          estadoDestino={"CANCELADA"}
-          onSubmit={cambioEstado}
-          textoBoton={"Cancelar"}
-          requiereMotivo ={true}
-          textoSuccess={"Error al cancelar la reserva"}
-          botonClassName={'reserva-boton'}
-          estadoActual={reserva.estado}
-          fechaFin={ reserva.rangoFechas?.fechaFin}
-          >
-         </ReservaEstadoAccion>
+          <ReservaEstadoAccion
+            id={reserva.reservaId}
+            estadoDestino={'CANCELADA'}
+            onSubmit={cambioEstado}
+            textoBoton={'Cancelar'}
+            requiereMotivo={true}
+            textoSuccess={'Error al cancelar la reserva'}
+            botonClassName={'reserva-boton'}
+            estadoActual={reserva.estado}
+            fechaFin={reserva.rangoFechas?.fechaFin}
+          ></ReservaEstadoAccion>
         </div>
       </div>
     </div>
   );
 };
- 
 
 export default ReservaCard;
