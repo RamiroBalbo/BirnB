@@ -8,19 +8,31 @@ const useNotificaciones = (userId, tipoInicial = 'todas') => {
     const [tipo, setTipo] = useState(tipoInicial);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(0);
+    const limit = 10; 
+
 
     const fetchNotificaciones = useCallback(async () => {
         setLoading(true)
         setError(null)
         try {
+            const query = {
+                page: page,
+                limit: limit
+            }
+
             const url =
                tipo === 'todas'
                   ? `https://${BACKEND_URL}/notificaciones/${userId}`
                   : `https://${BACKEND_URL}/notificaciones/${userId}/${tipo}`
             
-            const respuesta = await axios.get(url)
+            const respuesta = await axios.get(url, {
+                params: query
+            })
             console.log("📦 Respuesta del backend:", respuesta.data);
             setNotificaciones(respuesta.data.data)
+            setTotalPages(respuesta.total_pages)
         } catch (err) {
             console.error(err)
             setError('Error al obtener las notificaciones')
@@ -53,6 +65,9 @@ const useNotificaciones = (userId, tipoInicial = 'todas') => {
         loading,
         error,
         marcarComoLeida,
+        totalPages,
+        page,
+        setPage
     }
 }
 

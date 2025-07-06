@@ -4,7 +4,12 @@
   box-sizing: border-box;
 }
 
-
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  margin-bottom: 30px;
+}
 
 .titulo-reserva {
   margin-top: 120px;

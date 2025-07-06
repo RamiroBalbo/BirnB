@@ -3,6 +3,7 @@ import NotificationBotonCard from '../../components/notifications/NotificationBo
 import NotificationCard from '../../components/notifications/NotificationCard'
 import { useAuth } from '../../components/Context/usuarioContext';
 import './NotificationsPage.css';
+import Pagination from '@mui/material/Pagination';
 
 const NotificationsPage = () => {
   const {usuario} = useAuth();
@@ -14,9 +15,13 @@ const NotificationsPage = () => {
     setTipo,
     loading,
     error,
-    marcarComoLeida
+    marcarComoLeida,
+    totalPages,
+    page,
+    setPage
   } = useNotificaciones(userId);
 
+ 
   return (
     <div className="conteiner">
       <div className="contenedor-historial-reserva">
@@ -40,6 +45,13 @@ const NotificationsPage = () => {
           onMarcarComoLeida={marcarComoLeida}
           />
         ))}
+        <Pagination className="pagination"
+          count={totalPages}
+          page={page}
+      
+          size='large'
+          color='primary'
+        />
       </div>
     </div>
   )
