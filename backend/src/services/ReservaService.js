@@ -250,10 +250,8 @@ export class ReservaService {
 
     let alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
     const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas);
-    console.log(idReservas);
     const reservasPromises = idReservas.map(idReserva => this.reservaRepository.findById(idReserva));
     const reservas = await Promise.all(reservasPromises);
-    console.log(reservas);
 
     if (!reservas) {
       throw new NotFoundException(
@@ -261,10 +259,11 @@ export class ReservaService {
       );
     }
 
-    const total = reservas.length;
+    const reservasValidas = reservas.filter(r => r !== null);
+
+    const total = reservasValidas.length;
     const total_pages = Math.ceil(total / limit);
 
-    const reservasValidas = reservas.filter(r => r !== null);
     const data = reservasValidas.map((r) => this.toDTO(r));
 
     return {
