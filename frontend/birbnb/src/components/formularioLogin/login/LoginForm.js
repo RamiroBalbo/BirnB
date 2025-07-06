@@ -12,6 +12,7 @@ const FormularioLogin = () => {
   const [tipo, setTipo] = useState('');
   const navigate = useNavigate();
   const { login } = useAuth();
+
   const handleLogin = async (e) => {
     if (!email.trim() || !password.trim()) {
       setError('Por favor completá todos los campos.');
@@ -19,8 +20,17 @@ const FormularioLogin = () => {
     }
 
     try {
-      const data = await loginUsuario(email, password);
-      console.log('Login exitoso: ', data);
+      let data
+
+      try {
+        data = await loginUsuario(email, password);
+        console.log('Login exitoso: ', data);
+      } catch (err) {
+        setError(err.message);
+        console.log('Login Fallido: ', data);
+        return;
+      }
+
       const usuario = {
         nombre: data.nombre,
         email: data.email,

@@ -20,7 +20,7 @@ export class UsuarioService {
   }
 
   async findUser(usuarioData) {
-    this.validarUsuario(usuarioData)
+    // this.validarUsuario(usuarioData) Lo hago para mejorar logeo de usuarios en UI (nico)
 
     const usuario = await this.usuarioRepositorio.findByEmail(usuarioData.email)
     if (!usuario) {
