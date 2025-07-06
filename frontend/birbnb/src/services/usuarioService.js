@@ -12,10 +12,9 @@ export const loginUsuario = async (email, password) => {
         });
 
         return response.data;
-    } catch (error) {
-        if(error.response) {
-             console.log(error.response.data)
-            throw error.response.data
+    } catch (err) {
+        if(err.response) {
+             console.error("Error completo:", err);
         } else {
             throw new Error("Error de conexión al servidor")
         }       
@@ -35,6 +34,7 @@ export const registrarUsuario = async (email, password, nombre) => {
         return response.data;
     } catch (error) {
         if(error.response) {
+              console.error("Error completo:", error);
             throw error.response.data
         } else {
             throw new Error("Error de conexión al servidor")
@@ -53,7 +53,7 @@ export const convertirseEnAnfitrion = async (email) => {
         return response.data
     } catch (error) {
         if(error.response) {
-          console.log(error.response.data)
+           console.error("Error completo:", error);
           throw error.response.data
         } else {
           throw new Error("Error de conexion al servidor")
