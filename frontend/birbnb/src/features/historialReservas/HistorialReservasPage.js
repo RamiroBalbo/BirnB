@@ -12,9 +12,9 @@ const HistorialReservasPage = () => {
   const limit = 5; // Fijamos el límite acá
   const { usuario } = useAuth();
 
-  useEffect(() => {
-    fetchHistorialReservas();
-  }, [page,usuario]);
+  const handlePageChange = (event, value) => {
+    setPage(value);
+  };
 
   const fetchHistorialReservas = async () => {
     try {
@@ -30,10 +30,12 @@ const HistorialReservasPage = () => {
       console.error("Error al obtener historial de reservas:", error);
     }
   };
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    fetchHistorialReservas();
+  }, [page,usuario]);
 
-  const handlePageChange = (event, value) => {
-    setPage(value);
-  };
 
   return (
     <div className="conteiner">
