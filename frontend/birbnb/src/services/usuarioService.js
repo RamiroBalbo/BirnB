@@ -4,7 +4,7 @@ import urlBackend from './urlBackend';
 const BACKEND_URL = urlBackend()
 
 export const loginUsuario = async (email, password) => {
-    const url = `https://${BACKEND_URL}/usuario/login`
+    const url = `${BACKEND_URL}/usuario/login`
 
     try {
         const response = await axios.post(url, {
@@ -23,7 +23,7 @@ export const loginUsuario = async (email, password) => {
 }
 
 export const registrarUsuario = async (email, password, nombre) => {
-    const url = `https://${BACKEND_URL}/usuario/signup`
+    const url = `${BACKEND_URL}/usuario/signup`
 
     try {
         const response = await axios.post(url, {
@@ -44,7 +44,7 @@ export const registrarUsuario = async (email, password, nombre) => {
 }
 
 export const convertirseEnAnfitrion = async (email) => {
-    const url = `http://${BACKEND_URL}/usuario/anfitrion`
+    const url = `${BACKEND_URL}/usuario/anfitrion`
 
     try {
         const response = await axios.put(url, {
