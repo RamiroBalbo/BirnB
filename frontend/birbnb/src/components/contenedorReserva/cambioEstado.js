@@ -1,38 +1,60 @@
 import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
-
+import { useAuth } from '../Context/usuarioContext';
+import ReservaFeedback from '../Spiner/ReservaExitosa_Spiner';
 const ReservaEstadoAccion = ({
   id,
   estadoDestino,
   onSubmit,
   textoBoton,
-  usuarioId,
   requiereMotivo = false,
   textoSuccess,
   botonClassName,
+  estadoActual,
+  fechaFin,
 }) => {
   const [motivo, setMotivo] = useState('');
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mensaje, setMensaje] = useState('');
-  const handleSubmit = async () => {
-    try {
-      const data = {
-        estado: estadoDestino,
-        usuarioId,
-      };
-      if (requiereMotivo) {
-        data.motivo = motivo;
-      }
-      await onSubmit(id, data);
-      setMensaje(textoSuccess);
-    } catch (error) {
-      setMensaje(`Error: ${error.message}`);
-    }
-  };
+  const [accionConfirmada , setAccionConfirmada] = useState(false);
+  const {usuario} = useAuth();
+  const [loading, setLoading] = useState(false);
+   const [mostrarFeedback, setMostrarFeedback] = useState(false);
 
-  return (
-    <div>
-      {!mostrarFormulario ? (
+  const puedeCancelar = 
+    (estadoActual === 'CONFIRMADA' || estadoActual === 'PENDIENTE') &&
+    new Date(fechaFin) > new Date();
+    
+  const handleSubmit = async () => {
+  try {
+    setLoading(true);
+    const data = {
+      estado: estadoDestino,
+      usuario: {
+        idusuario: usuario.email,
+        tipo: usuario.tipo,
+      },
+    };
+    if (requiereMotivo) {
+      data.motivo = motivo;
+    }
+
+    await onSubmit(id, data);
+    setMensaje(textoSuccess);
+    setAccionConfirmada(true);
+    setMostrarFeedback(true);
+  } catch (error) {
+    setMensaje(` ${error.message} ya fue ${estadoDestino} `);
+    setMostrarFeedback(true);
+  } finally {
+    setLoading(false);
+  }
+};
+
+return (
+  <div>
+    {puedeCancelar && !accionConfirmada ? (
+      !mostrarFormulario ? (
         <Button
           className={botonClassName}
           variant="contained"
@@ -61,9 +83,20 @@ const ReservaEstadoAccion = ({
             Confirmar
           </Button>
         </>
-      )}
-    </div>
-  );
+      )
+    ) : (
+      mensaje && <p>{mensaje}</p>
+    )}
+
+    {mostrarFeedback && (
+      <ReservaFeedback
+        loading={loading}
+        mensaje={mensaje}
+        onClose={() => setMostrarFeedback(false)}
+      />
+    )}
+  </div>
+);
 };
 
 export default ReservaEstadoAccion;

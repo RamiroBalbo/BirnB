@@ -1,14 +1,17 @@
 import { Outlet } from "react-router";
-import { Header } from "../../components/header/HeaderYaAutenticado";
+import { Header } from "../../components/header/HeaderHuesped";
 import Footer from "../../components/footer/Footer";
+import "./Layout.css"
 
 const Layout = () => {
     return(
-        <>
-          <Header></Header>
+      <div className="layout">
+        <Header></Header>
+        <div className="content">
           <Outlet />
-          <Footer/>
-        </>
+        </div>
+        <Footer/>
+      </div>
     )
 }
 

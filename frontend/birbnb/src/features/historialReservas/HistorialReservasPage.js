@@ -1,23 +1,64 @@
-
 import ReservaCard from "../../components/historialReservas/ReservaCard";
-import "./HistorialReservasPage.css"
-
-
-
-
+import "./HistorialReservasPage.css";
+import React, { useEffect, useState } from 'react';
+import { findAllByUserId } from '../../services/reservaServicie';
+import { useAuth } from '../../components/Context/usuarioContext';
+import Pagination from '@mui/material/Pagination';
 
 const HistorialReservasPage = () => {
+  const [reservas, setReservas] = useState([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const limit = 5; // Fijamos el límite acá
+  const { usuario } = useAuth();
+
+  useEffect(() => {
+    fetchHistorialReservas();
+  }, [page,usuario]);
+
+  const fetchHistorialReservas = async () => {
+    try {
+      const query = {
+        page: page, //pageNumber
+        limit: limit
+      }
+
+      const response = await findAllByUserId(usuario.id, query);
+      setReservas(response.data || []);
+      setTotalPages(response.total_pages || 0);
+    } catch (error) {
+      console.error("Error al obtener historial de reservas:", error);
+    }
+  };
+
+  const handlePageChange = (event, value) => {
+    setPage(value);
+  };
+
   return (
     <div className="conteiner">
       <div className="contenedor-historial-reserva">
         <div className="titulo-reserva">
           <span>Mis Reservas</span>
         </div>
-        <ReservaCard/>
-        <ReservaCard/>
+        {reservas.length > 0 ? (
+          reservas.map((reserva) => (
+            <ReservaCard key={reserva.reservaId} reserva={reserva} />
+          ))
+        ) : (
+          //TODO: Mejorar la alerta
+          <p>No hay reservas.</p>
+        )}
       </div>
+      <Pagination className="pagination"
+        count={totalPages}
+        page={page}
+        onChange={handlePageChange}
+        size='large'
+        color='primary'
+      />
     </div>
   );
 };
 
-export default HistorialReservasPage
+export default HistorialReservasPage;

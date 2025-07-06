@@ -1,13 +1,12 @@
 import { Reserva } from './../models/entidades/Reserva.js';
-import { CambioEstadoReserva } from '../models/entidades/CambioEstadoReserva.js';
 import reservaSchema from '../schemas/reservaSchema.js';
 import { idSchema } from '../schemas/idSchema.js';
 import { factoryNotificacion } from '../models/entidades/factories/FactoryNotificacion.js';
 import { paginacionSchema } from '../schemas/paginacionSchema.js';
 import validarCambioEstado from '../schemas/cambioEstadoSchema.js';
-import { EstadoReserva } from '../models/entidades/enums/EstadoReserva.js';
 import { Alojamiento } from '../models/entidades/Alojamiento.js';
-import { sePuedeCancelar } from '../utils/sePuedeCancelar.js';
+import { CambioEstadoPorAnfitrion } from './CambioEstadoPorAnfitrion.js';
+import { CambioEstadoPorHuesped } from './CambioEstadoPorHuesped.js';
 import { parseZodIssues } from '../utils/parseZodIssues.js';
 import {
   NotFoundException,
@@ -30,30 +29,27 @@ export class ReservaService {
     this.notificacionServicie = notificacionServicie;
     this.cambioDeEstadoMongoRepository = cambioDeEstadoMongoRepository;
   }
-  async disponible({ fechaInicio, fechaFin, cantHuespedes},idalojamiento){
-       
-     const resultUserId = idSchema.safeParse(idalojamiento);
+  async disponible({ fechaInicio, fechaFin, cantHuespedes }, idalojamiento) {
+    const resultUserId = idSchema.safeParse(idalojamiento);
     const cantidad = Number(cantHuespedes);
     if (!resultUserId.success) {
-      const mensajeError = parseZodIssues(resultUserId.error.issues)
-      throw new ValidationException(`Error en la validacion: ${mensajeError}`); 
+      const mensajeError = parseZodIssues(resultUserId.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
     }
 
     const rango = {
-    fechaInicio: new Date(fechaInicio),
-    fechaFin: new Date(fechaFin),
-  };
-    
+      fechaInicio: new Date(fechaInicio),
+      fechaFin: new Date(fechaFin),
+    };
+
     const aloja = await this.alojamientoServicie.buscarAlojamientoActivo(idalojamiento);
-    
+
     if (!aloja) {
-      throw new NotFoundException(
-        `alojamiento con el nombre ${idalojamiento} no encontrado `
-      );
+      throw new NotFoundException(`alojamiento con el nombre ${idalojamiento} no encontrado `);
     }
-  
+
     const alojamiento = new Alojamiento(aloja);
-   
+
     if (!alojamiento.estasDisponibleEn(rango)) {
       throw new ConflictException(
         `El alojamiento ${idalojamiento}No esta disponible en las fechas seleccionadas`
@@ -128,7 +124,8 @@ export class ReservaService {
 
     const notificacion = factoryNotificacion.crearReserva(nuevaReserva);
 
-    const notifiacionActualizada = await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
+    const notifiacionActualizada =
+      await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
 
     if (!notifiacionActualizada) {
       throw new ConflictException('No se pudo actualizar la notificacion');
@@ -137,147 +134,54 @@ export class ReservaService {
     return this.toDTO(nuevaReserva);
   }
 
-  async post(idReserva, cambioEstadoReserva) {
-    const resultUserId = idSchema.safeParse(idReserva);
+  async postCambioEstado(idReserva, cambioEstado) {
+    const { idusuario } = cambioEstado.usuario;
 
-    if (!resultUserId.success) {
-      const mensajeError = parseZodIssues(resultUserId.error.issues);
-      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    const usuario = await this.usuarioServicie.buscarUsuarioLogeado(idusuario);
+    if (!usuario) {
+      throw new NotFoundException(`Usuario no encontrado: ${idusuario}`);
     }
 
-    const reserva = await this.reservaRepository.findById(idReserva);
-
-    if (!reserva) {
-      throw new NotFoundException(`Reserva no encontrada: ${JSON.stringify(reserva)}`);
+    let handler;
+    if (usuario.tipo === 'HUESPED') {
+      handler = new CambioEstadoPorHuesped(this);
+    } else if (usuario.tipo === 'ANFITRION') {
+      handler = new CambioEstadoPorAnfitrion(this);
+    } else {
+      throw new ValidationException(`Tipo de usuario no válido: ${usuario.tipo}`);
     }
 
-    const {
-      estado,
-      motivo,
-      usuario: { idusuario },
-    } = cambioEstadoReserva;
+    const reservaActualizada = await handler.ejecutarCambio(idReserva, cambioEstado);
 
-    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
-    if (!resultBody.success) {
-      const mensajeError = parseZodIssues(resultBody.error.issues);
-      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
-    }
-    const huespedReservador = await this.usuarioServicie.buscarUsuarioLogeado(idusuario);
+     if (reservaActualizada?.eliminado) {
+    return reservaActualizada;
+  }
 
-    if (reserva.huespedReservador.email != huespedReservador.email) {
-      throw new ConflictException(
-        `Solo el huesped reservador ${reserva.huespedReservador.nombre}  puede cancelar la reserva`
-      );
-    }
-
-    if (!sePuedeCancelar(reserva)) {
-      throw new ConflictException(
-        `No se puede cancelar la reserva , la reserva con fecha ${reserva.rangoFechas.fechaInicio} ya ah comenzado `
-      );
-    }
-
-    if (reserva.estado === estado) {
-      throw new ConflictException(`La reserva ya fue ${estado}`);
-    }
-
-    const cambioEstado = new CambioEstadoReserva({
-      estado,
-      reserva,
-      usuario: huespedReservador._id,
-      motivo,
-    });
-    const nuevoEstado = await this.cambioDeEstadoMongoRepository.save(cambioEstado);
-    if (!nuevoEstado) {
-      throw new CreationException('No se pudo guardar el cambio de estado');
-    }
-
-    if (estado === EstadoReserva.CANCELADA) {
-      const notificacionCancelada = factoryNotificacion.cancelarReserva(reserva, motivo);
-      await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacionCancelada);
-    }
-
-    if (estado === EstadoReserva.RECHAZADA) {
-      const notificacionRechazada = factoryNotificacion.rechazarReserva(reserva, motivo);
-      await this.notificacionRepository.save(notificacionRechazada);
-    }
-
-    const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
-    if (!reservaActualizada) {
-      throw new ConflictException('No se pudo actualizar la reserva');
-    }
     return this.toDTO(reservaActualizada);
   }
 
-  ////////////////////////////////////////////////////////
-  async postConfirmacion(idReserva, cambioEstadoReserva) {
+  async validarReservaYBody(idReserva, cambioEstado) {
     const resultUserId = idSchema.safeParse(idReserva);
-
     if (!resultUserId.success) {
-      const mensajeError = parseZodIssues(resultUserId.error.issues);
-      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+      throw new ValidationException(`Error en ID: ${parseZodIssues(resultUserId.error.issues)}`);
     }
 
     const reserva = await this.reservaRepository.findById(idReserva);
-
     if (!reserva) {
-      throw new NotFoundException(`Reserva no encontrada: ${JSON.stringify(reserva)}`);
+      throw new NotFoundException(`Reserva no encontrada: ${idReserva}`);
     }
 
-    const {
-      estado,
-      motivo,
-      usuario: { idusuario },
-    } = cambioEstadoReserva;
-
-    const resultBody = validarCambioEstado.safeParse(cambioEstadoReserva);
+    const resultBody = validarCambioEstado.safeParse(cambioEstado);
     if (!resultBody.success) {
-      const mensajeError = parseZodIssues(resultBody.error.issues);
-      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
-    }
-    const anfitrion = await this.usuarioServicie.buscarUsuarioLogeado(idusuario);
-
-    if (idusuario != anfitrion.email) {
-      throw new ConflictException(
-        `Solo el anfitrion ${anfitrion.nombre} del alojamiento puede confirmar la reserva`
-      );
+      throw new ValidationException(`Error en body: ${parseZodIssues(resultBody.error.issues)}`);
     }
 
-    if (!sePuedeCancelar(reserva)) {
-      throw new ConflictException(
-        `No se puede cancelar la reserva , la reserva con fecha ${reserva.rangoFechas.fechaInicio} ya ah comenzado `
-      );
-    }
-
-    if (reserva.estado === estado) {
-      throw new ConflictException(`La reserva ya fue ${estado}`);
-    }
-
-    const cambioEstado = new CambioEstadoReserva({
-      estado,
-      reserva,
-      usuario: anfitrion._id,
-      motivo,
-    });
-
-    const nuevoEstado = await this.cambioDeEstadoMongoRepository.save(cambioEstado);
-    if (!nuevoEstado) {
-      throw new CreationException('No se pudo guardar el cambio de estado');
-    }
-      
-    if (estado === EstadoReserva.CONFIRMADA) {
-      const notificacionConfirmada = factoryNotificacion.confirmarReserva(reserva);
-      await this.notificacionServicie.EnviarNotificacionDeLaReserva(notificacionConfirmada);
-    }
-     const reservaActualizada = await this.reservaRepository.saveUpdate(reserva);
-    if (!reservaActualizada) {
-      throw new ConflictException('No se pudo actualizar la reserva');
-    }
-    return this.toDTO(reservaActualizada);
+    return reserva;
   }
 
   ////////////////////////////////////////////////////////////
 
-  //TODO enpoint  , rechazar  , checkIn checkOut
+  //TODO enpoint   , checkIn checkOut
 
   async findById(id) {
     let reserva = await this.reservaRepository.findById(id);
@@ -297,15 +201,15 @@ export class ReservaService {
 
     page = Number(page);
     limit = Number(limit);
-    const resultPage = paginacionSchema.safeParse({ page, limit });
+    const resultPage = paginacionSchema.safeParse({ page: page, limit: limit });
     if (!resultPage.success) {
       const mensajeError = parseZodIssues(resultPage.error.issues);
       throw new ValidationException(`Error en la validacion: ${mensajeError}`);
     }
 
     let reservas = await this.reservaRepository.findAllByUserId(userId, {
-      page,
-      limit,
+      page: page,
+      limit: limit,
     });
     if (!reservas) {
       throw new NotFoundException(

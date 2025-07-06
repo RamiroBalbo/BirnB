@@ -1,9 +1,10 @@
 import axios from 'axios';
+import urlBackend from './urlBackend';
 
-const BACKEND_URL = 'localhost:3000'
+const BACKEND_URL = urlBackend()
 
 export const loginUsuario = async (email, password) => {
-    const url = `http://${BACKEND_URL}/usuario/login`
+    const url = `https://${BACKEND_URL}/usuario/login`
 
     try {
         const response = await axios.post(url, {
@@ -12,9 +13,9 @@ export const loginUsuario = async (email, password) => {
         });
 
         return response.data;
-    } catch (error) {
-        if(error.response) {
-            throw error.response.data
+    } catch (err) {
+        if(err.response) {
+             console.error("Error completo:", err);
         } else {
             throw new Error("Error de conexión al servidor")
         }       
@@ -22,7 +23,7 @@ export const loginUsuario = async (email, password) => {
 }
 
 export const registrarUsuario = async (email, password, nombre) => {
-    const url = `http://${BACKEND_URL}/usuario/signup`
+    const url = `https://${BACKEND_URL}/usuario/signup`
 
     try {
         const response = await axios.post(url, {
@@ -34,9 +35,29 @@ export const registrarUsuario = async (email, password, nombre) => {
         return response.data;
     } catch (error) {
         if(error.response) {
+              console.error("Error completo:", error);
             throw error.response.data
         } else {
             throw new Error("Error de conexión al servidor")
         }       
+    }
+}
+
+export const convertirseEnAnfitrion = async (email) => {
+    const url = `http://${BACKEND_URL}/usuario/anfitrion`
+
+    try {
+        const response = await axios.put(url, {
+            email
+        })
+
+        return response.data
+    } catch (error) {
+        if(error.response) {
+           console.error("Error completo:", error);
+          throw error.response.data
+        } else {
+          throw new Error("Error de conexion al servidor")
+        }
     }
 }

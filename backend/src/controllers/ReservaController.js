@@ -13,28 +13,26 @@ export class ReservaController {
     }
   };
 
-  cancel = async (req, res, next) => {
-    try {
-      const nuevaReserva = await this.reservaService.cancelacion(
-        req.params.id,
-        req.body
-      );
-      res.status(201).json(nuevaReserva);
-    } catch (error) {
-      next(error);
+cambioEstado = async (req, res, next) => {
+  try {
+    const resultado = await this.reservaService.postCambioEstado(
+      req.params.id,
+      req.body
+    );
+
+    if (resultado?.eliminado) {
+      return res.status(200).json({
+        mensaje: 'Reserva rechazada y eliminada exitosamente',
+        reservaId: resultado.reservaId,
+      });
     }
-  };
-    confirmacion = async (req, res, next) => {
-    try {
-      const nuevaReserva = await this.reservaService.postConfirmacion(
-        req.params.id,
-        req.body
-      );
-      res.status(201).json(nuevaReserva);
-    } catch (error) {
-      next(error);
-    }
-  };
+
+    res.status(200).json(resultado);
+  } catch (error) {
+    next(error);
+  }
+};
+   
    disponible = async(req,res,next) => {
     try{
   

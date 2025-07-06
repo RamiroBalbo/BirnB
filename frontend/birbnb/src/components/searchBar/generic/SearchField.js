@@ -1,11 +1,16 @@
-function SearchField({ id,label, children, ...inputProps }) {
+function SearchField({ id, label, children, defaultValue, ...inputProps }) {
   return (
     <div className="search-field">
       <label>{label}</label>
       {children ? (
         children
       ) : (
-        <input id={id} name={id} {...inputProps} />
+        <input 
+          id={id} 
+          name={id} 
+          defaultValue={defaultValue}
+          {...inputProps} 
+        />
       )}
     </div>
   );

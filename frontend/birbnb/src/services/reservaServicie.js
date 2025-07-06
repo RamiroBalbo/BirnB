@@ -1,52 +1,61 @@
 import axios from 'axios';
 import { eachDayOfInterval } from "date-fns";
-const BACKEND_URL = 'http://localhost:3000'
+import urlBackend from './urlBackend';
+
+const BACKEND_URL = urlBackend()
 
 
 export async function saveReserva(reservaData) {
   try {
-    const response = await axios.post(`${BACKEND_URL}/reserva`, reservaData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva`, reservaData)
 
     return response.data
 
   } catch (error) {
-    const mensajeError = error.response?.data?.message || "Error al crear una reserva";
-    throw new Error(mensajeError);
+   console.error("Error completo:", error);
+     const mensajeError = "Reserva ya realizada"
+  throw new Error(mensajeError);
   }
 }
 
 export async function ConsultarDisponibilidad(reservaData, id) {
-  try {  
-    const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/disponible`, {
+  try {
+    const response = await axios.get(`http://${BACKEND_URL}/alojamiento/${id}/disponible`, {
       params: reservaData
     });
     return response.data;
   } catch (error) {
+    console.error("Error completo:", error);
     const mensajeError = error.response?.data?.message || "Error consultar disponibilidad del alojamiento";
     throw new Error(mensajeError);
   }
 }
 
-export async function cancelarReserva(id,reservaData) {
+export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/cancelacion`, reservaData)
+    const response = await axios.post(`http://${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+     console.error("Error completo:", error);
+    const mensajeError =  "La reserva"
     throw new Error(mensajeError)
   }
   
 }
-export async function confirmarReserva(id,reservaData) {
+
+export async function findAllByUserId(userId, query) {
   try{
-    const response = await axios.post(`${BACKEND_URL}/reserva/${id}/confirmacion`, reservaData)
-    return response.data
+    const response = await axios.get(`http://${BACKEND_URL}/reserva/${userId}/historial`, {
+      params: query
+    })
+    return response.data;
   }catch(error){
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+     console.error("Error completo:", error);
+    const mensajeError = error.response?.data?.message || "Error consultar reservas del usuario"
     throw new Error(mensajeError)
   }
-  
 }
+
   export const calcularNoches = (fechaInicio, fechaFin) => {
     if (!fechaInicio || !fechaFin) return 0;
     const inicio = new Date(fechaInicio);
@@ -54,12 +63,13 @@ export async function confirmarReserva(id,reservaData) {
     const diff = fin.getTime() - inicio.getTime();
     return diff > 0 ? diff / (1000 * 3600 * 24) : 0;
   };
-
+  
   export async function reservasOcupadas(id){
-    try{
-      const response = await axios.get(`${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
+    try{                                   //Por que con esta ruta si funciona ?
+      const response = await axios.get(`http://${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
+       console.error("Error completo:", error);
        const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";
     throw new Error(mensajeError);
   }
@@ -78,5 +88,3 @@ export function obtenerFechasOcupadas(rangos) {
     });
   });
 }
-
-  

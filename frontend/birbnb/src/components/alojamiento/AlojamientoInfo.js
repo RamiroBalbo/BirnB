@@ -21,7 +21,7 @@ const AlojamientoInfo = ({ alojamiento }) => {
         </p>
       </div>
 
-      <UsuarioCard className="compacto" anfitrion={alojamiento.anfitrion} />
+      <UsuarioCard className="compacto" usuario={alojamiento.anfitrion} />
 
       <div className="descripcion">
         <h2>Descripción</h2>

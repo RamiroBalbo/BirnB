@@ -1,7 +1,7 @@
 import "./UsuarioCard.css"
 
 
-const CardUsuario = ({className="", anfitrion}) => {
+const CardUsuario = ({className="", usuario}) => {
 
   const foto = "https://www.w3schools.com/howto/img_avatar.png"
 
@@ -10,9 +10,9 @@ const CardUsuario = ({className="", anfitrion}) => {
       {/* TODO: quizas se podria asociar la clase Foto con Usuario*/}
       <img className="perfil-imagen" src={foto} alt="Foto de perfil" />
       <div className="perfil-info">
-        <p><strong>nombre</strong> {anfitrion?.nombre}</p>
-        <p><strong>email</strong> {anfitrion?.email}</p>
-        <p><strong>tipo</strong> {anfitrion?.tipo}</p>
+        <p><strong>Nombre</strong> {usuario?.nombre}</p>
+        <p><strong>Email</strong> {usuario?.email}</p>
+        <p><strong>Tipo</strong> {usuario?.tipo}</p>
       </div>
     </div>
   );

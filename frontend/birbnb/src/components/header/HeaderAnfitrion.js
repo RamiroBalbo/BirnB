@@ -1,20 +1,20 @@
 import './Header.css'
-import { UserMenu } from './UserMenu';
-import { Link } from 'react-router-dom';
-
-
+import  {AnfitrionMenu} from './AnfitrionMenu'
+import { Link } from 'react-router-dom'
+import logo from "../../assets/logo-Photoroom.jpg"
 export const Header = () => (
     <header className="nav-container">
         <nav>
-            <Link to="/" className='header_logo'>
+            <Link to="/app/anfitrion" className='header_logo'>
                 <img
                     className="logo"
-                    src="logo-provisorio.png"
+                    src={logo}
                     alt="Logo de Birbnb"
                 />
+
                 <span className="logo-text">Birbnb</span>
             </Link>
-            <UserMenu></UserMenu>
+            <AnfitrionMenu/>
         </nav>
     </header>
-);
+)

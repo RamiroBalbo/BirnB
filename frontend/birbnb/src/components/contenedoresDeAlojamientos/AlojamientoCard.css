@@ -1,6 +1,6 @@
 /* Contenedor principal de la tarjeta */
 .alojamiento-card {
-  width: 280px;
+  width: 260px;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -38,25 +38,19 @@
 }
 
 /* Título */
-.card-title {
+.card-content h4 {
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0 0 12px 0;
+  padding-top: 7px;
   color: #333;
   line-height: 1.3;
 }
 
 /* Contenedor de detalles */
 .card-details {
-  margin-top: auto; /* Empuja los detalles hacia abajo */
+  margin-bottom: 0;
   padding-top: 10px;
-}
-
-/* Texto de precio y huéspedes */
-.card-price, .card-guests {
-  margin: 6px 0;
-  font-size: 0.9rem;
-  color: #555;
 }
 
 /* Efecto hover para mejor interactividad */

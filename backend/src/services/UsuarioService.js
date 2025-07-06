@@ -1,5 +1,7 @@
 import { Usuario } from "../models/entidades/Usuario.js";
 import { AlreadyExistsException, ValidationException, NotFoundException, ConflictException } from "../exceptions/ErroresComunes.js";
+import { idSchema } from "../schemas/idSchema.js";
+import { parseZodIssues } from '../utils/parseZodIssues.js';
 export class UsuarioService {
   constructor(usuarioRepositorio) {
     this.usuarioRepositorio = usuarioRepositorio;
@@ -36,29 +38,46 @@ export class UsuarioService {
     }
     return usuario;
   }
+  async findByUser(idUser){
+      const idUserResult = idSchema.safeParse(idUser);
+        if (!idUserResult .success) {
+          throw new ValidationException(`Error en ID: ${parseZodIssues(idUserResult.error.issues)}`);
+        }
+        const usuario = await this.usuarioRepositorio.findById(idUser)
+        if(!usuario){
+          throw new NotFoundException("Usuario no encontrado");
+        }
+        return this.toDTO(usuario)
 
-  async convertirseEnAnfitrion(usuarioData) {
-    const email = usuarioData.email
-
-    const usuario = await this.usuarioRepositorio.findByEmail(email)
-    if (!usuario) {
-      throw NotFoundException(`Usuario con email ${email} inexistente`)
-    }
-
-    if (usuario.tipo === 'ANFITRION') {
-      throw new ConflictException("El usuario ya es de tipo ANFITRION")
-    }
-
-    const instanciaDeUsuario = new Usuario(usuario)
-    instanciaDeUsuario.serAnfitrion()
-
-    const usuarioActualizado = await this.usuarioRepositorio.update(instanciaDeUsuario)
-    if (!usuarioActualizado) {
-      throw new ConflictException(`No se pudo convertir en anfitrion al usuario con mail ${email}`)
-    }
-
-    return this.toDTO(usuarioActualizado)
   }
+
+ async convertirseEnAnfitrion(usuarioData) {
+  const email = usuarioData.email;
+
+  const usuario = await this.usuarioRepositorio.findByEmail(email);
+  if (!usuario) {
+    throw NotFoundException(`Usuario con email ${email} inexistente`);
+  }
+
+  if (usuario.tipo === 'ANFITRION') {
+    throw new ConflictException("El usuario ya es de tipo ANFITRION");
+  }
+
+  
+  const instanciaDeUsuario = new Usuario(usuario);
+  instanciaDeUsuario.serAnfitrion();
+
+ 
+  const usuarioActualizado = await this.usuarioRepositorio.updatePorEmail(email, {
+    tipo: 'ANFITRION'
+  });
+
+  if (!usuarioActualizado) {
+    throw new ConflictException(`No se pudo convertir en anfitrión al usuario con mail ${email}`);
+  }
+
+  return this.toDTO(usuarioActualizado);
+}
 
   async findAll(page = 1, limit = 10) {
     const result = await this.usuarioRepositorio.findAll(
@@ -126,9 +145,6 @@ function validarPassword(password) {
   }
   if (!/\d/.test(password)) {
     errores.push("Debe contener al menos un número.");
-  }
-  if (!/[\W_]/.test(password)) {
-    errores.push("Debe contener al menos un símbolo (!, @, #, etc).");
   }
 
   if (errores.length > 0) {

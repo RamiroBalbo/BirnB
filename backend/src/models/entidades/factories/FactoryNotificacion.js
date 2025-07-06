@@ -1,5 +1,6 @@
 
 import { Notificacion } from "../Notificacion.js"
+import { Usuario } from "../Usuario.js"
 
 export let factoryNotificacion = {
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
@@ -22,7 +23,13 @@ export let factoryNotificacion = {
 ¡Preparate para recibir a tu huesped!  
         `.trim();        
 
-        return new Notificacion(mensaje, anfitrion)
+       return {
+        mensaje,
+        usuario: anfitrion._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
         
     },
 
@@ -45,7 +52,13 @@ export let factoryNotificacion = {
 ¡Disfrutá tu estadía!
         `.trim()
 
-        return new Notificacion(mensaje, quienRealizoLaReserva)
+          return {
+        mensaje,
+        usuario: quienRealizoLaReserva._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     cancelarReserva(reserva, motivo = '') {
@@ -65,7 +78,13 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion(mensaje, anfitrion)
+        return {
+        mensaje,
+        usuario: anfitrion._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     rechazarReserva(reserva, motivo = '') {
@@ -85,7 +104,13 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion(mensaje, quienRealizoLaReserva)
+             return {
+        mensaje,
+        usuario: quienRealizoLaReserva._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     recordarCheckInYCheckOut(reserva) { 
@@ -106,6 +131,6 @@ export let factoryNotificacion = {
 ¡Preparate para disfrutar!  
         `.trim();        
 
-        return new Notificacion(mensaje, quienRealizoLaReserva)
+        return new Notificacion({mensaje, quienRealizoLaReserva})
     },
 }
