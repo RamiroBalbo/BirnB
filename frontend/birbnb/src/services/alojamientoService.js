@@ -1,6 +1,7 @@
 import axios from 'axios';
+import urlBackend from './urlBackend';
 
-const BACKEND_URL = 'backend-ul0a.onrender.com'
+const BACKEND_URL = urlBackend()
 
 
 export const getAlojamientosByMultipleFilters = async (filters) => {

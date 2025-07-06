@@ -1,11 +1,13 @@
 import axios from 'axios';
 import { eachDayOfInterval } from "date-fns";
-const BACKEND_URL = 'backend-ul0a.onrender.com'
+import urlBackend from './urlBackend';
+
+const BACKEND_URL = urlBackend()
 
 
 export async function saveReserva(reservaData) {
   try {
-    const response = await axios.post(`http://localhost:3000/reserva`, reservaData)
+    const response = await axios.post(`https://${BACKEND_URL}/reserva`, reservaData)
 
     return response.data
 
@@ -18,7 +20,7 @@ export async function saveReserva(reservaData) {
 
 export async function ConsultarDisponibilidad(reservaData, id) {
   try {
-    const response = await axios.get(`http://localhost:3000/alojamiento/${id}/disponible`, {
+    const response = await axios.get(`http://${BACKEND_URL}/alojamiento/${id}/disponible`, {
       params: reservaData
     });
     return response.data;
@@ -31,7 +33,7 @@ export async function ConsultarDisponibilidad(reservaData, id) {
 
 export async function cambioEstado(id,cambioEstadoData) {
   try{
-    const response = await axios.post(`http://localhost:3000/reserva/${id}/cambioEstado`, cambioEstadoData)
+    const response = await axios.post(`http://${BACKEND_URL}/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
      console.error("Error completo:", error);
@@ -43,7 +45,7 @@ export async function cambioEstado(id,cambioEstadoData) {
 
 export async function findAllByUserId(userId, query) {
   try{
-    const response = await axios.get(`http://localhost:3000/reserva/${userId}/historial`, {
+    const response = await axios.get(`http://${BACKEND_URL}/reserva/${userId}/historial`, {
       params: query
     })
     return response.data;
@@ -64,7 +66,7 @@ export async function findAllByUserId(userId, query) {
   
   export async function reservasOcupadas(id){
     try{                                   //Por que con esta ruta si funciona ?
-      const response = await axios.get(`http://localhost:3000/alojamiento/${id}/reservas-ocupadas`)
+      const response = await axios.get(`http://${BACKEND_URL}/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
        console.error("Error completo:", error);
