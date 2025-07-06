@@ -21,6 +21,9 @@ const NotificationsPage = () => {
     setPage
   } = useNotificaciones(userId);
 
+  const handlePageChange = (event, value) => {
+    setPage(value)
+  }
  
   return (
     <div className="conteiner">
@@ -48,7 +51,7 @@ const NotificationsPage = () => {
         <Pagination className="pagination"
           count={totalPages}
           page={page}
-      
+          onChange={handlePageChange}
           size='large'
           color='primary'
         />
