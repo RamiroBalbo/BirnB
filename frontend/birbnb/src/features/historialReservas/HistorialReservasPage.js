@@ -30,7 +30,8 @@ const HistorialReservasPage = () => {
       console.error("Error al obtener historial de reservas:", error);
     }
   };
-
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchHistorialReservas();
   }, [page,usuario]);
