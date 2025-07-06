@@ -8,6 +8,7 @@ const FormularioLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [tipo, setTipo] = useState('');
   const navigate = useNavigate();
   const { login } = useAuth();

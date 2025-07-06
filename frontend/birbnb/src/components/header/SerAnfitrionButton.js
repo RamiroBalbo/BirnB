@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '../Context/usuarioContext';
 
 export const SerAnfitrionButton = () => {
+    // eslint-disable-next-line no-unused-vars
     const [error, setError] = useState(false)
     const navigate = useNavigate();
     const { usuario, login } = useAuth();

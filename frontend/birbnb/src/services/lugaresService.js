@@ -1,6 +1,7 @@
 import axios from 'axios';
+import urlBackend from './urlBackend';
 
-const BACKEND_URL = 'backend-ul0a.onrender.com';
+const BACKEND_URL = urlBackend()
 
 export const getLugares = async ({ q = '', autocomplete = false, limit = 10 }) => {
   const url = `https://${BACKEND_URL}/lugares?q=${encodeURIComponent(q)}&autocomplete=${autocomplete}&limit=${limit}`;
