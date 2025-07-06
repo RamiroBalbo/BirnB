@@ -10,7 +10,7 @@ const useNotificaciones = (userId, tipoInicial = 'todas') => {
     const [error, setError] = useState(null);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
-    const limit = 10; 
+    const limit = 5; 
 
 
     const fetchNotificaciones = useCallback(async () => {
@@ -32,14 +32,14 @@ const useNotificaciones = (userId, tipoInicial = 'todas') => {
             })
             console.log("📦 Respuesta del backend:", respuesta.data);
             setNotificaciones(respuesta.data.data)
-            setTotalPages(respuesta.total_pages)
+            setTotalPages(respuesta.data.total_pages || 0)
         } catch (err) {
             console.error(err)
             setError('Error al obtener las notificaciones')
         } finally {
             setLoading(false)
         }
-    }, [userId, tipo])
+    }, [userId, tipo, page])
 
     const marcarComoLeida = async (notiId) => {
         const url = `https://${BACKEND_URL}/notificaciones/${notiId}/${userId}/leer`
@@ -56,7 +56,7 @@ const useNotificaciones = (userId, tipoInicial = 'todas') => {
         if (userId) {
             fetchNotificaciones();
         }
-    }, [userId, tipo, fetchNotificaciones]);
+    }, [userId, tipo, fetchNotificaciones, page]);
 
     return {
         notificaciones,
