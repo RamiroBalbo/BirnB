@@ -1,14 +1,15 @@
-import './ReservaCard.css';
+// ReservaCard.jsx
 import React, { useEffect, useState } from 'react';
 import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
 import { cambioEstado, normalizarFechaLocal } from '../../services/reservaServicie';
 import { Link } from 'react-router-dom';
 import { getAlojamientoById } from '../../services/alojamientoService';
-import { useAuth } from '../Context/usuarioContext';
+
 
 const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
-  const { usuario } = useAuth();
+  
+ 
 
   useEffect(() => {
     const fetchAlojamiento = async () => {
@@ -59,15 +60,16 @@ const ReservaCard = ({ reserva }) => {
             <strong>Precio por noche:</strong> ${reserva.precioNoche}
           </li>
         </ul>
-        <div className="reserva-footer">
+
+          <div className="reserva-footer">
           <ReservaEstadoAccion
             id={reserva.reservaId}
-            estadoDestino={'CANCELADA'}
+            estadoDestino='CANCELADA'
             onSubmit={cambioEstado}
-            textoBoton={'Cancelar'}
+            textoBoton='Cancelar'
             requiereMotivo={true}
-            textoSuccess={'Error al cancelar la reserva'}
-            botonClassName={'reserva-boton'}
+            textoSuccess='Reserva Cancelada con exito! '
+            botonClassName='reserva-boton'
             estadoActual={reserva.estado}
             fechaFin={reserva.rangoFechas?.fechaFin}
           ></ReservaEstadoAccion>

@@ -51,28 +51,33 @@ export class UsuarioService {
 
   }
 
-  async convertirseEnAnfitrion(usuarioData) {
-    const email = usuarioData.email
+ async convertirseEnAnfitrion(usuarioData) {
+  const email = usuarioData.email;
 
-    const usuario = await this.usuarioRepositorio.findByEmail(email)
-    if (!usuario) {
-      throw NotFoundException(`Usuario con email ${email} inexistente`)
-    }
-
-    if (usuario.tipo === 'ANFITRION') {
-      throw new ConflictException("El usuario ya es de tipo ANFITRION")
-    }
-
-    const instanciaDeUsuario = new Usuario(usuario)
-    instanciaDeUsuario.serAnfitrion()
-
-    const usuarioActualizado = await this.usuarioRepositorio.update(instanciaDeUsuario)
-    if (!usuarioActualizado) {
-      throw new ConflictException(`No se pudo convertir en anfitrion al usuario con mail ${email}`)
-    }
-
-    return this.toDTO(usuarioActualizado)
+  const usuario = await this.usuarioRepositorio.findByEmail(email);
+  if (!usuario) {
+    throw NotFoundException(`Usuario con email ${email} inexistente`);
   }
+
+  if (usuario.tipo === 'ANFITRION') {
+    throw new ConflictException("El usuario ya es de tipo ANFITRION");
+  }
+
+  
+  const instanciaDeUsuario = new Usuario(usuario);
+  instanciaDeUsuario.serAnfitrion();
+
+ 
+  const usuarioActualizado = await this.usuarioRepositorio.updatePorEmail(email, {
+    tipo: 'ANFITRION'
+  });
+
+  if (!usuarioActualizado) {
+    throw new ConflictException(`No se pudo convertir en anfitrión al usuario con mail ${email}`);
+  }
+
+  return this.toDTO(usuarioActualizado);
+}
 
   async findAll(page = 1, limit = 10) {
     const result = await this.usuarioRepositorio.findAll(

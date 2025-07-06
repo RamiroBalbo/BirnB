@@ -10,8 +10,9 @@ export async function saveReserva(reservaData) {
     return response.data
 
   } catch (error) {
-    const mensajeError = error.response?.data?.message || "Error al crear una reserva";
-    throw new Error(mensajeError);
+   console.error("Error completo:", error);
+     const mensajeError = "Reserva ya realizada"
+  throw new Error(mensajeError);
   }
 }
 
@@ -22,6 +23,7 @@ export async function ConsultarDisponibilidad(reservaData, id) {
     });
     return response.data;
   } catch (error) {
+    console.error("Error completo:", error);
     const mensajeError = error.response?.data?.message || "Error consultar disponibilidad del alojamiento";
     throw new Error(mensajeError);
   }
@@ -32,7 +34,8 @@ export async function cambioEstado(id,cambioEstadoData) {
     const response = await axios.post(`http://localhost:3000/reserva/${id}/cambioEstado`, cambioEstadoData)
     return response.data
   }catch(error){
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+     console.error("Error completo:", error);
+    const mensajeError =  "La reserva"
     throw new Error(mensajeError)
   }
   
@@ -45,6 +48,7 @@ export async function findAllByUserId(userId, query) {
     })
     return response.data;
   }catch(error){
+     console.error("Error completo:", error);
     const mensajeError = error.response?.data?.message || "Error consultar reservas del usuario"
     throw new Error(mensajeError)
   }
@@ -63,6 +67,7 @@ export async function findAllByUserId(userId, query) {
       const response = await axios.get(`http://localhost:3000/alojamiento/${id}/reservas-ocupadas`)
       return response.data;
     }catch(error){
+       console.error("Error completo:", error);
        const mensajeError = error.response?.data?.message || "Error consultar reservas ocupadas del alojamiento";
     throw new Error(mensajeError);
   }

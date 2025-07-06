@@ -3,7 +3,7 @@ import axios from 'axios';
 const BACKEND_URL = 'backend-ul0a.onrender.com'
 
 export const loginUsuario = async (email, password) => {
-    const url = `https://${BACKEND_URL}/usuario/login`
+    const url = `https://backend-ul0a.onrender.com/usuario/login`
 
     try {
         const response = await axios.post(url, {
@@ -12,9 +12,9 @@ export const loginUsuario = async (email, password) => {
         });
 
         return response.data;
-    } catch (error) {
-        if(error.response) {
-            throw error.response.data
+    } catch (err) {
+        if(err.response) {
+             console.error("Error completo:", err);
         } else {
             throw new Error("Error de conexión al servidor")
         }       
@@ -34,6 +34,7 @@ export const registrarUsuario = async (email, password, nombre) => {
         return response.data;
     } catch (error) {
         if(error.response) {
+              console.error("Error completo:", error);
             throw error.response.data
         } else {
             throw new Error("Error de conexión al servidor")
@@ -52,7 +53,7 @@ export const convertirseEnAnfitrion = async (email) => {
         return response.data
     } catch (error) {
         if(error.response) {
-          console.log(error.response.data)
+           console.error("Error completo:", error);
           throw error.response.data
         } else {
           throw new Error("Error de conexion al servidor")
