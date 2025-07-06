@@ -98,6 +98,16 @@ export class AlojamientoMongoRepository {
     };
   }
 
+  async findAllByAnfitrionId(anfitrionId, { page, limit }) {
+        const skip = (page - 1) * limit;
+        return await this.model
+            .find({ anfitrion : anfitrionId })
+            .skip(skip)
+            .limit(limit)
+            .populate('anfitrion')
+            .populate('reservas')
+    }
+
   async findByName(nombre) {
     return await this.model
       .findOne({ nombre })
