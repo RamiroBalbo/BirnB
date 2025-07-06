@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../components/Context/usuarioContext';
 import ReservaCard from '../../components/historialReservas/ReservaCard';
 import Pagination from '@mui/material/Pagination';
-import { getAlojamientosByMultipleFilters } from '../../services/alojamientoService';
 import { findAllByAnfitrionId } from '../../services/reservaServicie';
 
 

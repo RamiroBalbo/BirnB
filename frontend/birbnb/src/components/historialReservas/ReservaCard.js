@@ -10,6 +10,7 @@ import CambioEstadoAnfitrion from '../contenedorReserva/CambioEstadoAnfitrion';
 
 const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
+  const [estadoReserva, setEstadoReserva] = useState(reserva.estado);
 
   const { usuario } = useAuth()
 
@@ -19,7 +20,7 @@ const ReservaCard = ({ reserva }) => {
   const diffMs = fechaFin - fechaInicio; // diferencia en milisegundos
   const cantidadNoches = Math.ceil(diffMs / (1000 * 60 * 60 * 24)); // en días
   const precioTotal = reserva.precioNoche * cantidadNoches;
- 
+
 
   useEffect(() => {
     const fetchAlojamiento = async () => {
@@ -28,7 +29,7 @@ const ReservaCard = ({ reserva }) => {
     };
 
     fetchAlojamiento();
-  }, [reserva.alojamientoId]);
+  }, [reserva.alojamientoId, estadoReserva]);
 
   //TODO: Mejorar el estilo
   return (
@@ -66,7 +67,7 @@ const ReservaCard = ({ reserva }) => {
             })}
           </li>
           <li>
-            <strong>Estado:</strong> {reserva.estado}
+            <strong>Estado:</strong> {estadoReserva}
           </li>
           <li>
             <strong>Precio por noche: </strong>
@@ -91,7 +92,7 @@ const ReservaCard = ({ reserva }) => {
             requiereMotivo={true}
             textoSuccess='Reserva Cancelada con exito! '
             botonClassName='reserva-boton'
-            estadoActual={reserva.estado}
+            estadoActual={estadoReserva}
             fechaFin={reserva.rangoFechas?.fechaFin}
           ></ReservaEstadoAccion>
         </div>
@@ -132,7 +133,7 @@ const ReservaCard = ({ reserva }) => {
               })}
             </li>
             <li>
-              <strong>Estado:</strong> {reserva.estado}
+              <strong>Estado:</strong> {estadoReserva}
             </li>
             <li>
               <strong>Precio por noche: </strong>
@@ -151,9 +152,12 @@ const ReservaCard = ({ reserva }) => {
           <div className="reserva-footer">
             <CambioEstadoAnfitrion
               id={reserva.reservaId}
-              onSubmit={cambioEstado}
-              estadoActual={reserva.estado}
-            ></CambioEstadoAnfitrion>
+              estadoActual={estadoReserva}
+              onSubmit={async (id, data) => {
+                await cambioEstado(id, data);
+                setEstadoReserva(data.estado); // Actualizamos estado local para refrescar el componente
+              }}
+            />
           </div>
         </div>
       </div>
