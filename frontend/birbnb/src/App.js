@@ -12,6 +12,7 @@ import AlojamientoResult from './features/alojamientosResult/AlojamientoResult';
 import SignUpPage from './features/signUp/SignUpPage';
 import LoginPage from './features/login/LoginPage';
 import { UsuarioProvider } from './components/Context/usuarioContext';
+import HistorialReservasRecibidas from './features/historialReservasRecibidas/HistorialReservasRecibidas';
 
 
 function App() {
@@ -40,7 +41,8 @@ function App() {
           <Route index element={<HomePageAnfitrion/>} />
           <Route path="notificaciones" element={<NotificacionsPage/>}/>
           {''}
-          <Route path="reserva-historial" element={<HistorialReservasPage/>}/>
+          <Route path="reserva-historial" element={<HistorialReservasPage />}></Route>
+          <Route path="reserva-recibidas-historial" element={<HistorialReservasRecibidas/>}/>
           <Route path="perfil" element={<PerfilUsuarioPage/>} />
           <Route path="alojamiento/:id" element={<AlojamientoPage />} />
           <Route path="alojamientosResults" element={<AlojamientoResult />} />

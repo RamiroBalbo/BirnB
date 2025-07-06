@@ -16,7 +16,7 @@ const HistorialReservasPage = () => {
     setPage(value);
   };
 
-  const fetchHistorialReservas = async () => {
+  const fetchHistorialUserReservas = async () => {
     try {
       const query = {
         page: page, //pageNumber
@@ -33,7 +33,7 @@ const HistorialReservasPage = () => {
   
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
-    fetchHistorialReservas();
+    fetchHistorialUserReservas();
   }, [page,usuario]);
 
 

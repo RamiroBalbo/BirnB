@@ -59,7 +59,7 @@ const notificacionService = new NotificacionService(notificacionRepositorio, usu
 const notificacionController = new NotificacionController(notificacionService);
 
 const reservaMongoRepository = new ReservaMongoRepository();
-const reservaService = new ReservaService(reservaMongoRepository,alojamientoService,usuarioService,notificacionService ,cambioDeEstadoMongoRepository );
+const reservaService = new ReservaService(reservaMongoRepository, alojamientoService, alojamientoRepository, usuarioService, notificacionService ,cambioDeEstadoMongoRepository );
 const reservaController = new ReservaController(reservaService);
 
 

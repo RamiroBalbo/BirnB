@@ -4,7 +4,7 @@ import logo from "../../assets/logo-Photoroom.jpg"
 export const Header = () => (
     <header className="nav-container">
         <nav>
-            <Link to="/login" className ='header_logo'>
+            <Link to="/app" className ='header_logo'>
                 <img
                     className="logo"
                     src={logo}
