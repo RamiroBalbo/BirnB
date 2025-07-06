@@ -52,6 +52,9 @@ nav {
   height: 55px;
   width: 55px;
 }
+.logo{
+  background-color: #ececec;
+}
 
 
 .boton-usuario {

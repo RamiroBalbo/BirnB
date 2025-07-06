@@ -4,11 +4,12 @@ import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
 import { cambioEstado, normalizarFechaLocal } from '../../services/reservaServicie';
 import { Link } from 'react-router-dom';
 import { getAlojamientoById } from '../../services/alojamientoService';
-import { useAuth } from '../Context/usuarioContext';
+
 
 const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
-  const { usuario } = useAuth();
+  
+ 
 
   useEffect(() => {
     const fetchAlojamiento = async () => {

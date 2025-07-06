@@ -2,7 +2,7 @@ import './Header.css'
 import { UserMenu } from './UserMenu';
 import { Link } from 'react-router-dom';
 
-
+import logo from "../../assets/logo-Photoroom.jpg"
 export const Header = () => {
 
   return (
@@ -12,7 +12,7 @@ export const Header = () => {
           <Link to="/app" className='header_logo'>
             <img
               className="logo"
-              src="logo-provisorio.png"
+              src={logo}
               alt="Logo de Birbnb"
             />
             <span className="logo-text">Birbnb</span>
