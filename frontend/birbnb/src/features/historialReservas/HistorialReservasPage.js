@@ -12,9 +12,9 @@ const HistorialReservasPage = () => {
   const limit = 5; // Fijamos el límite acá
   const { usuario } = useAuth();
 
-  useEffect(() => {
-    fetchHistorialReservas();
-  }, [page,usuario]);
+  const handlePageChange = (event, value) => {
+    setPage(value);
+  };
 
   const fetchHistorialReservas = async () => {
     try {
@@ -31,9 +31,10 @@ const HistorialReservasPage = () => {
     }
   };
 
-  const handlePageChange = (event, value) => {
-    setPage(value);
-  };
+  useEffect(() => {
+    fetchHistorialReservas();
+  }, [page,usuario]);
+
 
   return (
     <div className="conteiner">

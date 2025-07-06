@@ -1,5 +1,5 @@
 const getUrlBackend = () => (
-    process.env.BACKEND || 'localhost:3000'
+    process.env.BACKEND || 'http://localhost:3000'
 )
 
 export default getUrlBackend
