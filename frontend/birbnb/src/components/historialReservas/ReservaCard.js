@@ -8,7 +8,13 @@ import { getAlojamientoById } from '../../services/alojamientoService';
 
 const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
-  
+
+  const fechaInicio = normalizarFechaLocal(reserva.rangoFechas?.fechaInicio);
+  const fechaFin = normalizarFechaLocal(reserva.rangoFechas?.fechaFin);
+
+  const diffMs = fechaFin - fechaInicio; // diferencia en milisegundos
+  const cantidadNoches = Math.ceil(diffMs / (1000 * 60 * 60 * 24)); // en días
+  const precioTotal = reserva.precioNoche * cantidadNoches;
  
 
   useEffect(() => {
@@ -57,7 +63,16 @@ const ReservaCard = ({ reserva }) => {
             <strong>Estado:</strong> {reserva.estado}
           </li>
           <li>
-            <strong>Precio por noche:</strong> ${reserva.precioNoche}
+            <strong>Precio por noche: </strong>
+            ${reserva.precioNoche}
+          </li>
+          <li>
+            <strong>Cantidad de noches: </strong>
+            {cantidadNoches}
+          </li>
+          <li>
+            <strong>Total a pagar: </strong>
+            ${precioTotal}
           </li>
         </ul>
 
