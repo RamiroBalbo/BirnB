@@ -9,7 +9,7 @@ import { useAuth } from '../Context/usuarioContext';
 const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
   const { usuario } = useAuth();
-
+ const esAnfitrion = usuario?.tipo === "ANFITRION";
   useEffect(() => {
     const fetchAlojamiento = async () => {
       const data = await getAlojamientoById(reserva.alojamientoId);
@@ -60,18 +60,45 @@ const ReservaCard = ({ reserva }) => {
           </li>
         </ul>
         <div className="reserva-footer">
-          <ReservaEstadoAccion
-            id={reserva.reservaId}
-            estadoDestino={'CANCELADA'}
-            onSubmit={cambioEstado}
-            textoBoton={'Cancelar'}
-            requiereMotivo={true}
-            textoSuccess={'Error al cancelar la reserva'}
-            botonClassName={'reserva-boton'}
-            estadoActual={reserva.estado}
-            fechaFin={reserva.rangoFechas?.fechaFin}
-          ></ReservaEstadoAccion>
-        </div>
+  {esAnfitrion ? (
+    <>
+      <ReservaEstadoAccion
+        id={reserva.reservaId}
+        estadoDestino={'CONFIRMADA'}
+        onSubmit={cambioEstado}
+        textoBoton={'Confirmar'}
+        requiereMotivo={false}
+        textoSuccess={'Reserva confirmada'}
+        botonClassName={'reserva-boton'}
+        estadoActual={reserva.estado}
+        fechaFin={reserva.rangoFechas?.fechaFin}
+      />
+      <ReservaEstadoAccion
+        id={reserva.reservaId}
+        estadoDestino={'RECHAZADA'}
+        onSubmit={cambioEstado}
+        textoBoton={'Rechazar'}
+        requiereMotivo={true}
+        textoSuccess={'Reserva rechazada'}
+        botonClassName={'reserva-boton'}
+        estadoActual={reserva.estado}
+        fechaFin={reserva.rangoFechas?.fechaFin}
+      />
+    </>
+  ) : (
+    <ReservaEstadoAccion
+      id={reserva.reservaId}
+      estadoDestino={'CANCELADA'}
+      onSubmit={cambioEstado}
+      textoBoton={'Cancelar'}
+      requiereMotivo={true}
+      textoSuccess={'Reserva cancelada'}
+      botonClassName={'reserva-boton'}
+      estadoActual={reserva.estado}
+      fechaFin={reserva.rangoFechas?.fechaFin}
+    />
+  )}
+</div>
       </div>
     </div>
   );

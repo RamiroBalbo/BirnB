@@ -11,11 +11,14 @@ export class UsuarioMongoRepository {
         return nuevo.toObject();
     }
 
-    async update(usuario) {
-        const nuevo = new this.model(usuario)
-        await nuevo.save()
-        return nuevo.toObject()
-    }
+async updatePorEmail(email, camposActualizados) {
+  const actualizado = await this.model.findOneAndUpdate(
+    { email },
+    camposActualizados,
+    { new: true }
+  );
+  return actualizado?.toObject();
+}
 
     async findAll(page = 1, limit = 10) {
         const skip = (page - 1) * limit;

@@ -33,7 +33,7 @@ const FormularioLogin = () => {
         localStorage.setItem('usuario', JSON.stringify(usuario));
         login(usuario);
 
-        console.log(usuario)
+        
 
         if (tipo == "anfitrion") {
           navigate('/app/anfitrion'); 
