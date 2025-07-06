@@ -4,11 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/usuarioContext.js';
 import ReservaExitoSpinner from '../Spiner/ReservaExitosa_Spiner.js';
 
-const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
+const FormularioReserva = ({ formData, alojamiento, precioTotal }) => {
   const navigate = useNavigate();
   const { usuario } = useAuth();
   const [mensaje, setMensaje] = useState('');
-  const [error , setError] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [mostrarFeedback, setMostrarFeedback] = useState(false); // un solo estado para manejar todo
 
@@ -32,13 +32,14 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
       },
       precioPorNoche: formData.precioPorNoche,
     };
+  
 
     try {
       setLoading(true);
       setMostrarFeedback(true);
       await saveReserva(reservaData);
       setMensaje(`Reserva creada con éxito! 
-        fechas : ${alojamiento?.fechaInicio} a ${alojamiento?.fechaFin}
+        fechas : ${formData.fechaEntrada} a ${formData.fechaSalida}
         nombre : ${alojamiento?.nombre} 
         precioTotal : ${precioTotal}`);
     } catch (error) {
@@ -48,6 +49,7 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
       setLoading(false);
     }
   };
+  
 
   const cerrarFeedback = () => {
     setMostrarFeedback(false);
@@ -64,7 +66,11 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
         />
       )}
       <div style={{ display: mostrarFeedback ? 'none' : 'block' }}>
-        <button className="botonReservar" onClick={handleReservar} disabled={loading}>
+        <button
+          className="botonReservar"
+          onClick={handleReservar}
+          disabled={loading}
+        >
           {loading ? 'Reservando...' : 'Reservar'}
         </button>
         {!loading && error && <p className="mensajeReserva">{error}</p>}
