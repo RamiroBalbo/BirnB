@@ -23,7 +23,13 @@ export let factoryNotificacion = {
 ¡Preparate para recibir a tu huesped!  
         `.trim();        
 
-        return new Notificacion({mensaje, quienRealizoLaReserva})
+       return {
+        mensaje,
+        usuario: anfitrion._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
         
     },
 
@@ -46,7 +52,13 @@ export let factoryNotificacion = {
 ¡Disfrutá tu estadía!
         `.trim()
 
-        return new Notificacion({mensaje, quienRealizoLaReserva})
+          return {
+        mensaje,
+        usuario: quienRealizoLaReserva._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     cancelarReserva(reserva, motivo = '') {
@@ -66,7 +78,13 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion({mensaje, quienRealizoLaReserva})
+        return {
+        mensaje,
+        usuario: anfitrion._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     rechazarReserva(reserva, motivo = '') {
@@ -86,7 +104,13 @@ export let factoryNotificacion = {
             mensaje += `\n📝 *Motivo:* ${motivo}`
         }
 
-        return new Notificacion({mensaje, anfitrion })
+             return {
+        mensaje,
+        usuario: quienRealizoLaReserva._id,
+        fechaAlta: new Date(),
+        leida: false,
+        fechaLeida: null,
+    };
     },
 
     recordarCheckInYCheckOut(reserva) { 
