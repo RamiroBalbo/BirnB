@@ -44,7 +44,7 @@ const ReservaEstadoAccion = ({
     setAccionConfirmada(true);
     setMostrarFeedback(true);
   } catch (error) {
-    setMensaje(`Error: ${error.message}`);
+    setMensaje(` ${error.message} ya fue ${estadoDestino} `);
     setMostrarFeedback(true);
   } finally {
     setLoading(false);

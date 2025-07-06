@@ -4,10 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/usuarioContext.js';
 import ReservaExitoSpinner from '../Spiner/ReservaExitosa_Spiner.js';
 
-const FormularioReserva = ({ formData, alojamientoId }) => {
+const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
   const navigate = useNavigate();
   const { usuario } = useAuth();
   const [mensaje, setMensaje] = useState('');
+  const [error , setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [mostrarFeedback, setMostrarFeedback] = useState(false); // un solo estado para manejar todo
 
@@ -22,7 +23,7 @@ const FormularioReserva = ({ formData, alojamientoId }) => {
         idhuespedReservador: usuario.email,
       },
       alojamiento: {
-        idalojamiento: alojamientoId,
+        idalojamiento: alojamiento?.id,
       },
       cantHuespedes: formData.huespedes,
       rangoFechas: {
@@ -36,10 +37,13 @@ const FormularioReserva = ({ formData, alojamientoId }) => {
       setLoading(true);
       setMostrarFeedback(true);
       await saveReserva(reservaData);
-      setMensaje('Reserva creada con éxito');
+      setMensaje(`Reserva creada con éxito! 
+        fechas : ${alojamiento?.fechaInicio} a ${alojamiento?.fechaFin}
+        nombre : ${alojamiento?.nombre} 
+        precioTotal : ${precioTotal}`);
     } catch (error) {
       console.error('Error al reservar:', error);
-      setMensaje(`❌ Error: ${error.message}`);
+      setError(` ${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -63,7 +67,7 @@ const FormularioReserva = ({ formData, alojamientoId }) => {
         <button className="botonReservar" onClick={handleReservar} disabled={loading}>
           {loading ? 'Reservando...' : 'Reservar'}
         </button>
-        {!loading && mensaje && <p className="mensajeReserva">{mensaje}</p>}
+        {!loading && error && <p className="mensajeReserva">{error}</p>}
       </div>
     </>
   );

@@ -5,8 +5,7 @@ import DateRangeComp from '../contenedorReserva/calendarioReserva';
 import { useDisponibilidadReserva } from '../contenedorReserva/disponibilidad';
 import '../alojamiento/ReservarSection.css';
 
-const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHuespMax }) => {
-
+const ConsultarDisponibilidadReserva = ({ alojamiento}) => {
   const {
     datos,
     fechasOcupadas,
@@ -18,7 +17,7 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
     handleDateChange,
     handleInputChange,
     handleConsulta,
-  } = useDisponibilidadReserva(idalojamiento, cantHuespMax);
+  } = useDisponibilidadReserva(alojamiento?.id, alojamiento?.cantHuespedesMax);
 
   return (
     <section className="reservar">
@@ -27,7 +26,7 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
         {noches > 0 && (
           <p>
             Precio total ({noches} {noches === 1 ? 'noche' : 'noches'}):{' '}
-            <strong>${noches * precioPorNoche}</strong>
+            <strong>${noches * alojamiento?.precioPorNoche}</strong>
           </p>
         )}
       </h3>
@@ -47,7 +46,7 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
         name="cantHuespedes"
         value={datos.cantHuespedes}
         min="1"
-        max={cantHuespMax}
+        max={alojamiento?.cantHuespedesMax}
         onChange={handleInputChange}
         onKeyDown={(e) => e.preventDefault()}
       />
@@ -65,10 +64,11 @@ const ConsultarDisponibilidadReserva = ({ idalojamiento, precioPorNoche, cantHue
             fechaEntrada: datos.fechaInicio,
             fechaSalida: datos.fechaFin,
             huespedes: datos.cantHuespedes,
-            precioPorNoche: precioPorNoche,
+            precioPorNoche: alojamiento?.precioPorNoche,
           }}
-          alojamientoId={idalojamiento}
-      
+        
+          alojamiento={alojamiento}
+          precioTotal={noches * alojamiento?.precioPorNoche}
         />
       )}
 

@@ -11,7 +11,7 @@ export async function saveReserva(reservaData) {
 
   } catch (error) {
    console.error("Error completo:", error);
-     const mensajeError = error.response?.data?.message || 'Error de conexión al servidor';
+     const mensajeError = "Reserva ya realizada"
   throw new Error(mensajeError);
   }
 }
@@ -35,7 +35,7 @@ export async function cambioEstado(id,cambioEstadoData) {
     return response.data
   }catch(error){
      console.error("Error completo:", error);
-    const mensajeError = error.response?.data?.message || "error al cancelar la reserva"
+    const mensajeError =  "La reserva"
     throw new Error(mensajeError)
   }
   

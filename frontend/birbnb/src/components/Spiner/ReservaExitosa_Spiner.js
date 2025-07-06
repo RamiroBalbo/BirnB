@@ -40,7 +40,7 @@ const ReservaFeedback = ({ loading, mensaje, onClose, autoClose = true }) => {
           }}
         >
           <Typography variant="h5" color="success.main" gutterBottom>
-            ✅ {mensaje}
+            {mensaje}
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
             Gracias por usar nuestra plataforma.
