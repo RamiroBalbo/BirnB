@@ -51,7 +51,7 @@ const AlojamientoPage = () => {
         ) : !alojamiento ? (
           <div>
             {' '}
-            className="no-results">
+            className="no-results"
             <span role="img" aria-label="error">
               ❌
             </span>
