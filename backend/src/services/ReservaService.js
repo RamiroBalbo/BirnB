@@ -19,12 +19,14 @@ export class ReservaService {
   constructor(
     reservaRepo,
     alojamientoServicie,
+    alojamientoRepository,
     usuarioServicie,
     notificacionServicie,
     cambioDeEstadoMongoRepository
   ) {
     this.reservaRepository = reservaRepo;
     this.alojamientoServicie = alojamientoServicie;
+    this.alojamientoRepository = alojamientoRepository;
     this.usuarioServicie = usuarioServicie;
     this.notificacionServicie = notificacionServicie;
     this.cambioDeEstadoMongoRepository = cambioDeEstadoMongoRepository;
@@ -231,6 +233,49 @@ export class ReservaService {
     };
   }
 
+  async findAllByAnfitrionId(userId, { page = 1, limit = 10 }) {
+    const resultUserId = idSchema.safeParse(userId);
+    if (!resultUserId.success) {
+      const mensajeError = parseZodIssues(resultUserId.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+
+    page = Number(page);
+    limit = Number(limit);
+    const resultPage = paginacionSchema.safeParse({ page: page, limit: limit });
+    if (!resultPage.success) {
+      const mensajeError = parseZodIssues(resultPage.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+
+    let alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
+    const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas);
+    console.log(idReservas);
+    const reservasPromises = idReservas.map(idReserva => this.reservaRepository.findById(idReserva));
+    const reservas = await Promise.all(reservasPromises);
+    console.log(reservas);
+
+    if (!reservas) {
+      throw new NotFoundException(
+        'No se encontraron reservas para el usuario con ID: ' + userId + ''
+      );
+    }
+
+    const total = reservas.length;
+    const total_pages = Math.ceil(total / limit);
+
+    const reservasValidas = reservas.filter(r => r !== null);
+    const data = reservasValidas.map((r) => this.toDTO(r));
+
+    return {
+      page: page,
+      limit: limit,
+      total: total,
+      total_pages: total_pages,
+      data: data,
+    };
+  }
+
   async update(id, { rangoFechas, cantHuespedes }) {
     const resultUserId = idSchema.safeParse(id);
     if (!resultUserId.success) {
@@ -301,10 +346,11 @@ export class ReservaService {
       fechaAlta: reserva.fechaAlta,
       cantidadHuespedes: reserva.cantHuespedes,
       rangoFechas: {
-        fechaInicio: reserva.rangoFechas.fechaInicio,
-        fechaFin: reserva.rangoFechas.fechaFin,
+        fechaInicio: reserva.rangoFechas?.fechaInicio,
+        fechaFin: reserva.rangoFechas?.fechaFin,
       },
       precioNoche: reserva.precioPorNoche,
     };
   }
+
 }

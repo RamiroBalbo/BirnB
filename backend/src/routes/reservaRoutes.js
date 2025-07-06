@@ -22,6 +22,11 @@ export default function registerReservaRoutes(app, getController) {
         getController(ReservaController).findAllByUserId(req, res, next);
     })
 
+    // Consulta totdas las reservas de un anfitrion
+    app.get("/reserva/:userId/historial-anfitrion", (req, res, next) => {
+        getController(ReservaController).findAllByAnfitrionId(req, res, next);
+    })
+
     // Modificación de una reserva dentro de las reglas establecidas por el Sistema
     // (por ejemplo, cambios de fechas si el alojamiento sigue disponible).
     app.patch("/reserva/:id", (req, res, next) => {

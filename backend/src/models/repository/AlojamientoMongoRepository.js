@@ -105,8 +105,7 @@ export class AlojamientoMongoRepository {
             .skip(skip)
             .limit(limit)
             .populate('anfitrion')
-            .populate('reservas')
-    }
+  }
 
   async findByName(nombre) {
     return await this.model
