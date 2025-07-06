@@ -14,11 +14,13 @@ export const loginUsuario = async (email, password) => {
 
         return response.data;
     } catch (err) {
-        if(err.response) {
-             console.error("Error completo:", err);
+        if (err.response) {
+            console.error("Error completo:", err);
+            const errorMessage = err.response.data?.message || "Credenciales incorrectas";
+            throw new Error(errorMessage);
         } else {
             throw new Error("Error de conexión al servidor")
-        }       
+        }
     }
 }
 
@@ -28,18 +30,18 @@ export const registrarUsuario = async (email, password, nombre) => {
     try {
         const response = await axios.post(url, {
             nombre,
-            email, 
+            email,
             password
         });
 
         return response.data;
     } catch (error) {
-        if(error.response) {
-              console.error("Error completo:", error);
+        if (error.response) {
+            console.error("Error completo:", error);
             throw error.response.data
         } else {
             throw new Error("Error de conexión al servidor")
-        }       
+        }
     }
 }
 
@@ -53,11 +55,11 @@ export const convertirseEnAnfitrion = async (email) => {
 
         return response.data
     } catch (error) {
-        if(error.response) {
-           console.error("Error completo:", error);
-          throw error.response.data
+        if (error.response) {
+            console.error("Error completo:", error);
+            throw error.response.data
         } else {
-          throw new Error("Error de conexion al servidor")
+            throw new Error("Error de conexion al servidor")
         }
     }
 }
