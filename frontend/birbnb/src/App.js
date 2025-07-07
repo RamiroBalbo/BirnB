@@ -41,7 +41,6 @@ function App() {
           <Route index element={<HomePageAnfitrion/>} />
           <Route path="notificaciones" element={<NotificacionsPage/>}/>
           {''}
-          <Route path="reserva-historial" element={<HistorialReservasPage />}></Route>
           <Route path="reserva-recibidas-historial" element={<HistorialReservasRecibidas/>}/>
           <Route path="perfil" element={<PerfilUsuarioPage/>} />
           <Route path="alojamiento/:id" element={<AlojamientoPage />} />
