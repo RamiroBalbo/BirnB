@@ -93,15 +93,18 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     setError(null);
   };
 
-  const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setDatos((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    setResultado(null);
-    setError(null);
-  };
+ const handleInputChange = (event) => {
+  const { name, value } = event.target;
+  setDatos((prev) => ({
+    ...prev,
+    [name]: name === 'cantHuespedes' ? Number(value) : value,
+  }));
+  setResultado(null);
+  setError(null);
+};
+  useEffect(() => {
+  setResultado(null);
+}, [datos.fechaInicio, datos.fechaFin, datos.cantHuespedes]);
 
   const handleConsulta = async () => {
     const cant = Number(datos.cantHuespedes);
@@ -114,7 +117,7 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
       setError(`Ingrese una cantidad de huéspedes válida del 1 al ${cantHuespMax}`);
       return;
     }
-
+     setResultado(null);
     setLoading(true);
     try {
       const res = await ConsultarDisponibilidad(datos, idalojamiento);
