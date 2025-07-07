@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState , useEffect , useRef } from 'react';
 import { useAuth } from '../Context/usuarioContext';
+import SerHuespedButton from './SerHuespedButton';
 
 export const AnfitrionMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +39,7 @@ export const AnfitrionMenu = () => {
       </button>
       <div id="dropdown" className={`dropdown ${ocultar}`}>
         <ul>
-          
+          <SerHuespedButton/>
           <li>
             <Link to="/app/anfitrion/notificaciones">Notificaciones</Link>
           </li>
