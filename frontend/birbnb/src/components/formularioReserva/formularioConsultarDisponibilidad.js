@@ -17,6 +17,7 @@ const ConsultarDisponibilidadReserva = ({ alojamiento}) => {
     handleDateChange,
     handleInputChange,
     handleConsulta,
+    recargarFechas
   } = useDisponibilidadReserva(alojamiento?.id, alojamiento?.cantHuespedesMax);
 
   return (
@@ -69,6 +70,7 @@ const ConsultarDisponibilidadReserva = ({ alojamiento}) => {
         
           alojamiento={alojamiento}
           precioTotal={noches * alojamiento?.precioPorNoche}
+          recargarFechas = {recargarFechas}
         />
       )}
 

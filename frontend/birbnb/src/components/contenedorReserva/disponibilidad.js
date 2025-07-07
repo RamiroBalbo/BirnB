@@ -34,6 +34,20 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     cargarFechas();
   }, [idalojamiento]);
 
+   const cargarFechas = async () => {
+    try {
+      const rangos = await reservasOcupadas(idalojamiento);
+      const fechas = obtenerFechasOcupadas(rangos);
+      setFechasOcupadas(fechas);
+    } catch (err) {
+      console.error('Error al obtener fechas ocupadas', err);
+    }
+  };
+
+  useEffect(() => {
+    cargarFechas();
+  }, [idalojamiento]);
+
   useEffect(() => {
     setDatos({
       fechaInicio: '',
@@ -110,5 +124,6 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     handleInputChange,
     handleConsulta,
     setResultado,
+    recargarFechas: cargarFechas,
   };
 }
