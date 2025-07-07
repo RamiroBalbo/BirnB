@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef ,useCallback } from 'react';
 import {
   reservasOcupadas,
   obtenerFechasOcupadas,
@@ -34,7 +34,7 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     cargarFechas();
   }, [idalojamiento]);
 
-   const cargarFechas = async () => {
+   const cargarFechas = useCallback(async () => {
     try {
       const rangos = await reservasOcupadas(idalojamiento);
       const fechas = obtenerFechasOcupadas(rangos);
@@ -42,11 +42,11 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     } catch (err) {
       console.error('Error al obtener fechas ocupadas', err);
     }
-  };
+  }, [idalojamiento]); 
 
   useEffect(() => {
-    cargarFechas();
-  }, [idalojamiento]);
+    cargarFechas()
+  }, [cargarFechas]); 
 
   useEffect(() => {
     setDatos({
@@ -67,6 +67,22 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
       setResultado(null);
       return;
     }
+    
+   const diffMs = fin.getTime() - inicio.getTime();
+  const diffDias = diffMs / (1000 * 60 * 60 * 24);
+
+  if (diffDias < 1) {
+    setError('La estadía debe ser de al menos una noche');
+    setDatos((prev) => ({
+      ...prev,
+      fechaInicio: '',
+      fechaFin: '',
+    }));
+    setResultado(null);
+    return;
+  }
+
+  setError(null); 
 
     setDatos((prev) => ({
       ...prev,

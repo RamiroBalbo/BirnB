@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { useAuth } from '../Context/usuarioContext';
-import ReservaFeedback from '../Spiner/ReservaExitosa_Spiner';
+
 import Alert from '@mui/material/Alert';
 const ReservaEstadoAccion = ({
   id,
@@ -17,40 +17,40 @@ const ReservaEstadoAccion = ({
   const [motivo, setMotivo] = useState('');
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mensaje, setMensaje] = useState('');
-  const [accionConfirmada , setAccionConfirmada] = useState(false);
-  const {usuario} = useAuth();
+  const [accionConfirmada, setAccionConfirmada] = useState(false);
+  const { usuario } = useAuth();
   const [loading, setLoading] = useState(false);
-   const [mostrarFeedback, setMostrarFeedback] = useState(false);
+  const [mostrarFeedback, setMostrarFeedback] = useState(false);
 
-  const puedeCancelar = 
+  const puedeCancelar =
     (estadoActual === 'CONFIRMADA' || estadoActual === 'PENDIENTE') &&
     new Date(fechaFin) > new Date();
-    
-  const handleSubmit = async () => {
-  try {
-    setLoading(true);
-    const data = {
-      estado: estadoDestino,
-      usuario: {
-        idusuario: usuario.email,
-        tipo: usuario.tipo,
-      },
-    };
-    if (requiereMotivo) {
-      data.motivo = motivo;
-    }
 
-    await onSubmit(id, data);
-    setMensaje(textoSuccess);
-    setAccionConfirmada(true);
-    setMostrarFeedback(true);
-  } catch (error) {
-    setMensaje(` ${error.message} ya fue ${estadoDestino} `);
-    setMostrarFeedback(true);
-  } finally {
-    setLoading(false);
-  }
-};
+  const handleSubmit = async () => {
+    try {
+      setLoading(true);
+      const data = {
+        estado: estadoDestino,
+        usuario: {
+          idusuario: usuario.email,
+          tipo: usuario.tipo,
+        },
+      };
+      if (requiereMotivo) {
+        data.motivo = motivo;
+      }
+
+      await onSubmit(id, data);
+      setMensaje(textoSuccess);
+      setAccionConfirmada(true);
+      setMostrarFeedback(true);
+    } catch (error) {
+      setMensaje(` ${error.message} ya fue ${estadoDestino} `);
+      setMostrarFeedback(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div>
@@ -88,10 +88,11 @@ const ReservaEstadoAccion = ({
       ) : null}
 
       {/* 🟢 ALERTA VISIBLE ABAJO DEL TODO */}
-      {mensaje && (
+      {mostrarFeedback && (
         <Alert
           severity={accionConfirmada ? 'success' : 'error'}
           sx={{ mt: 2 }}
+          onClose={() => setMostrarFeedback(false)} // Opcional: permitir cerrar la alerta
         >
           {mensaje}
         </Alert>

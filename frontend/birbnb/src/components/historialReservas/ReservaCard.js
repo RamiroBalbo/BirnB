@@ -1,9 +1,9 @@
 // ReservaCard.jsx
-import React, { useEffect, useState } from 'react';
+import  { useEffect, useState } from 'react';
 import { cambioEstado, normalizarFechaLocal } from '../../services/reservaServicie';
 import { Link } from 'react-router-dom';
 import { getAlojamientoById } from '../../services/alojamientoService';
-import { useAuth } from '../Context/usuarioContext';
+
 import CambioEstadoAnfitrion from '../contenedorReserva/CambioEstadoAnfitrion';
 import "./ReservaCard.css"
 
@@ -12,7 +12,7 @@ const ReservaCard = ({ reserva }) => {
   const [alojamiento, setAlojamiento] = useState(null);
   const [estadoReserva, setEstadoReserva] = useState(reserva.estado);
 
-  const { usuario } = useAuth()
+ 
 
   const fechaInicio = normalizarFechaLocal(reserva.rangoFechas?.fechaInicio);
   const fechaFin = normalizarFechaLocal(reserva.rangoFechas?.fechaFin);
