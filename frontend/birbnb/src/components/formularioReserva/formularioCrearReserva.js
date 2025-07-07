@@ -30,7 +30,7 @@ const FormularioReserva = ({
       alojamiento: {
         idalojamiento: alojamiento?.id,
       },
-      cantHuespedes: formData.huespedes,
+      cantHuespedes: Number(formData.huespedes),
       rangoFechas: {
         fechaInicio: formData.fechaEntrada,
         fechaFin: formData.fechaSalida,
