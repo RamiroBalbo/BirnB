@@ -26,7 +26,7 @@ const ReservaCardCancelacion = ({ reserva }) => {
     };
 
     fetchAlojamiento();
-  }, [reserva.alojamientoId, estadoReserva]);
+  }, [reserva.alojamientoId]);
 
   //TODO: Mejorar el estilo
   return (
