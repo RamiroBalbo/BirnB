@@ -4,8 +4,7 @@ import ReservaEstadoAccion from '../contenedorReserva/cambioEstado';
 import { cambioEstado, normalizarFechaLocal } from '../../services/reservaServicie';
 import { Link } from 'react-router-dom';
 import { getAlojamientoById } from '../../services/alojamientoService';
-import { useAuth } from '../Context/usuarioContext';
-import CambioEstadoAnfitrion from '../contenedorReserva/CambioEstadoAnfitrion';
+import "./ReservaCard.css"
 
 
 const ReservaCardCancelacion = ({ reserva }) => {
@@ -45,7 +44,9 @@ const ReservaCardCancelacion = ({ reserva }) => {
           </li>
           <li>
             <strong>Alojamiento: </strong>
-            <Link to={`/app/alojamiento/${reserva.alojamientoId}`}>
+            <Link to={`/app/alojamiento/${reserva.alojamientoId}`}
+                  className="link-alojamiento"
+            >
               {alojamiento?.nombre}
             </Link>
           </li>
