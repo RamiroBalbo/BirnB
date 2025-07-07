@@ -5,11 +5,11 @@ describe('Test de búsqueda', () => {
     cy.contains('button', 'Iniciar sesión').should('be.visible');
     cy.contains('button', 'Iniciar sesión').click();
 
-    cy.get('#email').type('usuarioUnico@gmail.com');
-    cy.get('#email').should('have.value', 'usuarioUnico@gmail.com');
+    cy.get('#email').type('huspedUnico@Gmail.com');
+    cy.get('#email').should('have.value', 'huspedUnico@Gmail.com');
 
-    cy.get('#password').type('Contra12!');
-    cy.get('#password').should('have.value', 'Contra12!');
+    cy.get('#password').type('12345678Aa?');
+    cy.get('#password').should('have.value', '12345678Aa?');
 
     cy.wait(2000);
 
@@ -89,14 +89,14 @@ describe('Test de búsqueda', () => {
 
     cy.get('input[value="dd/mm/yyyy"]').click();
 
-    cy.get('input[placeholder="Early"]').clear().type('jul 25, 2025');
+    cy.get('input[placeholder="Early"]').clear().type('jul 15, 2025');
     cy.get('body').type('{enter}');
 
-    cy.get('input[placeholder="Continuous"]').clear().type('jul 27, 2025');
+    cy.get('input[placeholder="Continuous"]').clear().type('jul 20, 2025');
     cy.get('body').type('{enter}');
 
-    cy.get('input[placeholder="Early"]').should('have.value','jul 25, 2025');
-    cy.get('input[placeholder="Continuous"]').should('have.value','jul 27, 2025');
+    cy.get('input[placeholder="Early"]').should('have.value','jul 15, 2025');
+    cy.get('input[placeholder="Continuous"]').should('have.value','jul 20, 2025');
 
     cy.get('body').type('{esc}');
 
@@ -120,9 +120,50 @@ describe('Test de búsqueda', () => {
 
     cy.contains('button', 'Reservar').click();
 
+    cy.wait(4000);
+
+      cy.get('button[type="button"]').contains('Cerrar').click();
+    
     cy.wait(2000);
 
-    //cy.contains('p','Reserva ya realizada')
+    cy.contains('span','H').click();
+    
+    cy.wait(1000);
+
+    cy.contains('button','Cerrar sesión').click();
+
+    cy.wait(1000);
+
+    cy.contains('button', 'Iniciar sesión').should('be.visible');
+    cy.contains('button', 'Iniciar sesión').click();
+
+    cy.get('#email').type('nicolasreypc@gmail.com');
+    cy.get('#email').should('have.value', 'nicolasreypc@gmail.com');
+
+    cy.get('#password').type('Contra123!');
+    cy.get('#password').should('have.value', 'Contra123!');
+
+    cy.wait(2000);
+
+    cy.contains('button', 'Iniciar sesión').click();
+    cy.url().should('include', '/app');
+
+    cy.contains('span','N').click();
+
+    cy.wait(1000);
+
+    cy.contains('a','Reservas recibidas').click();
+
+    cy.wait(4000);
+
+    cy.contains('span','N').click();
+    cy.contains('span','N').click();
+
+    cy.wait(2000);
+
+    cy.contains('a','Notificaciones').click();
+
+    cy.wait(2000);
 
 //cambiar las fechas porque ahora ya fueron reservadas y estan bloqueadas
   });
