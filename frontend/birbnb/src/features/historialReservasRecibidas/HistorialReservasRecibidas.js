@@ -26,17 +26,16 @@ const HistorialReservasRecibidas = () => {
       const response = await findAllByAnfitrionId(usuario.id, query);
       setReservas(response.data || []);
       setTotalPages(response.total_pages || 0);
-      setError('');
-    } catch (err) {
-      console.error("Error al obtener historial de reservas:", err);
-      setError("Ocurrió un error al cargar las reservas.");
+    } catch (error) {
+      console.error("Error al obtener historial de reservas:", error);
+      setError(error.message);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!usuario) return;
+   if (!usuario?.id) return;
     fetchHistorialReservas();
   }, [page, usuario]);
 

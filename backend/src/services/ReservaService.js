@@ -181,9 +181,7 @@ export class ReservaService {
     return reserva;
   }
 
-  ////////////////////////////////////////////////////////////
 
-  //TODO enpoint   , checkIn checkOut
 
   async findById(id) {
     let reserva = await this.reservaRepository.findById(id);
@@ -254,7 +252,11 @@ export class ReservaService {
 
     // Traer todos los alojamientos del anfitrión
     const alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
-    const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas);
+    const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas || []);
+      if (idReservas.length === 0) {
+    // No hay reservas, devolver vacío
+    return { data: [], total_pages: 0 };
+  }
 
     // Buscar todas las reservas correspondientes
     const reservasPromises = idReservas.map(idReserva =>

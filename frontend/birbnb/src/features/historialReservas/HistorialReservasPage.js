@@ -39,6 +39,7 @@ const HistorialReservasPage = () => {
   };
 
   useEffect(() => {
+    if (!usuario?.id) return;
     fetchHistorialUserReservas();
   }, [page,usuario]);
 
