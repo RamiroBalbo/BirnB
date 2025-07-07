@@ -45,9 +45,6 @@ export const AnfitrionMenu = () => {
             <Link to="/app/anfitrion/reserva-historial">Mis reservas</Link>
           </li>
           <li>
-            <Link to="/app/anfitrion/mis-alojamientos">Mis alojamientos</Link>
-          </li>
-          <li>
             <Link to="/app/anfitrion/reserva-recibidas-historial">Reservas recibidas</Link>
           </li>
           <li>

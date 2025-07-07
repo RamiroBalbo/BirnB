@@ -4,6 +4,7 @@ export const formatearMensajeNotificacion = (mensaje) => {
     titulo,
     adicional,
     huesped,
+    anfitrion,
     inicioReserva,
     finReserva,
     alojamiento,
@@ -18,14 +19,17 @@ export const formatearMensajeNotificacion = (mensaje) => {
 
   const partes = [];
 
-  if (titulo) partes.push(`📢 ${titulo}`);
+  if (titulo) partes.push(`${titulo}`);
+  partes.push(`\n`)
   if (huesped) partes.push(`👤 Huésped: ${huesped}`);
+  if (anfitrion) partes.push(`👤 Anfitrión: ${anfitrion}`);
   if (alojamiento) partes.push(`🏠 Alojamiento: ${typeof alojamiento === 'object' ? alojamiento.nombre : alojamiento}`);
   if (inicioReserva && finReserva) partes.push(`📅 Fechas: Del ${formatoFecha(inicioReserva)} al ${formatoFecha(finReserva)}`);
   if (duracion) partes.push(`⏳ Duración: ${duracion} días`);
   if (horarioCheckIn) partes.push(`🕓 Check-In: ${horarioCheckIn}`);
   if (horarioCheckOut) partes.push(`⏰ Check-Out: ${horarioCheckOut}`);
   if (motivo) partes.push(`📝 Motivo: ${motivo}`);
+  partes.push(`\n`)
   if (adicional) partes.push(`${adicional}`);
 
   return partes.join('\n');

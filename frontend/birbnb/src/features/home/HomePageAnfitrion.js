@@ -20,8 +20,7 @@ export const HomePageAnfitrion = () => {
     return (
         <main>
             {usuario && <NavAnfitrion nombre={usuario.nombre} />}
-            <BotonHomeAnfitrion />
-
+            <BotonHomeAnfitrion/>
             {loading ? (
                 <Card className="skeleton-card" sx={{ maxWidth: 1024, margin: 'auto', mt: 2 }}>
                     <CardContent>

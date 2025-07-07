@@ -23,6 +23,9 @@ const FormularioReserva = ({
       return;
     }
 
+    const formatoFecha = (fecha) =>
+      new Date(fecha).toLocaleDateString('es-AR');
+
     const reservaData = {
       huespedReservador: {
         idhuespedReservador: usuario.email,
@@ -45,7 +48,7 @@ const FormularioReserva = ({
       setMensaje({
         titulo: '¡Reserva creada con éxito!',
         detalles: [
-          `📅 Fechas: ${formData.fechaEntrada} a ${formData.fechaSalida}`,
+          `📅 Fechas: ${formatoFecha(formData.fechaEntrada)} a ${formatoFecha(formData.fechaSalida)}`,
           `🏡 Alojamiento: ${alojamiento?.nombre}`,
           `💵 Precio total: $${precioTotal}`,
         ],
