@@ -1,6 +1,6 @@
 describe('Test de búsqueda', () => {
   it('Debe escribir "BARILOCHE" en el campo DESTINO', () => {
-    cy.visit('http://localhost:3000/app');
+    cy.visit('http://localhost:3001/app'); //deberiamos poner el url de netlify
     
     cy.get('#DESTINO').type('Bariloche,Argentina');
     cy.get('#DESTINO').should('have.value', 'Bariloche,Argentina');
