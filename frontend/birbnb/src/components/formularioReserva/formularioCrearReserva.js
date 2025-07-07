@@ -38,10 +38,14 @@ const FormularioReserva = ({ formData, alojamiento, precioTotal , recargarFechas
       setLoading(true);
       setMostrarFeedback(true);
       await saveReserva(reservaData);
-      setMensaje(`Reserva creada con éxito! 
-        fechas : ${formData.fechaEntrada} a ${formData.fechaSalida}
-        nombre : ${alojamiento?.nombre} 
-        precioTotal : ${precioTotal}`);
+      setMensaje({
+  titulo: '¡Reserva creada con éxito!',
+  detalles: [
+    `📅 Fechas: ${formData.fechaEntrada} a ${formData.fechaSalida}`,
+    `🏡 Alojamiento: ${alojamiento?.nombre}`,
+    `💵 Precio total: $${precioTotal}`,
+  ],
+});
 
         setReservaExitosa(true);
     } catch (error) {
@@ -68,6 +72,7 @@ const FormularioReserva = ({ formData, alojamiento, precioTotal , recargarFechas
       loading={loading}
       mensaje={mensaje}
       onClose={cerrarFeedback}
+      autoClose={false}
     />
   )}
 
