@@ -66,10 +66,10 @@ const HistorialReservasRecibidas = () => {
             {error}
           </Alert>
         ) : (
-          <Alert severity="info" sx={{ mt: 2 }}>
-            <AlertTitle>No hay reservas</AlertTitle>
-            Aún no recibiste reservas.
-          </Alert>
+          <div className="no-results">
+            <span role="img" aria-label="error">❌</span>
+            <p>No hay reservas registradas</p>
+          </div>
         )}
       </div>
 

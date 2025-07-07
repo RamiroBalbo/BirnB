@@ -4,7 +4,7 @@ import { findAllByUserId } from '../../services/reservaServicie';
 import { useAuth } from '../../components/Context/usuarioContext';
 import Pagination from '@mui/material/Pagination';
 import ReservaCardCancelacion from '../../components/historialReservas/ReservaCardCancelacion';
-import { Skeleton } from '@mui/material';
+import { Alert, AlertTitle, Skeleton } from '@mui/material';
 
 const HistorialReservasPage = () => {
   const [reservas, setReservas] = useState([]);
@@ -73,13 +73,18 @@ const HistorialReservasPage = () => {
               color="primary"
             />
           </>
-        ) : error ? (
-          <div className="no-results">
-            <span role="img" aria-label="error">❌</span>
-            <h3>{error}</h3>
-            <p>No hay reservas registradas</p>
-          </div>
-        ) : null}
+        )
+          : error ? (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              <AlertTitle>Error</AlertTitle>
+              {error}
+            </Alert>
+          ) : (
+            <div className="no-results">
+              <span role="img" aria-label="error">❌</span>
+              <p>No hay reservas registradas</p>
+            </div>
+          )}
       </div>
     </div>
   );
