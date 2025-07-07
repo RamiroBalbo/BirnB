@@ -25,6 +25,8 @@ describe('Test de búsqueda', () => {
       .type(fechaSalida)
       .should('have.value', fechaSalida);
 
+    cy.wait(2500);
+
     cy.contains('button', 'Buscar').click(); // Busca un botón con el texto exacto
 
     cy.url().should('include', '/app/alojamientosResults?cantidad=2&caracteristicas=WIFI%2CMASCOTAS_PERMITIDAS&ciudad=Bariloche&pais=Argentina&rangoFechas=2025-07-15%2C2025-07-20');
@@ -53,6 +55,8 @@ describe('Test de búsqueda', () => {
     cy.contains('p', 'Precio por noche: $').should('have.text', 'Precio por noche: $45000');
   });
 
+  cy.wait(2000);
+  
    cy.contains('.alojamiento-card h4', 'Cabaña del Bosque')
       .parents('.alojamiento-card-link') // Sube al <a> que contiene toda la card (clickeable)
       .click(); // Click en el enlace de la card
