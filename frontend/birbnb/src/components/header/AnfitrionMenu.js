@@ -38,7 +38,6 @@ export const AnfitrionMenu = () => {
       </button>
       <div id="dropdown" className={`dropdown ${ocultar}`}>
         <ul>
-          
           <li>
             <Link to="/app/anfitrion/notificaciones">Notificaciones</Link>
           </li>
@@ -46,10 +45,7 @@ export const AnfitrionMenu = () => {
             <Link to="/app/anfitrion/reserva-historial">Mis reservas</Link>
           </li>
           <li>
-            <Link to="/app/anfitrion/alojamientos">Mis alojamientos</Link>
-          </li>
-          <li>
-            <Link to="/app/anfitrion/reserva-recibida-historial">Reservas recibidas</Link>
+            <Link to="/app/anfitrion/reserva-recibidas-historial">Reservas recibidas</Link>
           </li>
           <li>
             <Link to="/app/anfitrion/perfil">Perfil</Link>

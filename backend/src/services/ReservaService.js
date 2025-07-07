@@ -19,12 +19,14 @@ export class ReservaService {
   constructor(
     reservaRepo,
     alojamientoServicie,
+    alojamientoRepository,
     usuarioServicie,
     notificacionServicie,
     cambioDeEstadoMongoRepository
   ) {
     this.reservaRepository = reservaRepo;
     this.alojamientoServicie = alojamientoServicie;
+    this.alojamientoRepository = alojamientoRepository;
     this.usuarioServicie = usuarioServicie;
     this.notificacionServicie = notificacionServicie;
     this.cambioDeEstadoMongoRepository = cambioDeEstadoMongoRepository;
@@ -153,7 +155,7 @@ export class ReservaService {
 
     const reservaActualizada = await handler.ejecutarCambio(idReserva, cambioEstado);
 
-     if (reservaActualizada?.eliminado) {
+     if (reservaActualizada?.removida) {
     return reservaActualizada;
   }
 
@@ -179,9 +181,7 @@ export class ReservaService {
     return reserva;
   }
 
-  ////////////////////////////////////////////////////////////
 
-  //TODO enpoint   , checkIn checkOut
 
   async findById(id) {
     let reserva = await this.reservaRepository.findById(id);
@@ -230,6 +230,68 @@ export class ReservaService {
       data: data,
     };
   }
+
+  async findAllByAnfitrionId(userId, { page = 1, limit = 10 }) {
+    // Validación del ID del usuario
+    const resultUserId = idSchema.safeParse(userId);
+    if (!resultUserId.success) {
+      const mensajeError = parseZodIssues(resultUserId.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+
+    // Conversión a número
+    page = Number(page);
+    limit = Number(limit);
+
+    // Validación de parámetros de paginación
+    const resultPage = paginacionSchema.safeParse({ page, limit });
+    if (!resultPage.success) {
+      const mensajeError = parseZodIssues(resultPage.error.issues);
+      throw new ValidationException(`Error en la validacion: ${mensajeError}`);
+    }
+
+    // Traer todos los alojamientos del anfitrión
+    const alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
+    const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas || []);
+      if (idReservas.length === 0) {
+    // No hay reservas, devolver vacío
+    return { data: [], total_pages: 0 };
+  }
+
+    // Buscar todas las reservas correspondientes
+    const reservasPromises = idReservas.map(idReserva =>
+      this.reservaRepository.findById(idReserva)
+    );
+    const reservas = await Promise.all(reservasPromises);
+
+    if (!reservas || reservas.length === 0) {
+      throw new NotFoundException(
+        `No se encontraron reservas para el usuario con ID: ${userId}`
+      );
+    }
+
+    // Filtrar las reservas no nulas
+    const reservasValidas = reservas.filter(r => r !== null);
+
+    // Cálculo de paginación
+    const total = reservasValidas.length;
+    const total_pages = Math.ceil(total / limit);
+    const offset = (page - 1) * limit;
+    const paginatedReservas = reservasValidas.slice(offset, offset + limit);
+
+    // Convertir a DTO
+    const data = paginatedReservas.map((r) => this.toDTO(r));
+
+    // Retornar resultado paginado
+    return {
+      page,
+      limit,
+      total,
+      total_pages,
+      data,
+    };
+  }
+
 
   async update(id, { rangoFechas, cantHuespedes }) {
     const resultUserId = idSchema.safeParse(id);
@@ -301,10 +363,11 @@ export class ReservaService {
       fechaAlta: reserva.fechaAlta,
       cantidadHuespedes: reserva.cantHuespedes,
       rangoFechas: {
-        fechaInicio: reserva.rangoFechas.fechaInicio,
-        fechaFin: reserva.rangoFechas.fechaFin,
+        fechaInicio: reserva.rangoFechas?.fechaInicio,
+        fechaFin: reserva.rangoFechas?.fechaFin,
       },
       precioNoche: reserva.precioPorNoche,
     };
   }
+
 }

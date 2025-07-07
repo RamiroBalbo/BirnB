@@ -5,6 +5,13 @@ export class AlojamientoMongoRepository {
   constructor() {
     this.model = AlojamientoModel;
   }
+  async removerReserva(alojamientoId, reservaId) {
+  await this.model.findByIdAndUpdate(
+    alojamientoId,
+    { $pull: { reservas: reservaId } },
+    { new: true }
+  );
+}
    async saveReserva(alojamientoId, reservaId) {
     const alojamientoActualizado = await this.model.findByIdAndUpdate(
       alojamientoId,
@@ -96,6 +103,15 @@ export class AlojamientoMongoRepository {
       totalPages,
       items,
     };
+  }
+
+  async findAllByAnfitrionId(anfitrionId, { page, limit }) {
+        const skip = (page - 1) * limit;
+        return await this.model
+            .find({ anfitrion : anfitrionId })
+            .skip(skip)
+            .limit(limit)
+            .populate('anfitrion')
   }
 
   async findByName(nombre) {

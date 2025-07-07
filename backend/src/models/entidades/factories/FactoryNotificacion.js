@@ -1,136 +1,145 @@
-
 import { Notificacion } from "../Notificacion.js"
 import { Usuario } from "../Usuario.js"
+import { formatearMensajeNotificacion } from "../../../utils/formatearMensajeNotificacion.js"
+import { diferenciaDias } from "../../../utils/diferenciaDias.js"
 
 export let factoryNotificacion = {
+
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
-        const quienRealizoLaReserva   = reserva.huespedReservador.nombre
+        const huesped   = reserva.huespedReservador.nombre
         const inicioReserva           = reserva.rangoFechas.fechaInicio
         const finReserva              = reserva.rangoFechas.fechaFin
         const alojamiento             = reserva.alojamiento
-        const duracion                = finReserva - inicioReserva
+        const duracion                = diferenciaDias(inicioReserva, finReserva)
         const anfitrion               = alojamiento.anfitrion
 
+        const datosMensaje = {
+            titulo: "📌 Nueva solicitud de reserva",
+            huesped: `${huesped}`,
+            alojamiento: `${alojamiento.nombre}`,
+            inicioReserva: `${inicioReserva}`,
+            finReserva: `${finReserva}`,
+            duracion: `${duracion}`,
+            adicional: "¡Preparate para recibir a tu huesped!"
+        }
 
-        const mensaje = `
-📌 *Nueva Solicitud de Reserva*  
+       const mensaje = formatearMensajeNotificacion(datosMensaje);        
 
-👤 *Huesped:* ${quienRealizoLaReserva}  
-🏠 *Alojamiento:* ${alojamiento.nombre}  
-📅 *Fechas:* Del ${inicioReserva} al ${finReserva}
-⏳ *Duración:* ${duracion} días
-
-¡Preparate para recibir a tu huesped!  
-        `.trim();        
-
-       return {
-        mensaje,
-        usuario: anfitrion._id,
-        fechaAlta: new Date(),
-        leida: false,
-        fechaLeida: null,
-    };
+        return {
+            mensaje,
+            usuario: anfitrion._id,
+            fechaAlta: new Date(),
+            leida: false,
+            fechaLeida: null,
+        };
         
     },
 
     confirmarReserva(reserva) {
-        const quienRealizoLaReserva = reserva.huespedReservador
+        const huesped = reserva.huespedReservador
         const alojamiento = reserva.alojamiento
         const fechaInicio = reserva.rangoFechas.fechaInicio
         const fechaFin = reserva.rangoFechas.fechaFin
         const horarioCheckIn = alojamiento.horarioCheckIn
         const horarioCheckOut = alojamiento.horarioCheckOut
 
-        const mensaje = `
-✅ *Tu reserva fue confirmada*  
+        const datosMensaje = {
+            titulo: "✅ Tu reserva fue confirmada",
+            alojamiento: `${alojamiento.nombre}`,
+            inicioReserva: `${fechaInicio}`,
+            fechaFin: `${fechaFin}`,
+            horarioCheckIn: `${horarioCheckIn}`,
+            horarioCheckOut: `${horarioCheckOut}`,
+            adicional: "¡Disfrutá tu estadía!"
+        }
 
-🏠 *Alojamiento:* ${alojamiento.nombre}
-📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
-    *Check-In:* A las ${horarioCheckIn}
-    *Check-Out:* A las ${horarioCheckOut}
+        const mensaje = formatearMensajeNotificacion(datosMensaje);
 
-¡Disfrutá tu estadía!
-        `.trim()
-
-          return {
-        mensaje,
-        usuario: quienRealizoLaReserva._id,
-        fechaAlta: new Date(),
-        leida: false,
-        fechaLeida: null,
-    };
+        return {
+            mensaje,
+            usuario: huesped._id,
+            fechaAlta: new Date(),
+            leida: false,
+            fechaLeida: null,
+        };
     },
 
     cancelarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
-        const quienRealizoLaReserva = reserva.huespedReservador
+        const huesped = reserva.huespedReservador
         const fechaInicio = reserva.rangoFechas.fechaInicio
         const fechaFin = reserva.rangoFechas.fechaFin
 
-        let mensaje = `
-❌ *Reserva cancelada por el huésped*  
-
-👤 *Huésped:* ${quienRealizoLaReserva.nombre}
-📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
-        `.trim()
-
-        if (motivo) {
-            mensaje += `\n📝 *Motivo:* ${motivo}`
+        const datosMensaje = {
+            titulo: "❌ Reserva cancelada por el huésped",
+            huesped: `${huesped.nombre}`,
+            inicioReserva: `${fechaInicio}`,
+            fechaFin: `${fechaFin}`,
+            motivo: `${motivo}`
         }
 
+        const mensaje = formatearMensajeNotificacion(datosMensaje)
+
         return {
-        mensaje,
-        usuario: anfitrion._id,
-        fechaAlta: new Date(),
-        leida: false,
-        fechaLeida: null,
-    };
+            mensaje,
+            usuario: anfitrion._id,
+            fechaAlta: new Date(),
+            leida: false,
+            fechaLeida: null,
+        };
     },
 
     rechazarReserva(reserva, motivo = '') {
         const anfitrion = reserva.alojamiento.anfitrion
-        const quienRealizoLaReserva = reserva.huespedReservador
+        const huesped = reserva.huespedReservador
         const fechaInicio = reserva.rangoFechas.fechaInicio
         const fechaFin = reserva.rangoFechas.fechaFin
 
-        let mensaje = `
-❌ *Reserva rechazada por el anfitrion*
-
-👤 *Anfitrion:* ${anfitrion.nombre}
-📅 *Fechas:* Del ${fechaInicio} al ${fechaFin}
-        `.trim()
-
-        if (motivo) {
-            mensaje += `\n📝 *Motivo:* ${motivo}`
+        const datosMensaje = {
+            titulo: "❌ Reserva rechazada por el anfitrión",
+            anfitrion: `${anfitrion.nombre}`,
+            inicioReserva: `${fechaInicio}`,
+            fechaFin: `${fechaFin}`,
+            motivo: `${motivo}`
         }
 
-             return {
-        mensaje,
-        usuario: quienRealizoLaReserva._id,
-        fechaAlta: new Date(),
-        leida: false,
-        fechaLeida: null,
-    };
+        const mensaje = formatearMensajeNotificacion(datosMensaje)
+
+        return {
+            mensaje,
+            usuario: huesped._id,
+            fechaAlta: new Date(),
+            leida: false,
+            fechaLeida: null,
+        };
     },
 
     recordarCheckInYCheckOut(reserva) { 
-        const quienRealizoLaReserva   = reserva.huespedReservador
+        const huesped   = reserva.huespedReservador
         const inicioReserva = reserva.inicioReserva
         const finReserva = reserva.finReserva
         const alojamiento = reserva.alojamiento
         const horarioCheckIn = alojamiento.horarioCheckIn
         const horarioCheckOut = alojamiento.horarioCheckOut
 
-        const mensaje = `
-📌 *Recordatorio del Check-In y Check-Out*  
-  
-🏠 *Alojamiento:* ${alojamiento.nombre}  
-📅 *Check-In* El dia ${inicioReserva} a las ${horarioCheckIn}
-⏳ *Check-Out:* El dia ${finReserva} a las ${horarioCheckOut}
+        const datosMensaje = {
+            titulo: "📌 Recordatorio del Check-In y Check-Out",
+            alojamiento: `${alojamiento.nombre}`,
+            horarioCheckIn: `${horarioCheckIn}`,
+            horarioCheckOut: `${horarioCheckOut}`,
+            inicioReserva: `${inicioReserva}`,
+            finReserva: `${finReserva}`,
+            adicional: "¡Preparate para disfrutar!"
+        }
 
-¡Preparate para disfrutar!  
-        `.trim();        
+        const mensaje = formatearMensajeNotificacion(datosMensaje)
 
-        return new Notificacion({mensaje, quienRealizoLaReserva})
-    },
+        return {
+            mensaje,
+            usuario: huesped._id,
+            fechaAlta: new Date(),
+            leida: false,
+            fechaLeida: null,
+        };
+    }
 }

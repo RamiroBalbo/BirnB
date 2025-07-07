@@ -46,6 +46,8 @@ export class CambioEstadoPorHuesped {
 
     const reservaActualizada = await this.service.reservaRepository.saveUpdate(reserva);
     if (!reservaActualizada) throw new ConflictException('No se pudo actualizar la reserva');
+    
+    await this.service.alojamientoRepository.removerReserva(reserva.alojamiento.id, idReserva);
     return reservaActualizada;
   }
 }

@@ -4,19 +4,31 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/usuarioContext.js';
 import ReservaExitoSpinner from '../Spiner/ReservaExitosa_Spiner.js';
 
-const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
+const FormularioReserva = ({
+  formData,
+  alojamiento,
+  precioTotal,
+  recargarFechas,
+}) => {
   const navigate = useNavigate();
   const { usuario } = useAuth();
   const [mensaje, setMensaje] = useState('');
-  const [error , setError] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [mostrarFeedback, setMostrarFeedback] = useState(false); // un solo estado para manejar todo
-
+  const [reservaExitosa, setReservaExitosa] = useState(false);
   const handleReservar = async () => {
     if (!usuario || !usuario.email) {
       navigate('/login');
       return;
     }
+
+  const formatoFecha = (fecha) => {
+    const date = new Date(fecha);
+    date.setDate(date.getDate() + 1); 
+    return date.toLocaleDateString('es-AR');
+  };
+
 
     const reservaData = {
       huespedReservador: {
@@ -25,7 +37,7 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
       alojamiento: {
         idalojamiento: alojamiento?.id,
       },
-      cantHuespedes: formData.huespedes,
+      cantHuespedes: Number(formData.huespedes),
       rangoFechas: {
         fechaInicio: formData.fechaEntrada,
         fechaFin: formData.fechaSalida,
@@ -37,10 +49,16 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
       setLoading(true);
       setMostrarFeedback(true);
       await saveReserva(reservaData);
-      setMensaje(`Reserva creada con éxito! 
-        fechas : ${alojamiento?.fechaInicio} a ${alojamiento?.fechaFin}
-        nombre : ${alojamiento?.nombre} 
-        precioTotal : ${precioTotal}`);
+      setMensaje({
+        titulo: '¡Reserva creada con éxito!',
+        detalles: [
+          `📅 Fechas: ${formatoFecha(formData.fechaEntrada)} a ${formatoFecha(formData.fechaSalida)}`,
+          `🏡 Alojamiento: ${alojamiento?.nombre}`,
+          `💵 Precio total: $${precioTotal}`,
+        ],
+      });
+
+      setReservaExitosa(true);
     } catch (error) {
       console.error('Error al reservar:', error);
       setError(` ${error.message}`);
@@ -52,6 +70,7 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
   const cerrarFeedback = () => {
     setMostrarFeedback(false);
     setMensaje('');
+    if (typeof recargarFechas === 'function') recargarFechas();
   };
 
   return (
@@ -61,14 +80,29 @@ const FormularioReserva = ({ formData, alojamiento ,precioTotal }) => {
           loading={loading}
           mensaje={mensaje}
           onClose={cerrarFeedback}
+          autoClose={false}
         />
       )}
-      <div style={{ display: mostrarFeedback ? 'none' : 'block' }}>
-        <button className="botonReservar" onClick={handleReservar} disabled={loading}>
-          {loading ? 'Reservando...' : 'Reservar'}
-        </button>
-        {!loading && error && <p className="mensajeReserva">{error}</p>}
-      </div>
+
+      {!reservaExitosa && (
+        <div>
+          <button
+            className="botonReservar"
+            onClick={handleReservar}
+            disabled={loading}
+          >
+            {loading ? 'Reservando...' : 'Reservar'}
+          </button>
+          {error && (
+            <div
+              className="mensaje-error"
+              style={{ color: 'red', marginTop: '10px' }}
+            >
+              ❌ Error al realizar la reserva: {error}
+            </div>
+          )}
+        </div>
+      )}
     </>
   );
 };

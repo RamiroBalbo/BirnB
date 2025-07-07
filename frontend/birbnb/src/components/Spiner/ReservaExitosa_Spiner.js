@@ -1,5 +1,11 @@
 import React, { useEffect } from 'react';
-import { Box, Typography, Paper, CircularProgress, Button } from '@mui/material';
+import {
+  Box,
+  Typography,
+  Paper,
+  CircularProgress,
+  Button,
+} from '@mui/material';
 
 const ReservaFeedback = ({ loading, mensaje, onClose, autoClose = true }) => {
   useEffect(() => {
@@ -40,9 +46,16 @@ const ReservaFeedback = ({ loading, mensaje, onClose, autoClose = true }) => {
           }}
         >
           <Typography variant="h5" color="success.main" gutterBottom>
-            {mensaje}
+            {mensaje.titulo}
           </Typography>
-          <Typography variant="body1" sx={{ mb: 2 }}>
+
+          {mensaje.detalles?.map((linea, index) => (
+            <Typography key={index} variant="body1" sx={{ mb: 1 }}>
+              {linea}
+            </Typography>
+          ))}
+
+          <Typography variant="body2" sx={{ mt: 2 }}>
             Gracias por usar nuestra plataforma.
           </Typography>
 

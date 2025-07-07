@@ -1,6 +1,5 @@
 import { ConflictException, CreationException } from '../exceptions/ErroresComunes.js';
 
-
 import { esTransicionValida } from '../utils/transicionesCambioEstado.js';
 import { CambioEstadoReserva } from '../models/entidades/CambioEstadoReserva.js';
 import { EstadoReserva } from '../models/entidades/enums/EstadoReserva.js';
@@ -36,23 +35,23 @@ export class CambioEstadoPorAnfitrion {
     if (estado === EstadoReserva.CONFIRMADA) {
       const notificacion = factoryNotificacion.confirmarReserva(reserva);
       await this.service.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
+
+      const reservaActualizada = await this.service.reservaRepository.saveUpdate(reserva);
+      if (!reservaActualizada) throw new ConflictException('No se pudo actualizar la reserva');
+
+      return reservaActualizada;
     }
-       if (estado === EstadoReserva.RECHAZADA) {
+    if (estado === EstadoReserva.RECHAZADA) {
       const notificacion = factoryNotificacion.rechazarReserva(reserva, motivo);
       await this.service.notificacionServicie.EnviarNotificacionDeLaReserva(notificacion);
-       await this.service.reservaRepository.delete(idReserva);
-       return {
-  eliminado: true,
-  estado: EstadoReserva.RECHAZADA,
-  reservaId: idReserva,
-};
 
+      const reservaActualizada = await this.service.reservaRepository.saveUpdate(reserva);
+
+      if (!reservaActualizada) throw new ConflictException('No se pudo actualizar la reserva');
+
+      await this.service.alojamientoRepository.removerReserva(reserva.alojamiento.id, idReserva);
+
+      return reservaActualizada;
     }
-  
-    const reservaActualizada = await this.service.reservaRepository.saveUpdate(reserva);
-    if (!reservaActualizada) throw new ConflictException('No se pudo actualizar la reserva');
-    return reservaActualizada;
   }
-
-  
 }

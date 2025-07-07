@@ -55,6 +55,17 @@ cambioEstado = async (req, res, next) => {
     }
   };
 
+  findAllByAnfitrionId = async (req, res, next) => {
+    try {
+      const reservasPaginadas = await this.reservaService.findAllByAnfitrionId(req.params.userId, req.query);
+
+      return res.status(200).json(reservasPaginadas);
+
+    } catch (error) {
+      next(error);
+    }
+  };
+
   update = async (req, res, next) => {
     try {
       const actualizado = await this.reservaService.update(req.params.id, req.body);

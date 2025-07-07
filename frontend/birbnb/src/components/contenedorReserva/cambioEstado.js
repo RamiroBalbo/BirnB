@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { useAuth } from '../Context/usuarioContext';
-import ReservaFeedback from '../Spiner/ReservaExitosa_Spiner';
+
+import Alert from '@mui/material/Alert';
 const ReservaEstadoAccion = ({
   id,
   estadoDestino,
@@ -16,87 +17,88 @@ const ReservaEstadoAccion = ({
   const [motivo, setMotivo] = useState('');
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [mensaje, setMensaje] = useState('');
-  const [accionConfirmada , setAccionConfirmada] = useState(false);
-  const {usuario} = useAuth();
+  const [accionConfirmada, setAccionConfirmada] = useState(false);
+  const { usuario } = useAuth();
   const [loading, setLoading] = useState(false);
-   const [mostrarFeedback, setMostrarFeedback] = useState(false);
+  const [mostrarFeedback, setMostrarFeedback] = useState(false);
 
-  const puedeCancelar = 
+  const puedeCancelar =
     (estadoActual === 'CONFIRMADA' || estadoActual === 'PENDIENTE') &&
     new Date(fechaFin) > new Date();
-    
+
   const handleSubmit = async () => {
-  try {
-    setLoading(true);
-    const data = {
-      estado: estadoDestino,
-      usuario: {
-        idusuario: usuario.email,
-        tipo: usuario.tipo,
-      },
-    };
-    if (requiereMotivo) {
-      data.motivo = motivo;
+    try {
+      setLoading(true);
+      const data = {
+        estado: estadoDestino,
+        usuario: {
+          idusuario: usuario.email,
+          tipo: usuario.tipo,
+        },
+      };
+      if (requiereMotivo) {
+        data.motivo = motivo;
+      }
+
+      await onSubmit(id, data);
+      setMensaje(textoSuccess);
+      setAccionConfirmada(true);
+      setMostrarFeedback(true);
+    } catch (error) {
+      setMensaje(` ${error.message} ya fue ${estadoDestino} `);
+      setMostrarFeedback(true);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    await onSubmit(id, data);
-    setMensaje(textoSuccess);
-    setAccionConfirmada(true);
-    setMostrarFeedback(true);
-  } catch (error) {
-    setMensaje(` ${error.message} ya fue ${estadoDestino} `);
-    setMostrarFeedback(true);
-  } finally {
-    setLoading(false);
-  }
-};
-
-return (
-  <div>
-    {puedeCancelar && !accionConfirmada ? (
-      !mostrarFormulario ? (
-        <Button
-          className={botonClassName}
-          variant="contained"
-          onClick={() => setMostrarFormulario(true)}
-        >
-          {textoBoton}
-        </Button>
-      ) : (
-        <>
-          {requiereMotivo && (
-            <TextField
-              fullWidth
-              label="Motivo"
-              multiline
-              rows={2}
-              value={motivo}
-              onChange={(e) => setMotivo(e.target.value)}
-              sx={{ marginBottom: 2 }}
-            />
-          )}
+  return (
+    <div>
+      {puedeCancelar && !accionConfirmada ? (
+        !mostrarFormulario ? (
           <Button
             className={botonClassName}
             variant="contained"
-            onClick={handleSubmit}
+            onClick={() => setMostrarFormulario(true)}
           >
-            Confirmar
+            {textoBoton}
           </Button>
-        </>
-      )
-    ) : (
-      mensaje && <p>{mensaje}</p>
-    )}
+        ) : (
+          <>
+            {requiereMotivo && (
+              <TextField
+                fullWidth
+                label="Motivo"
+                multiline
+                rows={2}
+                value={motivo}
+                onChange={(e) => setMotivo(e.target.value)}
+                sx={{ marginBottom: 2 }}
+              />
+            )}
+            <Button
+              className={botonClassName}
+              variant="contained"
+              onClick={handleSubmit}
+            >
+              Confirmar
+            </Button>
+          </>
+        )
+      ) : null}
 
-    {mostrarFeedback && (
-      <ReservaFeedback
-        loading={loading}
-        mensaje={mensaje}
-        onClose={() => setMostrarFeedback(false)}
-      />
-    )}
-  </div>
-);
+      {/* 🟢 ALERTA VISIBLE ABAJO DEL TODO */}
+      {mostrarFeedback && (
+        <Alert
+          severity={accionConfirmada ? 'success' : 'error'}
+          sx={{ mt: 2 }}
+          onClose={() => setMostrarFeedback(false)} // Opcional: permitir cerrar la alerta
+        >
+          {mensaje}
+        </Alert>
+      )}
+    </div>
+  );
 };
 
 export default ReservaEstadoAccion;

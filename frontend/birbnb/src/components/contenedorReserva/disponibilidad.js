@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef ,useCallback } from 'react';
 import {
   reservasOcupadas,
   obtenerFechasOcupadas,
@@ -34,6 +34,20 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     cargarFechas();
   }, [idalojamiento]);
 
+   const cargarFechas = useCallback(async () => {
+    try {
+      const rangos = await reservasOcupadas(idalojamiento);
+      const fechas = obtenerFechasOcupadas(rangos);
+      setFechasOcupadas(fechas);
+    } catch (err) {
+      console.error('Error al obtener fechas ocupadas', err);
+    }
+  }, [idalojamiento]); 
+
+  useEffect(() => {
+    cargarFechas()
+  }, [cargarFechas]); 
+
   useEffect(() => {
     setDatos({
       fechaInicio: '',
@@ -53,6 +67,22 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
       setResultado(null);
       return;
     }
+    
+   const diffMs = fin.getTime() - inicio.getTime();
+  const diffDias = diffMs / (1000 * 60 * 60 * 24);
+
+  if (diffDias < 1) {
+    setError('La estadía debe ser de al menos una noche');
+    setDatos((prev) => ({
+      ...prev,
+      fechaInicio: '',
+      fechaFin: '',
+    }));
+    setResultado(null);
+    return;
+  }
+
+  setError(null); 
 
     setDatos((prev) => ({
       ...prev,
@@ -63,15 +93,18 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     setError(null);
   };
 
-  const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setDatos((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    setResultado(null);
-    setError(null);
-  };
+ const handleInputChange = (event) => {
+  const { name, value } = event.target;
+  setDatos((prev) => ({
+    ...prev,
+    [name]: name === 'cantHuespedes' ? Number(value) : value,
+  }));
+  setResultado(null);
+  setError(null);
+};
+  useEffect(() => {
+  setResultado(null);
+}, [datos.fechaInicio, datos.fechaFin, datos.cantHuespedes]);
 
   const handleConsulta = async () => {
     const cant = Number(datos.cantHuespedes);
@@ -84,7 +117,7 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
       setError(`Ingrese una cantidad de huéspedes válida del 1 al ${cantHuespMax}`);
       return;
     }
-
+     setResultado(null);
     setLoading(true);
     try {
       const res = await ConsultarDisponibilidad(datos, idalojamiento);
@@ -110,5 +143,6 @@ export function useDisponibilidadReserva(idalojamiento, cantHuespMax) {
     handleInputChange,
     handleConsulta,
     setResultado,
+    recargarFechas: cargarFechas,
   };
 }
