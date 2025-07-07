@@ -1,6 +1,6 @@
-
 import { Notificacion } from "../Notificacion.js"
 import { Usuario } from "../Usuario.js"
+import { formatearMensajeNotificacion } from "../../../utils/formatearMensajeNotificacion.js"
 
 export let factoryNotificacion = {
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
@@ -11,17 +11,18 @@ export let factoryNotificacion = {
         const duracion                = finReserva - inicioReserva
         const anfitrion               = alojamiento.anfitrion
 
+        const datosMensajes = {
+            titulo: "Nueva solicitud de reserva",
+            huesped: `${quienRealizoLaReserva}`,
+            alojamiento: `${alojamiento.nombre}`,
+            inicioReserva: `${inicioReserva}`,
+            finReserva: `${finReserva}`,
+            duracion: `${duracion}`,
+            adicional: "¡Preparate para recibir a tu huesped!"
+        }
 
-        const mensaje = `
-📌 *Nueva Solicitud de Reserva*  
 
-👤 *Huesped:* ${quienRealizoLaReserva}  
-🏠 *Alojamiento:* ${alojamiento.nombre}  
-📅 *Fechas:* Del ${inicioReserva} al ${finReserva}
-⏳ *Duración:* ${duracion} días
-
-¡Preparate para recibir a tu huesped!  
-        `.trim();        
+       const mensaje = formatearMensajeNotificacion(datosMensajes);        
 
        return {
         mensaje,
