@@ -1,16 +1,17 @@
 import useNotificaciones from '../../hooks/useNotificaciones';
-import NotificationBotonCard from '../../components/notifications/NotificationBotonCard'
-import NotificationCard from '../../components/notifications/NotificationCard'
+import NotificationBotonCard from '../../components/notifications/NotificationBotonCard';
+import NotificationCard from '../../components/notifications/NotificationCard';
 import { useAuth } from '../../components/Context/usuarioContext';
 import './NotificationsPage.css';
 import Pagination from '@mui/material/Pagination';
+import { Skeleton } from '@mui/material';
 
 const NotificationsPage = () => {
-  const {usuario} = useAuth();
+  const { usuario } = useAuth();
   const userId = usuario?.id;
 
   const {
-    notificaciones, 
+    notificaciones,
     tipo,
     setTipo,
     loading,
@@ -22,9 +23,9 @@ const NotificationsPage = () => {
   } = useNotificaciones(userId);
 
   const handlePageChange = (event, value) => {
-    setPage(value)
-  }
- 
+    setPage(value);
+  };
+
   return (
     <div className="conteiner">
       <div className="contenedor-historial-reserva">
@@ -37,27 +38,46 @@ const NotificationsPage = () => {
           </div>
         </div>
 
-        {loading && <p>Cargando notificaciones...</p>}
-        {error && <p>{error}</p>}
-        {notificaciones.length === 0 && !loading && <p>No hay notificaciones.</p>}
+        {/* Loading Skeletons */}
+        {loading &&
+          Array.from(new Array(5)).map((_, index) => (
+            <div key={index} className="reserva-card">
+              <Skeleton variant="text" width="50%" height={30} />
+              <Skeleton variant="text" width="80%" height={20} />
+              <Skeleton variant="rectangular" height={50} sx={{ mt: 1, borderRadius: 2 }} />
+            </div>
+          ))
+        }
 
-        {Array.isArray(notificaciones) && notificaciones.map((n) => (
-          <NotificationCard 
-          key={n.id} 
-          notificacion={n} 
-          onMarcarComoLeida={marcarComoLeida}
+        {/* Error message */}
+        {error && <p className="error-message">{error}</p>}
+
+        {/* No results */}
+        {!loading && !error && notificaciones.length === 0 && (
+          <p className="no-results">No hay notificaciones.</p>
+        )}
+
+        {/* Notifications */}
+        {!loading && !error && notificaciones.map((n) => (
+          <NotificationCard
+            key={n.id}
+            notificacion={n}
+            onMarcarComoLeida={marcarComoLeida}
           />
         ))}
-        <Pagination className="pagination"
+
+        {/* Pagination */}
+        <Pagination
+          className="pagination"
           count={totalPages}
           page={page}
           onChange={handlePageChange}
-          size='large'
-          color='primary'
+          size="large"
+          color="primary"
         />
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default NotificationsPage;
