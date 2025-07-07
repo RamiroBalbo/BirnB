@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { useAuth } from '../Context/usuarioContext';
 import ReservaFeedback from '../Spiner/ReservaExitosa_Spiner';
+import Alert from '@mui/material/Alert';
 const ReservaEstadoAccion = ({
   id,
   estadoDestino,
@@ -51,52 +52,52 @@ const ReservaEstadoAccion = ({
   }
 };
 
-return (
-  <div>
-    {puedeCancelar && !accionConfirmada ? (
-      !mostrarFormulario ? (
-        <Button
-          className={botonClassName}
-          variant="contained"
-          onClick={() => setMostrarFormulario(true)}
-        >
-          {textoBoton}
-        </Button>
-      ) : (
-        <>
-          {requiereMotivo && (
-            <TextField
-              fullWidth
-              label="Motivo"
-              multiline
-              rows={2}
-              value={motivo}
-              onChange={(e) => setMotivo(e.target.value)}
-              sx={{ marginBottom: 2 }}
-            />
-          )}
+  return (
+    <div>
+      {puedeCancelar && !accionConfirmada ? (
+        !mostrarFormulario ? (
           <Button
             className={botonClassName}
             variant="contained"
-            onClick={handleSubmit}
+            onClick={() => setMostrarFormulario(true)}
           >
-            Confirmar
+            {textoBoton}
           </Button>
-        </>
-      )
-    ) : (
-      mensaje && <p>{mensaje}</p>
-    )}
+        ) : (
+          <>
+            {requiereMotivo && (
+              <TextField
+                fullWidth
+                label="Motivo"
+                multiline
+                rows={2}
+                value={motivo}
+                onChange={(e) => setMotivo(e.target.value)}
+                sx={{ marginBottom: 2 }}
+              />
+            )}
+            <Button
+              className={botonClassName}
+              variant="contained"
+              onClick={handleSubmit}
+            >
+              Confirmar
+            </Button>
+          </>
+        )
+      ) : null}
 
-    {mostrarFeedback && (
-      <ReservaFeedback
-        loading={loading}
-        mensaje={mensaje}
-        onClose={() => setMostrarFeedback(false)}
-      />
-    )}
-  </div>
-);
+      {/* 🟢 ALERTA VISIBLE ABAJO DEL TODO */}
+      {mensaje && (
+        <Alert
+          severity={accionConfirmada ? 'success' : 'error'}
+          sx={{ mt: 2 }}
+        >
+          {mensaje}
+        </Alert>
+      )}
+    </div>
+  );
 };
 
 export default ReservaEstadoAccion;

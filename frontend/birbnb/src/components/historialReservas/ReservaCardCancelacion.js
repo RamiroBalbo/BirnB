@@ -83,15 +83,18 @@ const ReservaCardCancelacion = ({ reserva }) => {
         <div className="reserva-footer">
           <ReservaEstadoAccion
             id={reserva.reservaId}
-            estadoDestino='CANCELADA'
-            onSubmit={cambioEstado}
-            textoBoton='Cancelar'
+            estadoDestino="CANCELADA"
+            onSubmit={async (id, data) => {
+              await cambioEstado(id, data);
+              setEstadoReserva(data.estado); // actualiza el estado local para reflejar visualmente
+            }}
+            textoBoton="Cancelar"
             requiereMotivo={true}
-            textoSuccess='Reserva Cancelada con exito! '
-            botonClassName='reserva-boton'
+            textoSuccess="¡Reserva cancelada con éxito!"
+            botonClassName="reserva-boton"
             estadoActual={estadoReserva}
             fechaFin={reserva.rangoFechas?.fechaFin}
-          ></ReservaEstadoAccion>
+          />
         </div>
       </div>
     </div>
