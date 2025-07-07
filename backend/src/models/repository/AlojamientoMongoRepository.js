@@ -5,6 +5,13 @@ export class AlojamientoMongoRepository {
   constructor() {
     this.model = AlojamientoModel;
   }
+  async removerReserva(alojamientoId, reservaId) {
+  await this.model.findByIdAndUpdate(
+    alojamientoId,
+    { $pull: { reservas: reservaId } },
+    { new: true }
+  );
+}
    async saveReserva(alojamientoId, reservaId) {
     const alojamientoActualizado = await this.model.findByIdAndUpdate(
       alojamientoId,

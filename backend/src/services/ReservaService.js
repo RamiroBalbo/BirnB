@@ -155,7 +155,7 @@ export class ReservaService {
 
     const reservaActualizada = await handler.ejecutarCambio(idReserva, cambioEstado);
 
-     if (reservaActualizada?.eliminado) {
+     if (reservaActualizada?.removida) {
     return reservaActualizada;
   }
 
