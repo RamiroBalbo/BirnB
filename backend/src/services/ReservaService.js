@@ -234,46 +234,62 @@ export class ReservaService {
   }
 
   async findAllByAnfitrionId(userId, { page = 1, limit = 10 }) {
+    // Validación del ID del usuario
     const resultUserId = idSchema.safeParse(userId);
     if (!resultUserId.success) {
       const mensajeError = parseZodIssues(resultUserId.error.issues);
       throw new ValidationException(`Error en la validacion: ${mensajeError}`);
     }
 
+    // Conversión a número
     page = Number(page);
     limit = Number(limit);
-    const resultPage = paginacionSchema.safeParse({ page: page, limit: limit });
+
+    // Validación de parámetros de paginación
+    const resultPage = paginacionSchema.safeParse({ page, limit });
     if (!resultPage.success) {
       const mensajeError = parseZodIssues(resultPage.error.issues);
       throw new ValidationException(`Error en la validacion: ${mensajeError}`);
     }
 
-    let alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
+    // Traer todos los alojamientos del anfitrión
+    const alojamientos = await this.alojamientoRepository.findAllByAnfitrionId(userId, {});
     const idReservas = alojamientos.flatMap((alojamiento) => alojamiento.reservas);
-    const reservasPromises = idReservas.map(idReserva => this.reservaRepository.findById(idReserva));
+
+    // Buscar todas las reservas correspondientes
+    const reservasPromises = idReservas.map(idReserva =>
+      this.reservaRepository.findById(idReserva)
+    );
     const reservas = await Promise.all(reservasPromises);
 
-    if (!reservas) {
+    if (!reservas || reservas.length === 0) {
       throw new NotFoundException(
-        'No se encontraron reservas para el usuario con ID: ' + userId + ''
+        `No se encontraron reservas para el usuario con ID: ${userId}`
       );
     }
 
+    // Filtrar las reservas no nulas
     const reservasValidas = reservas.filter(r => r !== null);
 
+    // Cálculo de paginación
     const total = reservasValidas.length;
     const total_pages = Math.ceil(total / limit);
+    const offset = (page - 1) * limit;
+    const paginatedReservas = reservasValidas.slice(offset, offset + limit);
 
-    const data = reservasValidas.map((r) => this.toDTO(r));
+    // Convertir a DTO
+    const data = paginatedReservas.map((r) => this.toDTO(r));
 
+    // Retornar resultado paginado
     return {
-      page: page,
-      limit: limit,
-      total: total,
-      total_pages: total_pages,
-      data: data,
+      page,
+      limit,
+      total,
+      total_pages,
+      data,
     };
   }
+
 
   async update(id, { rangoFechas, cantHuespedes }) {
     const resultUserId = idSchema.safeParse(id);

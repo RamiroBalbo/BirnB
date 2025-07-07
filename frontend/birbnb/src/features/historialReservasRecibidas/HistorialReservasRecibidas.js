@@ -3,15 +3,16 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../components/Context/usuarioContext';
 import Pagination from '@mui/material/Pagination';
 import { findAllByAnfitrionId } from '../../services/reservaServicie';
-import ReservaCardCancelacion from '../../components/historialReservas/ReservaCardCancelacion';
 import ReservaCard from '../../components/historialReservas/ReservaCard';
-
+import { Skeleton, Alert, AlertTitle } from "@mui/material";
 
 const HistorialReservasRecibidas = () => {
   const [reservas, setReservas] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const limit = 5; // Fijamos el límite acá
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const limit = 5;
   const { usuario } = useAuth();
 
   const handlePageChange = (event, value) => {
@@ -19,46 +20,66 @@ const HistorialReservasRecibidas = () => {
   };
 
   const fetchHistorialReservas = async () => {
+    setLoading(true);
     try {
-      const query = {
-        page: page, //pageNumber
-        limit: limit
-      }
-
+      const query = { page, limit };
       const response = await findAllByAnfitrionId(usuario.id, query);
       setReservas(response.data || []);
       setTotalPages(response.total_pages || 0);
-    } catch (error) {
-      console.error("Error al obtener historial de reservas:", error);
+      setError('');
+    } catch (err) {
+      console.error("Error al obtener historial de reservas:", err);
+      setError("Ocurrió un error al cargar las reservas.");
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
+    if (!usuario) return;
     fetchHistorialReservas();
   }, [page, usuario]);
-
 
   return (
     <div className="conteiner">
       <div className="contenedor-historial-reserva">
         <div className="titulo-reserva">
-          <span>Mis Reservas</span>
+          <span>Reservas recibidas</span>
         </div>
-        {reservas.length > 0 ? (
+
+        {loading ? (
+          Array.from(new Array(limit)).map((_, index) => (
+            <div key={index} className="reserva-card">
+              <Skeleton variant="text" width={250} height={30} />
+              <Skeleton variant="rectangular" height={120} />
+              <Skeleton variant="text" width="60%" />
+              <Skeleton variant="text" width="40%" />
+            </div>
+          ))
+        ) : reservas.length > 0 ? (
           reservas.map((reserva) => (
             <ReservaCard key={reserva.reservaId} reserva={reserva} />
           ))
+        ) : error ? (
+          <Alert severity="error" sx={{ mt: 2 }}>
+            <AlertTitle>Error</AlertTitle>
+            {error}
+          </Alert>
         ) : (
-          //TODO: Mejorar la alerta
-          <p>No hay reservas.</p>
+          <Alert severity="info" sx={{ mt: 2 }}>
+            <AlertTitle>No hay reservas</AlertTitle>
+            Aún no recibiste reservas.
+          </Alert>
         )}
       </div>
-      <Pagination className="pagination"
-                  count={totalPages}
-                  page={page}
-                  onChange={handlePageChange}
-                  size='large'
-                  color='primary'
+
+      <Pagination
+        className="pagination"
+        count={totalPages}
+        page={page}
+        onChange={handlePageChange}
+        size="large"
+        color="primary"
       />
     </div>
   );

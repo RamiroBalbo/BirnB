@@ -1,15 +1,17 @@
-import ReservaCard from "../../components/historialReservas/ReservaCard";
 import "./HistorialReservasPage.css";
 import React, { useEffect, useState } from 'react';
 import { findAllByUserId } from '../../services/reservaServicie';
 import { useAuth } from '../../components/Context/usuarioContext';
 import Pagination from '@mui/material/Pagination';
 import ReservaCardCancelacion from '../../components/historialReservas/ReservaCardCancelacion';
+import { Skeleton } from '@mui/material';
 
 const HistorialReservasPage = () => {
   const [reservas, setReservas] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const limit = 5; // Fijamos el límite acá
   const { usuario } = useAuth();
 
@@ -18,21 +20,24 @@ const HistorialReservasPage = () => {
   };
 
   const fetchHistorialUserReservas = async () => {
+    setLoading(true);
     try {
       const query = {
-        page: page, //pageNumber
+        page: page,
         limit: limit
-      }
+      };
 
       const response = await findAllByUserId(usuario.id, query);
       setReservas(response.data || []);
       setTotalPages(response.total_pages || 0);
     } catch (error) {
       console.error("Error al obtener historial de reservas:", error);
+      setError(error.message);
+    } finally {
+      setLoading(false); // ✅ termina la carga
     }
   };
-  
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     fetchHistorialUserReservas();
   }, [page,usuario]);
@@ -45,7 +50,16 @@ const HistorialReservasPage = () => {
           <span>Mis Reservas</span>
         </div>
 
-        {reservas.length > 0 ? (
+        {loading ? (
+          Array.from(new Array(limit)).map((_, index) => (
+            <div key={index} className="reserva-card">
+              <Skeleton variant="text" width={250} height={30} />
+              <Skeleton variant="rectangular" height={120} />
+              <Skeleton variant="text" width="60%" />
+              <Skeleton variant="text" width="40%" />
+            </div>
+          ))
+        ) : reservas.length > 0 ? (
           <>
             {reservas.map((reserva) => (
               <ReservaCardCancelacion key={reserva.reservaId} reserva={reserva} />
@@ -59,9 +73,13 @@ const HistorialReservasPage = () => {
               color="primary"
             />
           </>
-        ) : (
-          <p>No hay reservas.</p>
-        )}
+        ) : error ? (
+          <div className="no-results">
+            <span role="img" aria-label="error">❌</span>
+            <h3>{error}</h3>
+            <p>No hay reservas registradas</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );
