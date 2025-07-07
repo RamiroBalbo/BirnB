@@ -2,6 +2,9 @@ import './Header.css'
 import  {AnfitrionMenu} from './AnfitrionMenu'
 import { Link } from 'react-router-dom'
 import logo from "../../assets/logo-Photoroom.jpg"
+import SerHuespedButton from './SerHuespedButton';
+
+
 export const Header = () => (
     <header className="nav-container">
         <nav>
@@ -14,7 +17,10 @@ export const Header = () => (
 
                 <span className="logo-text">Birbnb</span>
             </Link>
-            <AnfitrionMenu/>
+            <div className="nav-usuario">
+                <SerHuespedButton/>
+                <AnfitrionMenu/>
+            </div>
         </nav>
     </header>
 )

@@ -13,6 +13,11 @@ export default function registerUsuarioRoutes(app, getController) {
     app.put("/usuario/anfitrion", (req, res, next) => {
         getController(UsuarioController).convertirEnAnfitrion(req, res, next)
     })
+
+    app.put("/usuario/huesped", (req, res, next) => {
+        getController(UsuarioController).convertirEnHuesped(req, res, next)
+    })
+
     app.get("/usuario/:id", (req,res,next) => {
         getController(UsuarioController).findByUser(req,res,next)
     })

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { convertirseEnAnfitrion } from "../../services/usuarioService";
+import { convertirseEnHuesped } from "../../services/usuarioService";
 import { useState } from 'react';
 import { useAuth } from '../Context/usuarioContext';
 
@@ -25,9 +25,9 @@ export const SerHuespedButton = () => {
       localStorage.setItem('usuario', JSON.stringify(usuarioActualizado))
       login(usuarioActualizado);
 
-      navigate('/app/anfitrion');
+      navigate('/app');
     } catch (error) {
-      setError("Hubo un error en intentar convertirse en anfitrión")
+      setError("Hubo un error en intentar convertirse en huesped")
     } finally {
       cerrarModal()
     }
@@ -35,16 +35,15 @@ export const SerHuespedButton = () => {
 
   return (
     <>
-      <button className="anfitrion-button" onClick={abrirModal}><strong>Convertite en anfitrión</strong></button>
+      <button className="anfitrion-button" onClick={abrirModal}><strong>Convertite en huesped</strong></button>
 
       {mostrarModal && (
         <div className="modal-overlay">
           <div className="modal">
-            <strong><h1>¿Queres convertirte en anfitrión?</h1></strong>
+            <strong><h1>¿Queres convertirte en huesped?</h1></strong>
             <hr></hr>
             <h2>Beneficios</h2>
-            <p>••Publica tus propios alojamientos</p>
-            <p>••Ten beneficios como huesped</p>
+            <p>•Busca y reserva alojamientos</p>
             <div className="modal-botones">
               <button className="anfitrion-button" onClick={confirmar}>Sí, continuar</button>
               <button className="anfitrion-button" onClick={cerrarModal}>Cancelar</button>

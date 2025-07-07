@@ -63,4 +63,14 @@ export class UsuarioController {
     }
   }
 
+  async convertirEnHuesped(req, res, next) {
+    try {
+      const result = await this.usuarioService.convertirseEnHuesped(req.body)
+      res.status(200).json(result)
+    }
+    catch (error) {
+      next(error)
+    }
+  }
+
 }

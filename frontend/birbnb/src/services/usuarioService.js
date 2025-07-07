@@ -63,3 +63,22 @@ export const convertirseEnAnfitrion = async (email) => {
         }
     }
 }
+
+export const convertirseEnHuesped = async (email) => {
+    const url = `${BACKEND_URL}/usuario/huesped`
+
+    try {
+        const response = await axios.put(url, {
+            email
+        })
+
+        return response.data
+    } catch (error) {
+        if (error.response) {
+            console.error("Error completo:", error);
+            throw error.response.data
+        } else {
+            throw new Error("Error de conexion al servidor")
+        }
+    }
+}

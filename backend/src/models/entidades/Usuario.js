@@ -13,4 +13,8 @@ export class Usuario {
     serAnfitrion() {
         this.tipo = TipoUsuario.ANFITRION
     }
+
+    serHuesped() {
+        this.tipo = TipoUsuario.HUESPED
+    }
 }

@@ -43,8 +43,7 @@ export const SerAnfitrionButton = () => {
                         <strong><h1>¿Queres convertirte en anfitrión?</h1></strong>
                         <hr></hr>
                         <h2>Beneficios</h2>
-                        <p>••Publica tus propios alojamientos</p>
-                        <p>••Ten beneficios como huesped</p>
+                        <p>•Administra tus alojamientos y reservas recibidas</p>
                         <div className="modal-botones">
                             <button className="anfitrion-button" onClick={confirmar}>Sí, continuar</button>
                             <button className="anfitrion-button" onClick={cerrarModal}>Cancelar</button>

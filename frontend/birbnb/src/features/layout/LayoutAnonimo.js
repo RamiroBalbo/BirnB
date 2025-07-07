@@ -12,4 +12,4 @@ const LayoutAnonimo = () => {
     )
 }
 
-export default Layout;
+export default LayoutAnonimo;
