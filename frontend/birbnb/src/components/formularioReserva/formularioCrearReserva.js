@@ -23,8 +23,12 @@ const FormularioReserva = ({
       return;
     }
 
-    const formatoFecha = (fecha) =>
-      new Date(fecha).toLocaleDateString('es-AR');
+  const formatoFecha = (fecha) => {
+    const date = new Date(fecha);
+    date.setDate(date.getDate() + 1); 
+    return date.toLocaleDateString('es-AR');
+  };
+
 
     const reservaData = {
       huespedReservador: {

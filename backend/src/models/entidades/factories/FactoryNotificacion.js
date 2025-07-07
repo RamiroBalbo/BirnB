@@ -1,14 +1,16 @@
 import { Notificacion } from "../Notificacion.js"
 import { Usuario } from "../Usuario.js"
 import { formatearMensajeNotificacion } from "../../../utils/formatearMensajeNotificacion.js"
+import { diferenciaDias } from "../../../utils/diferenciaDias.js"
 
 export let factoryNotificacion = {
+
     crearReserva(reserva) { // Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión
         const huesped   = reserva.huespedReservador.nombre
         const inicioReserva           = reserva.rangoFechas.fechaInicio
         const finReserva              = reserva.rangoFechas.fechaFin
         const alojamiento             = reserva.alojamiento
-        const duracion                = finReserva - inicioReserva
+        const duracion                = diferenciaDias(inicioReserva, finReserva)
         const anfitrion               = alojamiento.anfitrion
 
         const datosMensaje = {
@@ -113,7 +115,7 @@ export let factoryNotificacion = {
     },
 
     recordarCheckInYCheckOut(reserva) { 
-        const quienRealizoLaReserva   = reserva.huespedReservador
+        const huesped   = reserva.huespedReservador
         const inicioReserva = reserva.inicioReserva
         const finReserva = reserva.finReserva
         const alojamiento = reserva.alojamiento

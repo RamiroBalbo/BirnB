@@ -14,13 +14,16 @@ export const formatearMensajeNotificacion = (mensaje) => {
     duracion
   } = mensaje;
 
-  const formatoFecha = (fecha) =>
-    new Date(fecha).toLocaleDateString('es-AR');
+  const formatoFecha = (fecha) => {
+    const date = new Date(fecha);
+    date.setDate(date.getDate() + 1); 
+    return date.toLocaleDateString('es-AR');
+  };
+
 
   const partes = [];
 
-  if (titulo) partes.push(`${titulo}`);
-  partes.push(`\n`)
+  if (titulo) partes.push(`${titulo} \n`);
   if (huesped) partes.push(`👤 Huésped: ${huesped}`);
   if (anfitrion) partes.push(`👤 Anfitrión: ${anfitrion}`);
   if (alojamiento) partes.push(`🏠 Alojamiento: ${typeof alojamiento === 'object' ? alojamiento.nombre : alojamiento}`);
