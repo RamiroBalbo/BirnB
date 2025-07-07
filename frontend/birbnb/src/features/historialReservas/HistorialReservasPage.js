@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { findAllByUserId } from '../../services/reservaServicie';
 import { useAuth } from '../../components/Context/usuarioContext';
 import Pagination from '@mui/material/Pagination';
+import ReservaCardCancelacion from '../../components/historialReservas/ReservaCardCancelacion';
 
 const HistorialReservasPage = () => {
   const [reservas, setReservas] = useState([]);
@@ -43,22 +44,25 @@ const HistorialReservasPage = () => {
         <div className="titulo-reserva">
           <span>Mis Reservas</span>
         </div>
+
         {reservas.length > 0 ? (
-          reservas.map((reserva) => (
-            <ReservaCard key={reserva.reservaId} reserva={reserva} />
-          ))
+          <>
+            {reservas.map((reserva) => (
+              <ReservaCardCancelacion key={reserva.reservaId} reserva={reserva} />
+            ))}
+            <Pagination
+              className="pagination"
+              count={totalPages}
+              page={page}
+              onChange={handlePageChange}
+              size="large"
+              color="primary"
+            />
+          </>
         ) : (
-          //TODO: Mejorar la alerta
           <p>No hay reservas.</p>
         )}
       </div>
-      <Pagination className="pagination"
-        count={totalPages}
-        page={page}
-        onChange={handlePageChange}
-        size='large'
-        color='primary'
-      />
     </div>
   );
 };

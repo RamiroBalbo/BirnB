@@ -1,9 +1,10 @@
 import "../historialReservas/HistorialReservasPage.css";
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../components/Context/usuarioContext';
-import ReservaCard from '../../components/historialReservas/ReservaCard';
 import Pagination from '@mui/material/Pagination';
 import { findAllByAnfitrionId } from '../../services/reservaServicie';
+import ReservaCardCancelacion from '../../components/historialReservas/ReservaCardCancelacion';
+import ReservaCard from '../../components/historialReservas/ReservaCard';
 
 
 const HistorialReservasRecibidas = () => {

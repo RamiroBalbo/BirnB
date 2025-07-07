@@ -33,74 +33,6 @@ const ReservaCard = ({ reserva }) => {
 
   //TODO: Mejorar el estilo
   return (
-    usuario.tipo === "HUESPED" ? (
-
-    <div className="reserva-card">
-      <div className="reserva-header">
-        <span className="reserva-fecha">Fecha: {reserva.fechaAlta}</span>
-      </div>
-      <div className="reserva-body">
-        <p>
-          <strong>Reserva:</strong> {reserva.reservaId}
-        </p>
-        <ul className="reserva-lista">
-          <li>
-            <strong>Cantidad huéspedes:</strong> {reserva.cantidadHuespedes}
-          </li>
-          <li>
-            <strong>Alojamiento: </strong>
-            <Link to={`/app/alojamiento/${reserva.alojamientoId}`}>
-              {alojamiento?.nombre}
-            </Link>
-          </li>
-          <li>
-            <strong>Rango fechas: </strong>
-            {normalizarFechaLocal(reserva.rangoFechas?.fechaInicio).toLocaleDateString("es-AR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-          })} -{' '}
-            {normalizarFechaLocal(reserva.rangoFechas?.fechaFin).toLocaleDateString("es-AR", {
-              day: "2-digit",
-              month: "2-digit",
-              year: "numeric",
-            })}
-          </li>
-          <li>
-            <strong>Estado:</strong> {estadoReserva}
-          </li>
-          <li>
-            <strong>Precio por noche: </strong>
-            ${reserva.precioNoche}
-          </li>
-          <li>
-            <strong>Cantidad de noches: </strong>
-            {cantidadNoches}
-          </li>
-          <li>
-            <strong>Total a pagar: </strong>
-            ${precioTotal}
-          </li>
-        </ul>
-
-          <div className="reserva-footer">
-          <ReservaEstadoAccion
-            id={reserva.reservaId}
-            estadoDestino='CANCELADA'
-            onSubmit={cambioEstado}
-            textoBoton='Cancelar'
-            requiereMotivo={true}
-            textoSuccess='Reserva Cancelada con exito! '
-            botonClassName='reserva-boton'
-            estadoActual={estadoReserva}
-            fechaFin={reserva.rangoFechas?.fechaFin}
-          ></ReservaEstadoAccion>
-        </div>
-      </div>
-    </div>
-
-    ) : usuario.tipo === "ANFITRION" ? (
-      //ANFITRION
       <div className="reserva-card">
         <div className="reserva-header">
           <span className="reserva-fecha">Fecha: {reserva.fechaAlta}</span>
@@ -161,7 +93,6 @@ const ReservaCard = ({ reserva }) => {
           </div>
         </div>
       </div>
-    ) : null
   );
 };
 
